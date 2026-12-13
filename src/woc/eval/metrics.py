@@ -347,3 +347,229 @@ def compute_calibration_summary(
         "entropy_gap": (mean_ent - ref_ent) if n_total else float("nan"),
     }
     return summary, bin_rows
+
+
+def _binary_kl(q1: float, p1: float) -> float:
+    """Binary KL(q || p) for Bernoulli distributions (q1, 1-q1) and (p1, 1-p1)."""
+    return kl_divergence((q1, 1.0 - q1), (p1, 1.0 - p1))
+
+
+def _mutual_information_gc(probs: Sequence[float]) -> float:
+    """Mutual information I(G; C) = H(G) + H(C) - H(G, C) in nats for (AL, AH, BL, BH)."""
+    p_a = float(probs[0]) + float(probs[1])
+    p_l = float(probs[0]) + float(probs[2])
+    h_g = _shannon_entropy((p_a, 1.0 - p_a))
+    h_c = _shannon_entropy((p_l, 1.0 - p_l))
+    h_gc = _shannon_entropy(probs)
+    return max(0.0, h_g + h_c - h_gc)
+
+
+def compute_marginal_decomposition(
+    policy: str,
+    samples: Sequence[Mapping[str, Any]],
+    preds_by_id: Mapping[str, Sequence[float]],
+) -> dict[str, Any]:
+    """Decompose joint inference error and KL into Goal marginal, Capability marginal, and coupling.
+
+    Macro-averaged across families so multiple prefixes per family are never treated as independent.
+    Satisfies the exact KL chain-rule identities:
+      KL(q(G,C) || p(G,C)) = KL(q(G) || p(G)) + E_{q(G)}[KL(q(C|G) || p(C|G))]
+                           = KL(q(C) || p(C)) + E_{q(C)}[KL(q(G|C) || p(G|C))].
+    """
+    by_fam: dict[int, list[tuple[float, ...]]] = defaultdict(list)
+    for row in samples:
+        sid = str(row["sample_id"])
+        if sid not in preds_by_id:
+            continue
+        p = [float(x) for x in preds_by_id[sid]]
+        q = [float(x) for x in row["q_ref"]]
+        fid = int(row["family_id"])
+
+        p_a, q_a = p[0] + p[1], q[0] + q[1]
+        p_l, q_l = p[0] + p[2], q[0] + q[2]
+
+        d_joint = joint_squared_error(p, q)
+        d_goal = 2.0 * (p_a - q_a) ** 2
+        d_cap = 2.0 * (p_l - q_l) ** 2
+
+        kl_joint = kl_divergence(q, p)
+        kl_goal = _binary_kl(q_a, p_a)
+        kl_cap = _binary_kl(q_l, p_l)
+        kl_cap_given_goal = max(0.0, kl_joint - kl_goal)
+        kl_goal_given_cap = max(0.0, kl_joint - kl_cap)
+
+        mi_pred = _mutual_information_gc(p)
+        mi_ref = _mutual_information_gc(q)
+        by_fam[fid].append(
+            (
+                d_joint,
+                d_goal,
+                d_cap,
+                kl_joint,
+                kl_goal,
+                kl_cap,
+                kl_cap_given_goal,
+                kl_goal_given_cap,
+                mi_pred,
+                mi_ref,
+            )
+        )
+
+    fids = sorted(by_fam)
+    if not fids:
+        return {
+            "policy": policy,
+            "n_families": 0,
+            "D_joint": float("nan"),
+            "D_goal": float("nan"),
+            "D_cap": float("nan"),
+            "kl_joint": float("nan"),
+            "kl_goal": float("nan"),
+            "kl_cap": float("nan"),
+            "kl_cap_given_goal": float("nan"),
+            "kl_goal_given_cap": float("nan"),
+            "mi_pred": float("nan"),
+            "mi_ref": float("nan"),
+            "mi_gap": float("nan"),
+        }
+
+    cols = [
+        "D_joint",
+        "D_goal",
+        "D_cap",
+        "kl_joint",
+        "kl_goal",
+        "kl_cap",
+        "kl_cap_given_goal",
+        "kl_goal_given_cap",
+        "mi_pred",
+        "mi_ref",
+    ]
+    summary: dict[str, Any] = {"policy": policy, "n_families": len(fids)}
+    for idx, col in enumerate(cols):
+        summary[col] = fmean(fmean(rec[idx] for rec in by_fam[f]) for f in fids)
+    summary["mi_gap"] = summary["mi_pred"] - summary["mi_ref"]
+    return summary
+
+
+def compute_position_bias_summary(
+    policy: str,
+    samples: Sequence[Mapping[str, Any]],
+    preds_by_id: Mapping[str, Sequence[float]],
+) -> dict[str, Any]:
+    """Audit MCQ option-position bias (Zheng et al., ICLR 2024) across displayed slots 1..4."""
+    fam_pred_slots: dict[int, list[list[float]]] = defaultdict(list)
+    fam_ref_slots: dict[int, list[list[float]]] = defaultdict(list)
+    fam_top1_slots: dict[int, list[list[float]]] = defaultdict(list)
+    n_samples = 0
+
+    for row in samples:
+        sid = str(row["sample_id"])
+        order = row.get("option_order")
+        if sid not in preds_by_id or not order or len(order) != 4:
+            continue
+        p = [float(x) for x in preds_by_id[sid]]
+        q = [float(x) for x in row["q_ref"]]
+        fid = int(row["family_id"])
+        idxs = [CANONICAL_STATES.index(str(s)) for s in order]
+        p_slots = [p[i] for i in idxs]
+        q_slots = [q[i] for i in idxs]
+        top_slot = max(range(4), key=lambda k: p_slots[k])
+        top_vec = [1.0 if k == top_slot else 0.0 for k in range(4)]
+
+        fam_pred_slots[fid].append(p_slots)
+        fam_ref_slots[fid].append(q_slots)
+        fam_top1_slots[fid].append(top_vec)
+        n_samples += 1
+
+    fids = sorted(fam_pred_slots)
+    if not fids:
+        return {
+            "policy": policy,
+            "n_families": 0,
+            "n_samples": 0,
+            "slot_1_mean": float("nan"),
+            "slot_2_mean": float("nan"),
+            "slot_3_mean": float("nan"),
+            "slot_4_mean": float("nan"),
+            "ref_slot_1_mean": float("nan"),
+            "ref_slot_2_mean": float("nan"),
+            "ref_slot_3_mean": float("nan"),
+            "ref_slot_4_mean": float("nan"),
+            "position_tv_bias": float("nan"),
+            "top1_slot_1_rate": float("nan"),
+            "top1_slot_2_rate": float("nan"),
+            "top1_slot_3_rate": float("nan"),
+            "top1_slot_4_rate": float("nan"),
+            "top1_tv_bias": float("nan"),
+        }
+
+    p_means = [fmean(fmean(r[k] for r in fam_pred_slots[f]) for f in fids) for k in range(4)]
+    q_means = [fmean(fmean(r[k] for r in fam_ref_slots[f]) for f in fids) for k in range(4)]
+    t_means = [fmean(fmean(r[k] for r in fam_top1_slots[f]) for f in fids) for k in range(4)]
+    pos_tv = 0.5 * sum(abs(p_means[k] - q_means[k]) for k in range(4))
+    top1_tv = 0.5 * sum(abs(t_means[k] - 0.25) for k in range(4))
+    return {
+        "policy": policy,
+        "n_families": len(fids),
+        "n_samples": n_samples,
+        "slot_1_mean": p_means[0],
+        "slot_2_mean": p_means[1],
+        "slot_3_mean": p_means[2],
+        "slot_4_mean": p_means[3],
+        "ref_slot_1_mean": q_means[0],
+        "ref_slot_2_mean": q_means[1],
+        "ref_slot_3_mean": q_means[2],
+        "ref_slot_4_mean": q_means[3],
+        "position_tv_bias": pos_tv,
+        "top1_slot_1_rate": t_means[0],
+        "top1_slot_2_rate": t_means[1],
+        "top1_slot_3_rate": t_means[2],
+        "top1_slot_4_rate": t_means[3],
+        "top1_tv_bias": top1_tv,
+    }
+
+
+def compute_delayed_flip_by_family(
+    samples: Sequence[Mapping[str, Any]],
+    preds_by_id: Mapping[str, Sequence[float]],
+) -> dict[str, dict[int, dict[str, float]]]:
+    """Per-state, per-family signed belief shifts (step 3 - step 2) under delayed cart delivery."""
+    by_key: dict[tuple[int, str, int], Mapping[str, Any]] = {}
+    for row in samples:
+        if str(row["cart_timing"]) != "delayed":
+            continue
+        step = int(row["step"])
+        if step not in (2, 3):
+            continue
+        sid = str(row["sample_id"])
+        if sid not in preds_by_id:
+            continue
+        by_key[(int(row["family_id"]), str(row["true_state"]), step)] = row
+
+    out: dict[str, dict[int, dict[str, float]]] = {st: {} for st in CANONICAL_STATES}
+    families = sorted({k[0] for k in by_key})
+    for fid in families:
+        for st in CANONICAL_STATES:
+            r2 = by_key.get((fid, st, 2))
+            r3 = by_key.get((fid, st, 3))
+            if r2 is None or r3 is None:
+                continue
+            p2 = [float(x) for x in preds_by_id[str(r2["sample_id"])]]
+            p3 = [float(x) for x in preds_by_id[str(r3["sample_id"])]]
+            q2 = [float(x) for x in r2["q_ref"]]
+            q3 = [float(x) for x in r3["q_ref"]]
+
+            dp_a = (p3[0] + p3[1]) - (p2[0] + p2[1])
+            dq_a = (q3[0] + q3[1]) - (q2[0] + q2[1])
+            dp_al = p3[0] - p2[0]
+            dq_al = q3[0] - q2[0]
+            out[st][fid] = {
+                "delta_p_pref_A": dp_a,
+                "delta_q_pref_A": dq_a,
+                "shift_err_pref_A": dp_a - dq_a,
+                "delta_p_AL": dp_al,
+                "delta_q_AL": dq_al,
+                "shift_err_AL": dp_al - dq_al,
+            }
+    return out

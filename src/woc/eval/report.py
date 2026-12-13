@@ -399,6 +399,88 @@ def _sensitivity_panel(rows: Sequence[Row]) -> str:
     return _switch("Swept cost", panels)
 
 
+def _decomposition_panel(rows: Sequence[Row]) -> str:
+    body = [
+        [
+            _fmt(r["policy"]),
+            _fmt(r["D_joint"]),
+            _fmt(r["D_goal"]),
+            _fmt(r["D_cap"]),
+            _fmt(r["kl_joint"]),
+            _fmt(r["kl_goal"]),
+            _fmt(r["kl_cap_given_goal"]),
+            f"{float(r['mi_pred']):.4f} / {float(r['mi_ref']):.4f}",
+        ]
+        for r in rows
+    ]
+    return _table(
+        [
+            "Policy",
+            "D joint ↓",
+            "D goal ↓",
+            "D cap ↓",
+            "KL joint ↓",
+            "KL goal ↓",
+            "KL(C|G) ↓",
+            "I(G;C) pred/ref",
+        ],
+        body,
+    )
+
+
+def _position_bias_panel(rows: Sequence[Row]) -> str:
+    body = [
+        [
+            _fmt(r["policy"]),
+            _fmt(r["slot_1_mean"]),
+            _fmt(r["slot_2_mean"]),
+            _fmt(r["slot_3_mean"]),
+            _fmt(r["slot_4_mean"]),
+            _fmt(r["position_tv_bias"]),
+            _fmt(r["top1_slot_1_rate"]),
+            _fmt(r["top1_tv_bias"]),
+        ]
+        for r in rows
+    ]
+    return _table(
+        [
+            "Policy",
+            "Slot 1",
+            "Slot 2",
+            "Slot 3",
+            "Slot 4",
+            "Pos TV ↓",
+            "Top-1 Slot 1",
+            "Top-1 TV ↓",
+        ],
+        body,
+    )
+
+
+def _flip_panel(rows: Sequence[Row]) -> str:
+    grouped: dict[str, list[Row]] = defaultdict(list)
+    for row in rows:
+        grouped[str(row["true_state"])].append(row)
+    panels = {}
+    for state, items in grouped.items():
+        body = [
+            [
+                _fmt(r["policy"]),
+                f"{float(r['delta_p_pref_A']):+.4f} [{float(r['delta_p_pref_A_ci95_low']):+.4f}, "
+                f"{float(r['delta_p_pref_A_ci95_high']):+.4f}]",
+                f"{float(r['delta_q_pref_A']):+.4f}",
+                f"{float(r['delta_p_AL']):+.4f} [{float(r['delta_p_AL_ci95_low']):+.4f}, "
+                f"{float(r['delta_p_AL_ci95_high']):+.4f}]",
+                f"{float(r['delta_q_AL']):+.4f}",
+            ]
+            for r in items
+        ]
+        panels[state] = _table(
+            ["Policy", "ΔP(A) [95% CI]", "Δq(A) ref", "ΔP(AL) [95% CI]", "Δq(AL) ref"], body
+        )
+    return _switch("True state", panels)
+
+
 def build_offline_html_report(
     *,
     summary_rows: Sequence[Row],
@@ -412,6 +494,9 @@ def build_offline_html_report(
     timing_step_rows: Sequence[Row] = (),
     calibration_rows: Sequence[Row] = (),
     sensitivity_rows: Sequence[Row] = (),
+    decomposition_rows: Sequence[Row] = (),
+    position_bias_rows: Sequence[Row] = (),
+    flip_rows: Sequence[Row] = (),
     focus_policy: str | None = None,
     split: str = "",
     backend: str | None = None,
@@ -515,6 +600,32 @@ def build_offline_html_report(
             "Q3 closed-loop cost sensitivity analysis",
             "<p>Closed-loop net utility across swept offer-cart and ask cost regimes on the same predictions.</p>"
             + _sensitivity_panel(sensitivity_rows),
+        )
+    if decomposition_rows:
+        section(
+            "decomposition",
+            "Marginal Decomposition",
+            "Goal vs. capability marginal error and KL chain-rule decomposition",
+            "<p>Exact family-macro decomposition of joint KL into goal marginal KL(q(G)||p(G)) plus "
+            "conditional capability coupling KL(q(C|G)||p(C|G)), alongside mutual information I(G; C).</p>"
+            + _decomposition_panel(decomposition_rows),
+        )
+    if position_bias_rows:
+        section(
+            "position-bias",
+            "Position Bias",
+            "MCQ option-position bias audit (slots 1–4)",
+            "<p>Mean predicted probability mapped back to displayed option slots 1–4. Under uniformly "
+            "shuffled option orders, unbiased predictors match the ~0.25 reference slot marginals (Pos TV = 0).</p>"
+            + _position_bias_panel(position_bias_rows),
+        )
+    if flip_rows:
+        section(
+            "flips",
+            "Cart Flip CIs",
+            "Signed delayed-cart belief shifts (95% family bootstrap CI)",
+            "<p>Signed step-3 minus step-2 belief revisions in P(prefer A) and P(AL) after delayed cart delivery.</p>"
+            + _flip_panel(flip_rows),
         )
 
     nav = "".join(f'<a href="#{key}">{label}</a>' for key, label, _ in sections)
@@ -654,6 +765,8 @@ def _latex_tables(
     q1_rows: Sequence[Row] = (),
     calibration_rows: Sequence[Row] = (),
     sensitivity_rows: Sequence[Row] = (),
+    decomposition_rows: Sequence[Row] = (),
+    position_bias_rows: Sequence[Row] = (),
 ) -> str:
     """A drop-in LaTeX fragment using only booktabs and the surrounding document width."""
     specs = (
@@ -814,6 +927,48 @@ def _latex_tables(
                 ]
                 lines.append(f"{_tex(pol)} & " + " & ".join(vals) + r" \\")
             lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
+    if decomposition_rows:
+        lines.extend(
+            [
+                r"\begin{table}[!htbp]\centering\footnotesize",
+                r"\caption{Goal vs.\ capability marginal error and KL chain-rule decomposition. "
+                + _tex(context)
+                + ".}",
+                r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}",
+                r"\toprule",
+                r"Policy & $D_{\mathrm{goal}}$ & $D_{\mathrm{cap}}$ & $\mathrm{KL}_{\mathrm{joint}}$ & $\mathrm{KL}_{\mathrm{goal}}$ & $\mathrm{KL}_{C|G}$ & $I_p(G;C)$ & $I_q(G;C)$ \\",
+                r"\midrule",
+            ]
+        )
+        for row in decomposition_rows:
+            lines.append(
+                f"{_tex(row['policy'])} & {float(row['D_goal']):.4f} & "
+                f"{float(row['D_cap']):.4f} & {float(row['kl_joint']):.4f} & "
+                f"{float(row['kl_goal']):.4f} & {float(row['kl_cap_given_goal']):.4f} & "
+                f"{float(row['mi_pred']):.4f} & {float(row['mi_ref']):.4f} \\\\"
+            )
+        lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
+    if position_bias_rows:
+        lines.extend(
+            [
+                r"\begin{table}[!htbp]\centering\footnotesize",
+                r"\caption{Option-position bias across displayed slots 1--4. "
+                + _tex(context)
+                + ".}",
+                r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}",
+                r"\toprule",
+                r"Policy & Slot 1 & Slot 2 & Slot 3 & Slot 4 & $\mathrm{TV}_{\mathrm{pos}}$ & $\mathrm{TV}_{\mathrm{top1}}$ \\",
+                r"\midrule",
+            ]
+        )
+        for row in position_bias_rows:
+            lines.append(
+                f"{_tex(row['policy'])} & {float(row['slot_1_mean']):.4f} & "
+                f"{float(row['slot_2_mean']):.4f} & {float(row['slot_3_mean']):.4f} & "
+                f"{float(row['slot_4_mean']):.4f} & {float(row['position_tv_bias']):.4f} & "
+                f"{float(row['top1_tv_bias']):.4f} \\\\"
+            )
+        lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
     return "\n".join(lines)
 
 
@@ -1037,6 +1192,39 @@ def _sensitivity_plot(fig: Any, sensitivity_rows: Sequence[Row]) -> None:
     fig.legend(handles, labels, loc="outside lower center", ncols=min(len(labels), 6), frameon=False)
 
 
+def _decomposition_plot(fig: Any, decomposition_rows: Sequence[Row]) -> None:
+    """Two-panel figure: KL chain-rule decomposition (left) and mutual information I(G;C) (right)."""
+    ax_kl, ax_mi = fig.subplots(1, 2, squeeze=False, sharey=True)[0]
+    policies = [str(r["policy"]) for r in decomposition_rows]
+    y = list(range(len(policies)))
+
+    kl_goal = [float(r["kl_goal"]) for r in decomposition_rows]
+    kl_cond = [float(r["kl_cap_given_goal"]) for r in decomposition_rows]
+    ax_kl.barh(y, kl_goal, color="#1554a6", height=0.56, label="KL(q(G) || p(G))")
+    ax_kl.barh(
+        y, kl_cond, left=kl_goal, color="#ad441d", height=0.56, label="E[KL(q(C|G) || p(C|G))]"
+    )
+    ax_kl.set_yticks(y, policies)
+    ax_kl.invert_yaxis()
+    ax_kl.set_xlabel("KL divergence [nats] (↓)")
+    ax_kl.set_title("KL chain-rule decomposition", loc="left")
+    ax_kl.grid(axis="x", color="#e4e9ef", lw=0.6)
+    ax_kl.set_axisbelow(True)
+
+    mi_pred = [float(r["mi_pred"]) for r in decomposition_rows]
+    mi_ref = float(decomposition_rows[0]["mi_ref"])
+    mi_colors = ["#2a7b4f" if abs(v - mi_ref) <= 0.03 else "#7b4da8" for v in mi_pred]
+    ax_mi.barh(y, mi_pred, color=mi_colors, height=0.56)
+    ax_mi.axvline(mi_ref, color="#123454", lw=1.2, ls="--")
+    ax_mi.set_xlabel("Mutual information I(G; C) [nats]")
+    ax_mi.set_title(f"Goal-capability coupling (ref={mi_ref:.3f})", loc="left")
+    ax_mi.grid(axis="x", color="#e4e9ef", lw=0.6)
+    ax_mi.set_axisbelow(True)
+
+    handles, labels = ax_kl.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False)
+
+
 def export_paper(
     folder: Path,
     summary: Sequence[Row],
@@ -1049,6 +1237,8 @@ def export_paper(
     calibration_rows: Sequence[Row] = (),
     calibration_bins: Sequence[Row] = (),
     sensitivity_rows: Sequence[Row] = (),
+    decomposition_rows: Sequence[Row] = (),
+    position_bias_rows: Sequence[Row] = (),
 ) -> None:
     """Write portable TeX and vector PDFs, with no TeX dependency on the scoring host."""
     try:
@@ -1075,6 +1265,8 @@ def export_paper(
             q1_rows=q1_rows,
             calibration_rows=calibration_rows,
             sensitivity_rows=sensitivity_rows,
+            decomposition_rows=decomposition_rows,
+            position_bias_rows=position_bias_rows,
         ),
         encoding="utf-8",
     )
@@ -1163,6 +1355,21 @@ def export_paper(
                 (
                     "Closed-loop net utility across swept offer-cart and ask costs "
                     "evaluating robustness of joint-inference gains."
+                ),
+            )
+        )
+    if decomposition_rows:
+        charts.append(
+            (
+                "decomposition",
+                decomposition_rows,
+                _decomposition_plot,
+                2.8,
+                "Goal vs. capability KL chain-rule decomposition and coupling",
+                (
+                    "Left: exact decomposition of joint KL into goal marginal error plus "
+                    "conditional capability coupling error. Right: predicted goal-capability "
+                    "mutual information $I_p(G;C)$ against exact reference $I_q(G;C)$."
                 ),
             )
         )

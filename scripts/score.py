@@ -14,7 +14,10 @@ from typing import Any
 from woc.eval.bootstrap import family_bootstrap_mean, paired_family_bootstrap
 from woc.eval.metrics import (
     compute_calibration_summary,
+    compute_delayed_flip_by_family,
     compute_family_inference_metrics,
+    compute_marginal_decomposition,
+    compute_position_bias_summary,
     compute_q1_diagnostic_by_family,
     compute_timing_step_breakdown,
     failure_reason,
@@ -359,6 +362,9 @@ def main() -> int:
     timing_step_rows: list[Row] = []
     calibration_rows: list[Row] = []
     calibration_bins: list[Row] = []
+    decomposition_rows: list[Row] = []
+    position_bias_rows: list[Row] = []
+    flip_rows: list[Row] = []
     scores = {}
     sample_list = list(samples.values())
     for policy in dict.fromkeys([*models, *REFERENCES, *closed]):
@@ -375,6 +381,40 @@ def main() -> int:
             cal_sum, cal_bins = compute_calibration_summary(policy, sample_list, preds)
             calibration_rows.append(cal_sum)
             calibration_bins.extend(cal_bins)
+            decomposition_rows.append(compute_marginal_decomposition(policy, sample_list, preds))
+            position_bias_rows.append(compute_position_bias_summary(policy, sample_list, preds))
+            flips_by_state = compute_delayed_flip_by_family(sample_list, preds)
+            for st in CANONICAL_STATES:
+                fam_map = flips_by_state.get(st, {})
+                if not fam_map:
+                    continue
+                dp_a_ci = family_bootstrap_mean(
+                    {f: v["delta_p_pref_A"] for f, v in fam_map.items()},
+                    n_resamples=args.resamples,
+                    seed=args.seed,
+                )
+                dq_a_mean = sum(v["delta_q_pref_A"] for v in fam_map.values()) / len(fam_map)
+                dp_al_ci = family_bootstrap_mean(
+                    {f: v["delta_p_AL"] for f, v in fam_map.items()},
+                    n_resamples=args.resamples,
+                    seed=args.seed,
+                )
+                dq_al_mean = sum(v["delta_q_AL"] for v in fam_map.values()) / len(fam_map)
+                flip_rows.append(
+                    {
+                        "policy": policy,
+                        "true_state": st,
+                        "n_families": dp_a_ci["n_families"],
+                        "delta_p_pref_A": dp_a_ci["mean"],
+                        "delta_p_pref_A_ci95_low": dp_a_ci["ci95_low"],
+                        "delta_p_pref_A_ci95_high": dp_a_ci["ci95_high"],
+                        "delta_q_pref_A": dq_a_mean,
+                        "delta_p_AL": dp_al_ci["mean"],
+                        "delta_p_AL_ci95_low": dp_al_ci["ci95_low"],
+                        "delta_p_AL_ci95_high": dp_al_ci["ci95_high"],
+                        "delta_q_AL": dq_al_mean,
+                    }
+                )
             b_fam, l_fam = compute_q1_diagnostic_by_family(sample_list, preds)
             if b_fam and l_fam:
                 b_ci = family_bootstrap_mean(b_fam, n_resamples=args.resamples, seed=args.seed)
@@ -427,6 +467,9 @@ def main() -> int:
     _write_csv(out / "q1_summary.csv", q1_rows)
     _write_csv(out / "calibration.csv", calibration_rows)
     _write_csv(out / "calibration_bins.csv", calibration_bins)
+    _write_csv(out / "decomposition.csv", decomposition_rows)
+    _write_csv(out / "position_bias.csv", position_bias_rows)
+    _write_csv(out / "flip_summary.csv", flip_rows)
     if args.sensitivity:
         _write_csv(out / "sensitivity.csv", sensitivity_rows)
     _write_csv(out / "failures.csv", failures, (*episodes[0], "reason") if episodes else ())
@@ -451,6 +494,9 @@ def main() -> int:
         timing_step_rows=timing_step_rows,
         calibration_rows=calibration_rows,
         sensitivity_rows=sensitivity_rows,
+        decomposition_rows=decomposition_rows,
+        position_bias_rows=position_bias_rows,
+        flip_rows=flip_rows,
         focus_policy=focus,
         split=split,
         backend=backend,
@@ -490,6 +536,8 @@ def main() -> int:
                 calibration_rows=calibration_rows,
                 calibration_bins=calibration_bins,
                 sensitivity_rows=sensitivity_rows,
+                decomposition_rows=decomposition_rows,
+                position_bias_rows=position_bias_rows,
             )
     print(
         json.dumps(
