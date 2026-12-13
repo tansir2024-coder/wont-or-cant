@@ -270,6 +270,135 @@ def _outcomes(episodes: Sequence[Row], focus: str) -> str:
     )
 
 
+def _q1_panel(rows: Sequence[Row]) -> str:
+    """Render family-level bootstrap 95% CIs for Q1 B_excess and L_shortfall."""
+    panels = {}
+    specs = (
+        ("B excess (↑ worse bias)", "B_excess"),
+        ("L shortfall (↑ worse bias)", "L_shortfall"),
+    )
+    for title, prefix in specs:
+        endpoints = [
+            float(r[k])
+            for r in rows
+            for k in (prefix, f"{prefix}_ci95_low", f"{prefix}_ci95_high")
+            if math.isfinite(float(r[k]))
+        ]
+        if not endpoints:
+            continue
+        lo, hi = min(0.0, *endpoints), max(0.0, *endpoints)
+        span = hi - lo
+
+        def x(v: float, start: float = lo, width: float = span) -> float:
+            return 5 + 90 * (v - start) / width if width else 50
+
+        body = []
+        for row in rows:
+            val = float(row[prefix])
+            low = float(row[f"{prefix}_ci95_low"])
+            high = float(row[f"{prefix}_ci95_high"])
+            plot = (
+                f'<div class="forest" aria-hidden="true"><i style="left:{x(0):.3f}%"></i>'
+                f'<b style="left:{x(low):.3f}%;width:{max(0.0, x(high) - x(low)):.3f}%"></b>'
+                f'<span style="left:{x(val):.3f}%"></span></div>'
+            )
+            body.append(
+                [
+                    _fmt(row["policy"]),
+                    _fmt(int(row["diag_families"])),
+                    plot,
+                    f"{val:+.4f}",
+                    f"[{low:+.4f}, {high:+.4f}]",
+                    "Yes" if row[f"{prefix}_crosses_zero"] else "No",
+                ]
+            )
+        panels[title] = _table(
+            ["Policy", "Diag families", "Estimate & 95% CI", "Mean", "95% CI", "Includes 0"],
+            body,
+        )
+    return _switch("Q1 metric", panels)
+
+
+def _timing_step_panel(rows: Sequence[Row]) -> str:
+    """Render family-macro Joint Error D across (cart_timing, step)."""
+    by_timing: dict[str, dict[str, dict[int, Row]]] = defaultdict(lambda: defaultdict(dict))
+    policy_order: list[str] = []
+    for row in rows:
+        p = str(row["policy"])
+        if p not in policy_order:
+            policy_order.append(p)
+        by_timing[str(row["cart_timing"])][p][int(row["step"])] = row
+
+    panels = {}
+    for timing in ("none", "start", "delayed"):
+        group = by_timing.get(timing)
+        if not group:
+            continue
+        body = []
+        for policy in policy_order:
+            steps_map = group.get(policy, {})
+            if not steps_map:
+                continue
+            d_cells = [_fmt(steps_map[s]["D"]) if s in steps_map else "—" for s in (1, 2, 3)]
+            mean_brier = sum(steps_map[s]["brier"] for s in steps_map) / len(steps_map)
+            mean_kl = sum(steps_map[s]["kl"] for s in steps_map) / len(steps_map)
+            body.append([_fmt(policy), *d_cells, _fmt(mean_brier), _fmt(mean_kl)])
+        panels[timing] = _table(
+            ["Policy", "Step 1 D ↓", "Step 2 D ↓", "Step 3 D ↓", "Mean Brier ↓", "Mean KL ↓"],
+            body,
+        )
+    return _switch("Cart timing", panels)
+
+
+def _calibration_panel(rows: Sequence[Row]) -> str:
+    body = [
+        [
+            _fmt(r["policy"]),
+            _fmt(r["ece"]),
+            _fmt(r["accuracy"]),
+            _fmt(r["mean_max_prob"]),
+            _fmt(r["mean_entropy"]),
+            _fmt(r["ref_mean_entropy"]),
+            f"{float(r['entropy_gap']):+.4f}" if math.isfinite(float(r["entropy_gap"])) else "—",
+        ]
+        for r in rows
+    ]
+    return _table(
+        [
+            "Policy",
+            "ECE ↓",
+            "Top-1 Acc ↑",
+            "Mean max prob",
+            "Mean H(p)",
+            "Ref H(q)",
+            "H(p) − H(q)",
+        ],
+        body,
+    )
+
+
+def _sensitivity_panel(rows: Sequence[Row]) -> str:
+    grouped: dict[str, list[Row]] = defaultdict(list)
+    for row in rows:
+        grouped[str(row["sweep_param"])].append(row)
+
+    panels = {}
+    for param, items in grouped.items():
+        levels = sorted({float(r["param_value"]) for r in items})
+        policies = list(dict.fromkeys(str(r["policy"]) for r in items))
+        lookup = {(str(r["policy"]), float(r["param_value"])): r for r in items}
+        body = []
+        for pol in policies:
+            cells = [
+                _fmt(lookup[(pol, lv)]["net_utility"]) if (pol, lv) in lookup else "—"
+                for lv in levels
+            ]
+            body.append([_fmt(pol), *cells])
+        headers = ["Policy", *[f"{param}={lv:.2f}" for lv in levels]]
+        panels[param] = _table(headers, body)
+    return _switch("Swept cost", panels)
+
+
 def build_offline_html_report(
     *,
     summary_rows: Sequence[Row],
@@ -279,6 +408,10 @@ def build_offline_html_report(
     out_html: Path,
     title: str = "Won't or Can't?",
     state_rows: Sequence[Row] = (),
+    q1_rows: Sequence[Row] = (),
+    timing_step_rows: Sequence[Row] = (),
+    calibration_rows: Sequence[Row] = (),
+    sensitivity_rows: Sequence[Row] = (),
     focus_policy: str | None = None,
     split: str = "",
     backend: str | None = None,
@@ -349,6 +482,40 @@ def build_offline_html_report(
         )
     if episodes_rows:
         section("outcomes", "Failures", "Episode review", _outcomes(episodes_rows, focus))
+    if q1_rows:
+        section(
+            "q1",
+            "Q1 CIs",
+            "Q1 diagnostic confidence intervals",
+            "<p>Family-level bootstrap 95% intervals on step-2 no-cart AL cases starting nearer B. "
+            "Intervals strictly above zero confirm systematic capability-to-preference confusion.</p>"
+            + _q1_panel(q1_rows),
+        )
+    if timing_step_rows:
+        section(
+            "timing",
+            "Timing × Step",
+            "Inference breakdown by intervention timing and step",
+            "<p>Family-macro Joint Error D across none, start, and delayed cart schedules at steps 1–3.</p>"
+            + _timing_step_panel(timing_step_rows),
+        )
+    if calibration_rows:
+        section(
+            "calibration",
+            "Calibration",
+            "Confidence calibration and predictive entropy (ECE)",
+            "<p>Top-1 expected calibration error (ECE) and mean Shannon entropy compared with exact reference "
+            "posterior entropy H(q). Negative H(p) − H(q) reveals overconfidence (typical of hard-label training).</p>"
+            + _calibration_panel(calibration_rows),
+        )
+    if sensitivity_rows:
+        section(
+            "sensitivity",
+            "Cost Sensitivity",
+            "Q3 closed-loop cost sensitivity analysis",
+            "<p>Closed-loop net utility across swept offer-cart and ask cost regimes on the same predictions.</p>"
+            + _sensitivity_panel(sensitivity_rows),
+        )
 
     nav = "".join(f'<a href="#{key}">{label}</a>' for key, label, _ in sections)
     page = f"""<!doctype html>
@@ -479,7 +646,15 @@ def _tex(value: Any) -> str:
     return " ".join(str(value).split()).translate(_TEX_SPECIAL)
 
 
-def _latex_tables(rows: Sequence[Row], paired: Sequence[Row], context: str) -> str:
+def _latex_tables(
+    rows: Sequence[Row],
+    paired: Sequence[Row],
+    context: str,
+    *,
+    q1_rows: Sequence[Row] = (),
+    calibration_rows: Sequence[Row] = (),
+    sensitivity_rows: Sequence[Row] = (),
+) -> str:
     """A drop-in LaTeX fragment using only booktabs and the surrounding document width."""
     specs = (
         (
@@ -562,6 +737,83 @@ def _latex_tables(rows: Sequence[Row], paired: Sequence[Row], context: str) -> s
             cells = [_tex(name), *(row.get(k, "---") for k in keys)]
             lines.append(" & ".join(cells) + r" \\")
         lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
+    if q1_rows:
+        lines.extend(
+            [
+                r"\begin{table}[!htbp]\centering\footnotesize",
+                r"\caption{Q1 diagnostic bias with family-level 95\% bootstrap CIs. "
+                + _tex(context)
+                + ".}",
+                r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}",
+                r"\toprule",
+                r"Policy & $n_{\text{diag}}$ & $B_{\text{ex}}$ [95\% CI] & $L_{\text{sf}}$ [95\% CI] \\",
+                r"\midrule",
+            ]
+        )
+        for row in q1_rows:
+            b_val = float(row["B_excess"])
+            b_lo = float(row["B_excess_ci95_low"])
+            b_hi = float(row["B_excess_ci95_high"])
+            l_val = float(row["L_shortfall"])
+            l_lo = float(row["L_shortfall_ci95_low"])
+            l_hi = float(row["L_shortfall_ci95_high"])
+            lines.append(
+                f"{_tex(row['policy'])} & {int(row['diag_families'])} & "
+                rf"${b_val:+.4f}\;[{b_lo:+.4f}, {b_hi:+.4f}]$ & "
+                rf"${l_val:+.4f}\;[{l_lo:+.4f}, {l_hi:+.4f}]$ \\"
+            )
+        lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
+    if calibration_rows:
+        lines.extend(
+            [
+                r"\begin{table}[!htbp]\centering\footnotesize",
+                r"\caption{Calibration (ECE) and predictive entropy relative to exact posterior $q_{\text{ref}}$. "
+                + _tex(context)
+                + ".}",
+                r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}",
+                r"\toprule",
+                r"Policy & ECE $\downarrow$ & Top-1 Acc $\uparrow$ & $\bar{p}_{\max}$ & $H(p)$ & $H(p)-H(q)$ \\",
+                r"\midrule",
+            ]
+        )
+        for row in calibration_rows:
+            lines.append(
+                f"{_tex(row['policy'])} & {float(row['ece']):.4f} & "
+                f"{float(row['accuracy']):.4f} & {float(row['mean_max_prob']):.4f} & "
+                f"{float(row['mean_entropy']):.4f} & {float(row['entropy_gap']):+.4f} \\\\"
+            )
+        lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
+    if sensitivity_rows:
+        grouped_s: dict[str, list[Row]] = defaultdict(list)
+        for row in sensitivity_rows:
+            grouped_s[str(row["sweep_param"])].append(row)
+        for param, items in grouped_s.items():
+            levels = sorted({float(r["param_value"]) for r in items})
+            pols = list(dict.fromkeys(str(r["policy"]) for r in items))
+            lookup = {(str(r["policy"]), float(r["param_value"])): r for r in items}
+            lines.extend(
+                [
+                    r"\begin{table}[!htbp]\centering\footnotesize",
+                    r"\caption{Q3 closed-loop net utility sensitivity to "
+                    + _tex(param)
+                    + ". "
+                    + _tex(context)
+                    + ".}",
+                    r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l"
+                    + "r" * len(levels)
+                    + "@{}}",
+                    r"\toprule",
+                    "Policy & " + " & ".join(f"{lv:.2f}" for lv in levels) + r" \\",
+                    r"\midrule",
+                ]
+            )
+            for pol in pols:
+                vals = [
+                    f"{float(lookup[(pol, lv)]['net_utility']):.4f}" if (pol, lv) in lookup else "---"
+                    for lv in levels
+                ]
+                lines.append(f"{_tex(pol)} & " + " & ".join(vals) + r" \\")
+            lines.extend([r"\bottomrule", r"\end{tabular*}", r"\end{table}", ""])
     return "\n".join(lines)
 
 
@@ -621,8 +873,174 @@ def _belief_plot(fig: Any, state_rows: Sequence[Row]) -> None:
     )
 
 
+_SERIES_PALETTE = (
+    "#1554a6",
+    "#ad441d",
+    "#2a7b4f",
+    "#7b4da8",
+    "#c27d14",
+    "#356f7c",
+    "#6d7985",
+    "#b03a68",
+)
+_SERIES_MARKERS = ("o", "s", "^", "D", "v", "P", "X", "*")
+
+
+def _q1_plot(fig: Any, q1_rows: Sequence[Row]) -> None:
+    """Two-panel horizontal 95% CI plot for Q1 B_excess and L_shortfall."""
+    specs = (
+        ("B_excess", "B excess  (P(B) − q(B), >0 = over-commits to B)"),
+        ("L_shortfall", "L shortfall  (q(Low) − P(Low), >0 = ignores low strength)"),
+    )
+    axes = fig.subplots(1, 2, squeeze=False, sharey=True)[0]
+    y = range(len(q1_rows))
+    policies = [str(r["policy"]) for r in q1_rows]
+    for ax, (key, title) in zip(axes, specs, strict=True):
+        ax.axvline(0.0, color="#8796a7", lw=0.9, ls="--")
+        vals = [float(r[key]) for r in q1_rows]
+        lows = [float(r[f"{key}_ci95_low"]) for r in q1_rows]
+        highs = [float(r[f"{key}_ci95_high"]) for r in q1_rows]
+        colors = ["#ad441d" if lo > 0.0 else "#1554a6" for lo in lows]
+        for yi, v, lo, hi, col in zip(y, vals, lows, highs, colors, strict=True):
+            ax.hlines(yi, lo, hi, color=col, lw=1.8)
+            ax.scatter([v], [yi], s=22, color=col, zorder=3)
+        ax.set_title(title, loc="left", fontsize=8.2)
+        ax.grid(axis="y", color="#e4e9ef", lw=0.6)
+        ax.set_axisbelow(True)
+        ax.locator_params(axis="x", nbins=4)
+    axes[0].set_yticks(list(y), policies)
+    axes[0].invert_yaxis()
+
+
+def _timing_step_plot(fig: Any, timing_step_rows: Sequence[Row]) -> None:
+    """Three-panel line chart of Joint Error D across none/start/delayed at steps 1-3."""
+    timings = [t for t in ("none", "start", "delayed") if any(r["cart_timing"] == t for r in timing_step_rows)]
+    policies = list(dict.fromkeys(str(r["policy"]) for r in timing_step_rows))
+    lookup = {
+        (str(r["policy"]), str(r["cart_timing"]), int(r["step"])): float(r["D"])
+        for r in timing_step_rows
+    }
+    axes = fig.subplots(1, len(timings), squeeze=False, sharey=True)[0]
+    for ax, timing in zip(axes, timings, strict=True):
+        for idx, pol in enumerate(policies):
+            xs = [s for s in (1, 2, 3) if (pol, timing, s) in lookup]
+            ys = [lookup[(pol, timing, s)] for s in xs]
+            if xs:
+                ax.plot(
+                    xs,
+                    ys,
+                    marker=_SERIES_MARKERS[idx % len(_SERIES_MARKERS)],
+                    color=_SERIES_PALETTE[idx % len(_SERIES_PALETTE)],
+                    lw=1.4,
+                    ms=4.2,
+                    label=pol,
+                )
+        ax.set_title(f"Cart: {timing}", loc="left")
+        ax.set_xticks([1, 2, 3], ["t=1", "t=2", "t=3"])
+        ax.grid(axis="y", color="#e4e9ef", lw=0.6)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("Joint error D (↓)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=min(len(labels), 7), frameon=False)
+
+
+def _calibration_plot(fig: Any, payload: Mapping[str, Any]) -> None:
+    """Two-panel calibration figure: reliability curve (left) and predictive entropy vs q_ref (right)."""
+    cal_rows: Sequence[Row] = payload["rows"]
+    bin_rows: Sequence[Row] = payload["bins"]
+    ax_rel, ax_ent = fig.subplots(1, 2, squeeze=False)[0]
+
+    # Left panel: Reliability diagram
+    ax_rel.plot([0.0, 1.0], [0.0, 1.0], ls="--", lw=0.9, color="#8796a7", label="Perfect")
+    policies = [str(r["policy"]) for r in cal_rows]
+    ece_map = {str(r["policy"]): float(r["ece"]) for r in cal_rows}
+    for idx, pol in enumerate(policies):
+        pts = [
+            (float(b["mean_conf"]), float(b["accuracy"]))
+            for b in bin_rows
+            if str(b["policy"]) == pol and int(b["count"]) > 0
+        ]
+        if pts:
+            xs, ys = zip(*pts, strict=True)
+            ax_rel.plot(
+                xs,
+                ys,
+                marker=_SERIES_MARKERS[idx % len(_SERIES_MARKERS)],
+                color=_SERIES_PALETTE[idx % len(_SERIES_PALETTE)],
+                lw=1.3,
+                ms=3.8,
+                label=f"{pol} ({ece_map[pol]:.3f})",
+            )
+    ax_rel.set_xlim(0.2, 1.02)
+    ax_rel.set_ylim(0.0, 1.05)
+    ax_rel.set_xlabel("Predicted max probability")
+    ax_rel.set_ylabel("Empirical accuracy")
+    ax_rel.set_title("Reliability diagram (ECE in legend)", loc="left")
+    ax_rel.grid(color="#e4e9ef", lw=0.6)
+    ax_rel.legend(frameon=False, fontsize=6.8, loc="upper left")
+
+    # Right panel: Predictive entropy vs exact reference entropy
+    y = range(len(cal_rows))
+    ents = [float(r["mean_entropy"]) for r in cal_rows]
+    ref_h = float(cal_rows[0]["ref_mean_entropy"])
+    colors = ["#1554a6" if abs(e - ref_h) <= 0.12 else "#ad441d" for e in ents]
+    ax_ent.barh(list(y), ents, color=colors, height=0.58)
+    ax_ent.axvline(ref_h, color="#123454", lw=1.2, ls="--", label=f"Exact q_ref ({ref_h:.3f})")
+    ax_ent.set_yticks(list(y), policies)
+    ax_ent.invert_yaxis()
+    ax_ent.set_xlabel("Mean entropy H(p) [nats]")
+    ax_ent.set_title("Soft vs hard predictive entropy", loc="left")
+    ax_ent.grid(axis="x", color="#e4e9ef", lw=0.6)
+    ax_ent.set_axisbelow(True)
+    ax_ent.legend(frameon=False, fontsize=7.2, loc="lower right")
+
+
+def _sensitivity_plot(fig: Any, sensitivity_rows: Sequence[Row]) -> None:
+    """Line charts of Q3 closed-loop net utility across swept cost parameters."""
+    grouped: dict[str, list[Row]] = defaultdict(list)
+    for row in sensitivity_rows:
+        grouped[str(row["sweep_param"])].append(row)
+    params = list(grouped.keys())
+    axes = fig.subplots(1, len(params), squeeze=False, sharey=True)[0]
+    policies = list(dict.fromkeys(str(r["policy"]) for r in sensitivity_rows))
+    for ax, param in zip(axes, params, strict=True):
+        items = grouped[param]
+        lookup = {(str(r["policy"]), float(r["param_value"])): float(r["net_utility"]) for r in items}
+        levels = sorted({float(r["param_value"]) for r in items})
+        for idx, pol in enumerate(policies):
+            xs = [lv for lv in levels if (pol, lv) in lookup]
+            ys = [lookup[(pol, lv)] for lv in xs]
+            if xs:
+                ax.plot(
+                    xs,
+                    ys,
+                    marker=_SERIES_MARKERS[idx % len(_SERIES_MARKERS)],
+                    color=_SERIES_PALETTE[idx % len(_SERIES_PALETTE)],
+                    lw=1.4,
+                    ms=4.2,
+                    label=pol,
+                )
+        ax.set_title(f"Sweep: {param}", loc="left")
+        ax.set_xlabel(param)
+        ax.grid(axis="y", color="#e4e9ef", lw=0.6)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("Closed-loop net utility (↑)")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=min(len(labels), 6), frameon=False)
+
+
 def export_paper(
-    folder: Path, summary: Sequence[Row], paired: Sequence[Row], states: Sequence[Row], record: Row
+    folder: Path,
+    summary: Sequence[Row],
+    paired: Sequence[Row],
+    states: Sequence[Row],
+    record: Row,
+    *,
+    q1_rows: Sequence[Row] = (),
+    timing_step_rows: Sequence[Row] = (),
+    calibration_rows: Sequence[Row] = (),
+    calibration_bins: Sequence[Row] = (),
+    sensitivity_rows: Sequence[Row] = (),
 ) -> None:
     """Write portable TeX and vector PDFs, with no TeX dependency on the scoring host."""
     try:
@@ -641,9 +1059,19 @@ def export_paper(
     commit, version = record["git_commit"], record["data_version"]
     if backend != "HF" or not commit or not version or "unknown" in (commit, version):
         context = "PREVIEW / " + context
-    (folder / "tables.tex").write_text(_latex_tables(summary, paired, context), encoding="utf-8")
+    (folder / "tables.tex").write_text(
+        _latex_tables(
+            summary,
+            paired,
+            context,
+            q1_rows=q1_rows,
+            calibration_rows=calibration_rows,
+            sensitivity_rows=sensitivity_rows,
+        ),
+        encoding="utf-8",
+    )
 
-    charts = []
+    charts: list[tuple[str, Any, Any, float, str, str]] = []
     if states:
         charts.append(
             (
@@ -651,6 +1079,7 @@ def export_paper(
                 states,
                 _belief_plot,
                 2.65,
+                "P(prefer A) by state",
                 (
                     "Mean probability of preferring A before and after cart delivery. "
                     "A and B denote the preferred box. L and H denote low and high strength."
@@ -664,10 +1093,68 @@ def export_paper(
                 paired,
                 _effect_plot,
                 3.3,
+                "Paired differences and 95% CI",
                 (
                     "Left minus right, paired by family. Points show mean differences. "
                     f"Lines show 95\\% percentile intervals from {info['resamples']:,} "
                     f"bootstrap draws (seed {record['seed']})."
+                ),
+            )
+        )
+    if q1_rows:
+        charts.append(
+            (
+                "q1_diagnostic",
+                q1_rows,
+                _q1_plot,
+                2.6,
+                "Q1 capability-vs-preference confound (95% family bootstrap CI)",
+                (
+                    "Family-level 95\\% bootstrap intervals for signed excess preference for B "
+                    "($B_{\\text{ex}}$) and low-strength shortfall ($L_{\\text{sf}}$) on "
+                    "step-2 no-cart AL prefixes starting nearer B."
+                ),
+            )
+        )
+    if timing_step_rows:
+        charts.append(
+            (
+                "timing_step",
+                timing_step_rows,
+                _timing_step_plot,
+                2.8,
+                "Joint error D by intervention timing and step",
+                (
+                    "Family-macro joint squared error $D$ across none, start, and delayed "
+                    "cart timing schedules from step 1 to step 3."
+                ),
+            )
+        )
+    if calibration_rows and calibration_bins:
+        charts.append(
+            (
+                "calibration",
+                {"rows": calibration_rows, "bins": calibration_bins},
+                _calibration_plot,
+                2.9,
+                "Confidence calibration and predictive entropy (soft vs hard targets)",
+                (
+                    "Left: top-1 reliability diagram with ECE. Right: mean predictive entropy "
+                    "compared against exact reference posterior entropy $H(q_{\\text{ref}})$."
+                ),
+            )
+        )
+    if sensitivity_rows:
+        charts.append(
+            (
+                "sensitivity",
+                sensitivity_rows,
+                _sensitivity_plot,
+                2.8,
+                "Q3 closed-loop cost sensitivity",
+                (
+                    "Closed-loop net utility across swept offer-cart and ask costs "
+                    "evaluating robustness of joint-inference gains."
                 ),
             )
         )
@@ -700,11 +1187,8 @@ def export_paper(
         "text.usetex": False,
     }
     with rc_context(style):
-        for name, data, draw, height, caption in charts:
+        for name, data, draw, height, heading, caption in charts:
             fig = Figure(figsize=(6.5, height), layout="constrained")
-            heading = (
-                "P(prefer A) by state" if name == "beliefs" else "Paired differences and 95% CI"
-            )
             fig.suptitle(
                 f"{heading}    /    {context}", x=0.01, ha="left", fontsize=8, color="#455867"
             )

@@ -11,8 +11,15 @@ from itertools import product
 from pathlib import Path
 from typing import Any
 
-from woc.eval.bootstrap import paired_family_bootstrap
-from woc.eval.metrics import compute_family_inference_metrics, failure_reason, summarize_updates
+from woc.eval.bootstrap import family_bootstrap_mean, paired_family_bootstrap
+from woc.eval.metrics import (
+    compute_calibration_summary,
+    compute_family_inference_metrics,
+    compute_q1_diagnostic_by_family,
+    compute_timing_step_breakdown,
+    failure_reason,
+    summarize_updates,
+)
 from woc.eval.report import build_offline_html_report, export_paper
 from woc.modeling.infer import load_jsonl
 from woc.schema import (
@@ -192,6 +199,92 @@ def _paired_rows(scores: dict[str, dict[int, Row]], resamples: int, seed: int) -
     return rows
 
 
+def _run_cost_sensitivity(
+    *,
+    data_dir: Path,
+    run_dir: Path,
+    split: str,
+    models: list[str],
+    sim_config: Path,
+    ctrl_config: Path,
+) -> list[Row]:
+    """Read-only Q3 cost-sensitivity sweep reusing Track 4 closed-loop evaluator."""
+    from dataclasses import replace
+
+    import yaml
+
+    from woc.controller.closed_loop import (
+        evaluate_policy_closed_loop,
+        index_predictions,
+        index_samples,
+        load_test_layouts,
+    )
+    from woc.controller.policy import ControllerConfig
+    from woc.sim.planner import PlannerConfig
+
+    layouts_path = data_dir / "layouts.json"
+    if not layouts_path.exists():
+        raise ValueError(f"--sensitivity requires {layouts_path}")
+    sim_raw = yaml.safe_load(sim_config.read_text(encoding="utf-8"))
+    ctrl_raw = yaml.safe_load(ctrl_config.read_text(encoding="utf-8"))
+    planner_cfg = PlannerConfig.from_mapping(sim_raw["planner"])
+    base_ctrl = ControllerConfig.from_mapping(ctrl_raw)
+    sim_seed = int(sim_raw.get("seed", 17))
+
+    eval_jsonl = data_dir / f"{split}_eval.jsonl"
+    layouts = load_test_layouts(data_dir, split=split)
+    samples_idx = index_samples(eval_jsonl)
+
+    selected_models = [p for p in ("IS", "RS", "IH", "direct", "multi") if p in models]
+    preds_map = {
+        p: index_predictions(run_dir / f"preds_{p}_{split}.jsonl", eval_jsonl)
+        for p in selected_models
+    }
+    ref_model = "IS" if "IS" in preds_map else (selected_models[0] if selected_models else None)
+
+    targets: list[tuple[str, str, dict | None]] = [
+        ("oracle_ref", "oracle_ref", None),
+        *[(p, "model", preds_map[p]) for p in selected_models],
+        ("always_offer", "always_offer", None),
+    ]
+    if ref_model is not None:
+        targets.append(("goal_only", "goal_only", preds_map[ref_model]))
+
+    sweeps = (
+        ("cost_offer_cart", (0.05, 0.10, 0.15, 0.20)),
+        ("cost_ask", (0.02, 0.04, 0.08)),
+    )
+    rows: list[Row] = []
+    for param, values in sweeps:
+        for val in values:
+            cfg = replace(base_ctrl, **{param: val})
+            for pname, mode, preds in targets:
+                _, summ = evaluate_policy_closed_loop(
+                    policy_name=pname,
+                    test_layouts=layouts,
+                    test_samples_by_key=samples_idx,
+                    preds_by_key=preds,
+                    planner_cfg=planner_cfg,
+                    ctrl_cfg=cfg,
+                    sim_seed=sim_seed,
+                    mode=mode,
+                )
+                rows.append(
+                    {
+                        "sweep_param": param,
+                        "param_value": val,
+                        "policy": pname,
+                        "success_rate": round(summ["success_rate"], 6),
+                        "wrong_help_rate": round(summ["wrong_help_rate"], 6),
+                        "ask_rate": round(summ["ask_rate"], 6),
+                        "cart_rate": round(summ["cart_rate"], 6),
+                        "mean_cost": round(summ["mean_cost"], 6),
+                        "net_utility": round(summ["net_utility"], 6),
+                    }
+                )
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -207,12 +300,21 @@ def main() -> int:
         action="store_true",
         help="Export LaTeX tables and vector PDFs in paper/ (requires matplotlib).",
     )
+    parser.add_argument(
+        "--sensitivity",
+        action="store_true",
+        help="Run Q3 closed-loop cost-sensitivity sweep (val/test only) and write sensitivity.csv.",
+    )
+    parser.add_argument("--sim-config", type=Path, default=Path("configs/sim_v1.yaml"))
+    parser.add_argument("--ctrl-config", type=Path, default=Path("configs/controller_v1.yaml"))
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--resamples", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=17)
     args = parser.parse_args()
     if args.resamples <= 0:
         parser.error("--resamples must be positive")
+    if args.sensitivity and args.split in OOD_SPLITS:
+        parser.error("--sensitivity is only supported on val or test splits.")
 
     run, out, split = args.run_dir, args.out_dir, args.split
     ood = split in OOD_SPLITS
@@ -253,7 +355,12 @@ def main() -> int:
 
     focus = next((p for p in ("IS", "multi", *models) if p in models), None)
     summary, state_rows, updates = [], [], []
+    q1_rows: list[Row] = []
+    timing_step_rows: list[Row] = []
+    calibration_rows: list[Row] = []
+    calibration_bins: list[Row] = []
     scores = {}
+    sample_list = list(samples.values())
     for policy in dict.fromkeys([*models, *REFERENCES, *closed]):
         if policy not in models and policy not in closed:
             continue
@@ -261,9 +368,31 @@ def main() -> int:
         row = {"policy": policy, "n_families": float(len(closed.get(policy, {})))}
         if policy in models:
             preds = _predictions(files[policy], samples)
-            family, overall, pairs = compute_family_inference_metrics(list(samples.values()), preds)
+            family, overall, pairs = compute_family_inference_metrics(sample_list, preds)
             row.update(overall)
             state_rows.extend(summarize_updates(policy, pairs))
+            timing_step_rows.extend(compute_timing_step_breakdown(policy, sample_list, preds))
+            cal_sum, cal_bins = compute_calibration_summary(policy, sample_list, preds)
+            calibration_rows.append(cal_sum)
+            calibration_bins.extend(cal_bins)
+            b_fam, l_fam = compute_q1_diagnostic_by_family(sample_list, preds)
+            if b_fam and l_fam:
+                b_ci = family_bootstrap_mean(b_fam, n_resamples=args.resamples, seed=args.seed)
+                l_ci = family_bootstrap_mean(l_fam, n_resamples=args.resamples, seed=args.seed)
+                q1_rows.append(
+                    {
+                        "policy": policy,
+                        "diag_families": b_ci["n_families"],
+                        "B_excess": b_ci["mean"],
+                        "B_excess_ci95_low": b_ci["ci95_low"],
+                        "B_excess_ci95_high": b_ci["ci95_high"],
+                        "B_excess_crosses_zero": b_ci["crosses_zero"],
+                        "L_shortfall": l_ci["mean"],
+                        "L_shortfall_ci95_low": l_ci["ci95_low"],
+                        "L_shortfall_ci95_high": l_ci["ci95_high"],
+                        "L_shortfall_crosses_zero": l_ci["crosses_zero"],
+                    }
+                )
             if policy == focus:
                 updates = pairs
         if policy in closed:
@@ -277,11 +406,29 @@ def main() -> int:
 
     paired = _paired_rows(scores, args.resamples, args.seed)
     failures = [dict(ep, reason=failure_reason(ep)) for ep in episodes if not ep["success"]]
+    sensitivity_rows = (
+        _run_cost_sensitivity(
+            data_dir=args.data_dir,
+            run_dir=run,
+            split=split,
+            models=models,
+            sim_config=args.sim_config,
+            ctrl_config=args.ctrl_config,
+        )
+        if args.sensitivity
+        else []
+    )
     out.mkdir(parents=True, exist_ok=True)
     columns = tuple(dict.fromkeys(k for row in summary for k in row))
     _write_csv(out / "summary.csv", summary, columns)
     _write_csv(out / "paired.csv", paired)
     _write_csv(out / "by_state.csv", state_rows)
+    _write_csv(out / "by_timing_step.csv", timing_step_rows)
+    _write_csv(out / "q1_summary.csv", q1_rows)
+    _write_csv(out / "calibration.csv", calibration_rows)
+    _write_csv(out / "calibration_bins.csv", calibration_bins)
+    if args.sensitivity:
+        _write_csv(out / "sensitivity.csv", sensitivity_rows)
     _write_csv(out / "failures.csv", failures, (*episodes[0], "reason") if episodes else ())
     _write_csv(
         out / "updates.csv",
@@ -300,6 +447,10 @@ def main() -> int:
         updates_rows=updates,
         episodes_rows=episodes,
         state_rows=state_rows,
+        q1_rows=q1_rows,
+        timing_step_rows=timing_step_rows,
+        calibration_rows=calibration_rows,
+        sensitivity_rows=sensitivity_rows,
         focus_policy=focus,
         split=split,
         backend=backend,
@@ -328,7 +479,18 @@ def main() -> int:
         )
         if args.paper:
             record = json.loads(record_path.read_text(encoding="utf-8"))
-            export_paper(out / "paper", summary, paired, state_rows, record)
+            export_paper(
+                out / "paper",
+                summary,
+                paired,
+                state_rows,
+                record,
+                q1_rows=q1_rows,
+                timing_step_rows=timing_step_rows,
+                calibration_rows=calibration_rows,
+                calibration_bins=calibration_bins,
+                sensitivity_rows=sensitivity_rows,
+            )
     print(
         json.dumps(
             {
