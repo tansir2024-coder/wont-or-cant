@@ -5,7 +5,10 @@ from itertools import permutations
 
 from woc.modeling.infer import predict_unique_texts
 from woc.modeling.train import (
+    TailWeightAverager,
     _canonical_reorder_indices,
+    build_optimizer_param_groups,
+    cosine_lr_multiplier,
     micro_batches,
     truncate_by_token_budget,
 )
@@ -109,3 +112,111 @@ class TestUniqueInference(unittest.TestCase):
         self.assertEqual([p["sample_id"] for p in preds], ["short_1", "long_1", "mid_1", "short_2"])
         self.assertEqual(preds[0]["probs"], [0.4, 0.3, 0.2, 0.1])
         self.assertEqual(preds[3]["probs"], [0.1, 0.2, 0.3, 0.4])
+
+
+class _FakeTensor:
+    """Minimal torch-free tensor stub for CPU contract testing of LoRA+ and tail averaging."""
+
+    def __init__(self, value: float, requires_grad: bool = True) -> None:
+        self.value = float(value)
+        self.requires_grad = requires_grad
+        self.device = "cpu"
+        self.dtype = "float32"
+
+    @property
+    def data(self) -> "_FakeTensor":
+        return self
+
+    def detach(self) -> "_FakeTensor":
+        return _FakeTensor(self.value, requires_grad=False)
+
+    def float(self) -> "_FakeTensor":
+        return _FakeTensor(self.value, requires_grad=False)
+
+    def clone(self) -> "_FakeTensor":
+        return _FakeTensor(self.value, requires_grad=False)
+
+    def to(self, *, device: str, dtype: str) -> "_FakeTensor":
+        return _FakeTensor(self.value, requires_grad=False)
+
+    def lerp_(self, other: "_FakeTensor", weight: float) -> "_FakeTensor":
+        self.value = self.value + weight * (other.value - self.value)
+        return self
+
+    def copy_(self, other: "_FakeTensor") -> "_FakeTensor":
+        self.value = other.value
+        return self
+
+
+class TestLoRAPlusAndTailAveraging(unittest.TestCase):
+    def test_build_optimizer_param_groups_splits_lora_b_with_ratio(self):
+        p_a = _FakeTensor(1.0, requires_grad=True)
+        p_b = _FakeTensor(2.0, requires_grad=True)
+        p_frozen = _FakeTensor(3.0, requires_grad=False)
+        named = [
+            ("model.layers.0.self_attn.q_proj.lora_A.default.weight", p_a),
+            ("model.layers.0.self_attn.q_proj.lora_B.default.weight", p_b),
+            ("model.layers.0.self_attn.q_proj.base_layer.weight", p_frozen),
+        ]
+
+        same = build_optimizer_param_groups(named, lr=5e-5, weight_decay=0.01, lora_plus_lr_ratio=1.0)
+        self.assertEqual(len(same), 1)
+        self.assertEqual(same[0]["params"], [p_a, p_b])
+        self.assertAlmostEqual(same[0]["lr"], 5e-5)
+
+        split = build_optimizer_param_groups(named, lr=5e-5, weight_decay=0.01, lora_plus_lr_ratio=4.0)
+        self.assertEqual(len(split), 2)
+        self.assertEqual(split[0]["params"], [p_a])
+        self.assertAlmostEqual(split[0]["lr"], 5e-5)
+        self.assertEqual(split[1]["params"], [p_b])
+        self.assertAlmostEqual(split[1]["lr"], 2e-4)
+
+        with self.assertRaises(ValueError):
+            build_optimizer_param_groups(named, lr=5e-5, lora_plus_lr_ratio=0.0)
+
+    def test_cosine_lr_multiplier_warmup_and_floor(self):
+        self.assertAlmostEqual(
+            cosine_lr_multiplier(0, warmup_steps=10, total_steps=100, min_lr_ratio=0.1), 0.0
+        )
+        self.assertAlmostEqual(
+            cosine_lr_multiplier(5, warmup_steps=10, total_steps=100, min_lr_ratio=0.1), 0.5
+        )
+        self.assertAlmostEqual(
+            cosine_lr_multiplier(10, warmup_steps=10, total_steps=100, min_lr_ratio=0.1), 1.0
+        )
+        self.assertAlmostEqual(
+            cosine_lr_multiplier(100, warmup_steps=10, total_steps=100, min_lr_ratio=0.1), 0.1
+        )
+        self.assertAlmostEqual(
+            cosine_lr_multiplier(100, warmup_steps=10, total_steps=100, min_lr_ratio=0.0), 0.0
+        )
+
+    def test_tail_weight_averager_swa_and_ema(self):
+        p_a = _FakeTensor(0.0, requires_grad=True)
+        p_frozen = _FakeTensor(9.0, requires_grad=False)
+        named = [("lora_A", p_a), ("frozen", p_frozen)]
+
+        swa = TailWeightAverager(total_steps=10, start_frac=0.7, ema_decay=None)
+        self.assertEqual(swa.start_step, 8)
+        for step in range(1, 11):
+            p_a.value = float(step)
+            recorded = swa.update(step, named)
+            self.assertEqual(recorded, step >= 8)
+        self.assertEqual(swa.num_snapshots, 3)
+        applied = swa.apply_to(named)
+        self.assertEqual(applied, 1)
+        self.assertAlmostEqual(p_a.value, 9.0)  # mean(8, 9, 10)
+        self.assertAlmostEqual(p_frozen.value, 9.0)
+
+        ema = TailWeightAverager(total_steps=10, start_frac=0.7, ema_decay=0.5)
+        for step in range(1, 11):
+            p_a.value = float(step)
+            ema.update(step, named)
+        ema.apply_to(named)
+        # step 8 -> 8.0, step 9 -> 0.5*8 + 0.5*9 = 8.5, step 10 -> 0.5*8.5 + 0.5*10 = 9.25
+        self.assertAlmostEqual(p_a.value, 9.25)
+
+        disabled = TailWeightAverager(total_steps=10, start_frac=1.0)
+        self.assertFalse(disabled.enabled)
+        self.assertFalse(disabled.update(10, named))
+        self.assertEqual(disabled.apply_to(named), 0)

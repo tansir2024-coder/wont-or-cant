@@ -66,6 +66,118 @@ def micro_batches(
             yield start, min(start + micro_batch_size, end), end - first
 
 
+def build_optimizer_param_groups(
+    named_parameters: Sequence[tuple[str, Any]],
+    *,
+    lr: float,
+    weight_decay: float = 0.0,
+    lora_plus_lr_ratio: float = 1.0,
+) -> list[dict[str, Any]]:
+    """Build AdamW parameter groups with optional LoRA+ asymmetric LR on `lora_B` weights."""
+    if lr <= 0.0:
+        raise ValueError("lr must be positive")
+    if lora_plus_lr_ratio <= 0.0:
+        raise ValueError("lora_plus_lr_ratio must be positive")
+
+    base_params: list[Any] = []
+    lora_b_params: list[Any] = []
+    for name, param in named_parameters:
+        if not getattr(param, "requires_grad", False):
+            continue
+        if lora_plus_lr_ratio != 1.0 and "lora_B" in name:
+            lora_b_params.append(param)
+        else:
+            base_params.append(param)
+
+    groups: list[dict[str, Any]] = []
+    if base_params:
+        groups.append({"params": base_params, "lr": lr, "weight_decay": weight_decay})
+    if lora_b_params:
+        groups.append(
+            {
+                "params": lora_b_params,
+                "lr": lr * lora_plus_lr_ratio,
+                "weight_decay": weight_decay,
+            }
+        )
+    return groups
+
+
+def cosine_lr_multiplier(
+    step: int,
+    *,
+    warmup_steps: int,
+    total_steps: int,
+    min_lr_ratio: float = 0.0,
+) -> float:
+    """Linear warmup followed by cosine decay down to `min_lr_ratio`."""
+    if total_steps <= 0:
+        raise ValueError("total_steps must be positive")
+    if not 0.0 <= min_lr_ratio <= 1.0:
+        raise ValueError("min_lr_ratio must be in [0, 1]")
+    if warmup_steps > 0 and step < warmup_steps:
+        return float(step) / float(warmup_steps)
+    denom = max(1, total_steps - warmup_steps)
+    progress = min(1.0, max(0.0, float(step - warmup_steps) / float(denom)))
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return min_lr_ratio + (1.0 - min_lr_ratio) * cosine
+
+
+class TailWeightAverager:
+    """Float32 tail weight averager (SWA or EMA) for trainable LoRA parameters."""
+
+    def __init__(
+        self,
+        *,
+        total_steps: int,
+        start_frac: float = 1.0,
+        ema_decay: float | None = None,
+    ) -> None:
+        if total_steps <= 0:
+            raise ValueError("total_steps must be positive")
+        if not 0.0 <= start_frac <= 1.0:
+            raise ValueError("start_frac must be in [0, 1]")
+        if ema_decay is not None and not 0.0 < ema_decay < 1.0:
+            raise ValueError("ema_decay must be in (0, 1) when specified")
+        self.total_steps = total_steps
+        self.start_frac = start_frac
+        self.ema_decay = ema_decay
+        self.start_step = max(1, math.floor(total_steps * start_frac) + 1)
+        self.num_snapshots = 0
+        self._averages: dict[str, Any] = {}
+
+    @property
+    def enabled(self) -> bool:
+        return self.start_frac < 1.0
+
+    def update(self, opt_step: int, named_parameters: Sequence[tuple[str, Any]]) -> bool:
+        """Record a snapshot if `opt_step` is in the averaging tail window."""
+        if not self.enabled or opt_step < self.start_step:
+            return False
+        self.num_snapshots += 1
+        alpha = (1.0 - self.ema_decay) if self.ema_decay is not None else (1.0 / self.num_snapshots)
+        for name, param in named_parameters:
+            if not getattr(param, "requires_grad", False):
+                continue
+            cur = param.detach().float()
+            if name not in self._averages:
+                self._averages[name] = cur.clone()
+            else:
+                self._averages[name].lerp_(cur, alpha)
+        return True
+
+    def apply_to(self, named_parameters: Sequence[tuple[str, Any]]) -> int:
+        """Copy averaged weights back into trainable parameters in-place."""
+        if self.num_snapshots == 0:
+            return 0
+        applied = 0
+        for name, param in named_parameters:
+            if name in self._averages:
+                param.data.copy_(self._averages[name].to(device=param.device, dtype=param.dtype))
+                applied += 1
+        return applied
+
+
 def _maybe_init_tracker(cfg: Mapping[str, Any], exp_id: str, group: str) -> tuple[Any, str | None]:
     tracker_cfg = cfg.get("tracker", {})
     backend = str(tracker_cfg.get("backend", "none")).lower()
@@ -104,7 +216,7 @@ def train_lora_group(
     """Train one LoRA adapter on `group` under exact equal token budget."""
     import torch
     from peft import LoraConfig, get_peft_model
-    from transformers import AutoModelForCausalLM, AutoTokenizer, get_cosine_schedule_with_warmup
+    from transformers import AutoModelForCausalLM, AutoTokenizer
 
     t_cfg = cfg["training"]
     l_cfg = cfg["lora"]
@@ -113,6 +225,12 @@ def train_lora_group(
         token_budget_override if token_budget_override is not None else t_cfg["token_budget"]
     )
     lr = float(t_cfg["learning_rate"])
+    lora_plus_lr_ratio = float(t_cfg.get("lora_plus_lr_ratio", 1.0))
+    adam_beta2 = float(t_cfg.get("adam_beta2", 0.999))
+    min_lr_ratio = float(t_cfg.get("min_lr_ratio", 0.0))
+    tail_avg_start_frac = float(t_cfg.get("tail_avg_start_frac", 1.0))
+    ema_decay_raw = t_cfg.get("ema_decay", None)
+    ema_decay = float(ema_decay_raw) if ema_decay_raw is not None else None
     eff_bs = int(t_cfg["effective_batch_size"])
     micro_bs = int(
         per_device_batch_override
@@ -165,23 +283,44 @@ def train_lora_group(
         lora_alpha=int(l_cfg["alpha"]),
         lora_dropout=float(l_cfg.get("dropout", 0.05)),
         target_modules=list(l_cfg["target_modules"]),
+        use_rslora=bool(l_cfg.get("use_rslora", False)),
         bias="none",
         task_type="CAUSAL_LM",
     )
     model = get_peft_model(base_model, lora_config)
     device = next(model.parameters()).device
 
-    trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    trainable_named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
+    trainable_params = sum(p.numel() for _, p in trainable_named)
     total_params = sum(p.numel() for p in model.parameters())
 
-    optimizer = torch.optim.AdamW(
-        [p for p in model.parameters() if p.requires_grad],
+    param_groups = build_optimizer_param_groups(
+        trainable_named,
         lr=lr,
         weight_decay=float(t_cfg.get("weight_decay", 0.0)),
+        lora_plus_lr_ratio=lora_plus_lr_ratio,
+    )
+    optimizer = torch.optim.AdamW(
+        param_groups,
+        lr=lr,
+        betas=(0.9, adam_beta2),
     )
     num_opt_steps = math.ceil(len(selected_rows) / eff_bs)
     warmup_steps = int(num_opt_steps * float(t_cfg.get("warmup_ratio", 0.05)))
-    scheduler = get_cosine_schedule_with_warmup(optimizer, warmup_steps, num_opt_steps)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer,
+        lr_lambda=lambda s: cosine_lr_multiplier(
+            s,
+            warmup_steps=warmup_steps,
+            total_steps=num_opt_steps,
+            min_lr_ratio=min_lr_ratio,
+        ),
+    )
+    averager = TailWeightAverager(
+        total_steps=num_opt_steps,
+        start_frac=tail_avg_start_frac,
+        ema_decay=ema_decay,
+    )
 
     model.train()
     optimizer.zero_grad()
@@ -224,6 +363,7 @@ def train_lora_group(
             scheduler.step()
             optimizer.zero_grad()
             opt_step += 1
+            averager.update(opt_step, trainable_named)
             if opt_step % 5 == 0 or opt_step == num_opt_steps:
                 avg_l = running_loss / stop
                 print(f"[train:{group}] step {opt_step}/{num_opt_steps} | loss={avg_l:.4f}")
@@ -231,6 +371,9 @@ def train_lora_group(
                     tracker_mod.log(
                         {"train/loss": avg_l, "train/lr": scheduler.get_last_lr()[0]}, step=opt_step
                     )
+
+    if averager.num_snapshots > 0:
+        averager.apply_to(trainable_named)
 
     elapsed = max(time.perf_counter() - t0, 1e-6)
     adapter_out_dir.mkdir(parents=True, exist_ok=True)
@@ -255,6 +398,8 @@ def train_lora_group(
         "final_avg_loss": running_loss / len(selected_rows),
         "elapsed_sec": elapsed,
         "tokens_per_sec": actual_tokens / elapsed,
+        "tail_avg_snapshots": averager.num_snapshots,
+        "lora_plus_lr_ratio": lora_plus_lr_ratio,
         "tracker_url": tracker_url,
     }
     (adapter_out_dir / "train_stats.json").write_text(
