@@ -7,16 +7,16 @@ training:
   seed: 17
   token_budget: 800000      # 测速后统一选定 400000 / 800000 / 1600000
   dtype: "bfloat16"
-  learning_rate: 5.0e-5
+  learning_rate: 6.0e-5
   effective_batch_size: 8
   per_device_batch_size: 4
-  eval_batch_size: 8
+  eval_batch_size: 16
   weight_decay: 0.0
   warmup_ratio: 0.05
 
 lora:
-  r: 16
-  alpha: 32
+  r: 32
+  alpha: 64
   dropout: 0.05
   target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
 

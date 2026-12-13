@@ -133,11 +133,19 @@ def predict_unique_texts(
     samples: Sequence[dict[str, Any]],
     batch_size: int,
     predict_batch: Callable[[list[str]], list[list[float]]],
+    *,
+    sort_by_length: bool = False,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Share a forward pass for equal visible texts, retaining every sample in input order."""
+    """Share a forward pass for equal visible texts, retaining every sample in input order.
+
+    When `sort_by_length=True`, unique texts are batched in descending character-length order
+    to minimize left-padding waste while still returning predictions in exact input order.
+    """
     if batch_size <= 0:
         raise ValueError("batch_size must be positive")
     texts = list(dict.fromkeys(r["text"] for r in samples))
+    if sort_by_length:
+        texts.sort(key=len, reverse=True)
     by_text: dict[str, list[float]] = {}
     for start in range(0, len(texts), batch_size):
         batch = texts[start : start + batch_size]
@@ -201,7 +209,9 @@ def run_hf_inference(
 
     t0 = time.perf_counter()
     with torch.inference_mode():
-        preds, unique_prompts = predict_unique_texts(samples, batch_size, predict_batch)
+        preds, unique_prompts = predict_unique_texts(
+            samples, batch_size, predict_batch, sort_by_length=True
+        )
 
     elapsed = max(time.perf_counter() - t0, 1e-6)
     stats = {

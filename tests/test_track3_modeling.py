@@ -86,3 +86,26 @@ class TestUniqueInference(unittest.TestCase):
             predict_unique_texts([], 0, lambda _: [])
         with self.assertRaises(ValueError):
             predict_unique_texts([self.sample("x", "Prefix")], 2, lambda _: [])
+
+    def test_sort_by_length_batches_similar_lengths_and_restores_input_order(self):
+        rows = [
+            self.sample("short_1", "Hi"),
+            self.sample("long_1", "A much longer prefix description"),
+            self.sample("mid_1", "Medium text"),
+            self.sample("short_2", "Hi", timing="delayed", order=CANONICAL_STATES[::-1]),
+        ]
+        batches_seen: list[list[str]] = []
+
+        def predict(texts):
+            batches_seen.append(list(texts))
+            return [[0.4, 0.3, 0.2, 0.1] for _ in texts]
+
+        preds, count = predict_unique_texts(rows, 2, predict, sort_by_length=True)
+        self.assertEqual(count, 3)
+        self.assertEqual(
+            batches_seen,
+            [["A much longer prefix description", "Medium text"], ["Hi"]],
+        )
+        self.assertEqual([p["sample_id"] for p in preds], ["short_1", "long_1", "mid_1", "short_2"])
+        self.assertEqual(preds[0]["probs"], [0.4, 0.3, 0.2, 0.1])
+        self.assertEqual(preds[3]["probs"], [0.1, 0.2, 0.3, 0.4])
