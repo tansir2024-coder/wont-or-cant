@@ -1,0 +1,39 @@
+\documentclass[10pt]{article}
+
+% Portable NeurIPS-style draft wrapper.
+% In Overleaf with neurips_2026.sty, replace the geometry line below with:
+%   \usepackage[preprint]{neurips_2026}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Won't or Can't? Learning to Separate Goals from Capabilities with Executable Interventions}
+
+\author{
+  Course Project Team \\
+  \texttt{https://github.com/tansir2024-coder/wont-or-cant}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An observed action reflects both what an agent wants and what it can easily do. When an agent walks past a heavy object toward a light one, a helper that mistakes a physical constraint for a preference may fetch the wrong object instead of offering an enabling tool. We study whether targeted intervention training teaches a language model to separate preferences from physical capabilities and maintain calibrated uncertainty as evidence arrives. In a gridworld governed by a Boltzmann-rational na\"{i}ve utility calculus planner, we construct matched scene families that vary preference, bare-hand lifting strength, and cart intervention timing while computing exact Bayesian reference posteriors at every step. Under a strict equal-token-budget design on \texttt{Qwen3-4B-Instruct-2507}, we compare zero-shot prompts against five fine-tuning conditions crossing intervention coverage, soft posterior versus hard one-hot targets, and entropy-matched random trajectories, and evaluate all predictors inside a fixed cost-sensitive closed-loop assistance controller alongside out-of-distribution terrain and paraphrased logs.
+\end{abstract}
+
+\input{introduction}
+\input{related_work}
+\input{method}
+\input{experiments}
+\input{limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{woc-literature}
+
+\end{document}

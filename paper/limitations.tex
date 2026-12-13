@@ -1,0 +1,16 @@
+\section{Limitations and Scope}
+\label{sec:woc-limitations}
+
+Our findings are intentionally scoped to a controlled behavioral model and carry several limitations that bound external generalization.
+
+\paragraph{Specified planner and prior.}
+Reference posteriors $q_t(h)$ are exact only with respect to our uniform prior and Boltzmann-rational na\"{i}ve utility calculus planner ($\beta = 5.5$). Human actors can violate stationary shortest-path rationality through bounded planning, suboptimal search, or changing preferences \citep{wocArmstrong2018,wocZhiXuan2020}; consequently, posterior accuracy in our simulator measures alignment with an explicit normative model rather than human psychological judgments.
+
+\paragraph{Finite hypothesis space and environment scale.}
+Restricting the latent state to four discrete $(g, c)$ combinations enables exact Bayesian enumeration without Monte Carlo approximation error, but real assistive settings involve continuous capabilities, multiple objects, partial observability of terrain, and multi-turn language dialogue.
+
+\paragraph{Single backbone and training-seed variability.}
+All fine-tuning comparisons use a single $4$B open-weight model (\texttt{Qwen3-4B-Instruct-2507}) and English textual logs. Family-level bootstrap confidence intervals quantify sampling variability across scene layouts for a fixed training run; they do not substitute for multi-seed replication when estimating optimization variance across different model scales or architectures.
+
+\paragraph{Reproducibility and data hygiene.}
+Every locked run records its Git commit, dataset version, configuration path, exact training token count, and random seed in an immutable provenance record. All development, prompt checks, and hyperparameter selections are confined to the $40$-family validation split, keeping the $120$-family test set and OOD splits untouched until final evaluation.

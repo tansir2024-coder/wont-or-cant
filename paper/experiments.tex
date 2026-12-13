@@ -1,0 +1,54 @@
+\section{Experimental Protocol and Results}
+\label{sec:woc-experiments}
+
+All model design, prompt validation, LoRA+ optimization, and controller tuning are conducted strictly on the $40$-family validation split; the $120$-family test split and out-of-distribution suites remain held out until the final locked evaluation.
+
+\subsection{Evaluation Metrics and Family-Level Statistical Testing}
+\label{sec:woc-metrics}
+
+Because prefixes within the same scene family share layout geometry, we never treat same-family prefixes as independent samples. Every inference and closed-loop metric is first averaged within each family $f$, and overall scores report the macro-average across families. Paired model comparisons (e.g., $\texttt{IS} - \texttt{RS}$, $\texttt{IS} - \texttt{IH}$, $\texttt{IS} - \texttt{MS}$) and single-model Q1 bias estimates report $95\%$ percentile confidence intervals from $5{,}000$ family-level bootstrap resamples with fixed seed $17$.
+
+We evaluate three complementary groups of metrics:
+\begin{itemize}
+  \item \textbf{Joint inference and updating:} joint squared error $D = \sum_{h \in \mathcal{H}} (p(h) - q(h))^2$, multiclass Brier score against the one-hot true state $h^*$, forward KL divergence $\mathrm{KL}(q \,\|\, p)$, and delayed-cart update error $\sum_h [(p_3(h) - p_2(h)) - (q_3(h) - q_2(h))]^2$ together with signed step-$3$ minus step-$2$ shifts $\Delta P(A)$ and $\Delta P(\mathrm{AL})$.
+  \item \textbf{Cognitive and psychometric diagnostics:} Q1 capability--preference bias on step-$2$ no-cart $\mathrm{AL}$ prefixes starting nearer $B$, measured by excess preference for $B$ ($B_{\mathrm{ex}} = p(B) - q(B)$) and low-strength shortfall ($L_{\mathrm{sf}} = q(L) - p(L)$); exact KL chain-rule decomposition $\mathrm{KL}(q(G,C)\,\|\,p(G,C)) = \mathrm{KL}(q(G)\,\|\,p(G)) + \mathbb{E}_{q(G)}[\mathrm{KL}(q(C\mid G)\,\|\,p(C\mid G))]$ alongside predicted and reference mutual information $I(G; C)$; top-$1$ expected calibration error (ECE) and predictive entropy gap $H(p) - H(q)$; and multiple-choice option-position total variation bias $\mathrm{TV}_{\mathrm{pos}}$ across displayed slots $1$--$4$ \citep{wocZheng2024}.
+  \item \textbf{Closed-loop assistance and sensitivity:} episode success rate, wrong-object help rate, question rate, cart-offer rate, mean cost, and net utility $U$, plus cost-sensitivity sweeps over $c_{\mathrm{cart}} \in \{0.05, 0.10, 0.15, 0.20\}$ and $c_{\mathrm{ask}} \in \{0.02, 0.04, 0.08\}$ holding predictions fixed.
+\end{itemize}
+
+\subsection{Q1: Do Zero-Shot Prompts Confuse Capability Limits with Preferences?}
+\label{sec:woc-q1}
+
+We evaluate \texttt{direct} and \texttt{multi} zero-shot prompting on the $120$-family test split, focusing on the diagnostic subset of $\mathrm{AL}$ trajectories starting closer to $B$ without a cart at step $2$, as well as option-position bias ($\mathrm{TV}_{\mathrm{pos}}$) and overall $D$ relative to a uniform baseline.
+% TODO(test-lock): Insert locked 120-family test findings and cite Table~\ref{tab:woc-inference} and Figure~\ref{fig:woc-q1}.
+
+\subsection{Q2: Intervention Coverage, Posterior Supervision, and Calibration}
+\label{sec:woc-q2}
+
+Under the locked $800{,}000$-token budget across \texttt{IS}, \texttt{RS}, \texttt{IH}, \texttt{RH}, and \texttt{MS}, we test three planned contrasts via family-paired bootstrap:
+\begin{enumerate}
+  \item \textbf{Intervention coverage (\texttt{IS} vs.\ \texttt{RS}):} whether balancing cart timings across matched families lowers $D$, $\mathrm{KL}$, and delayed-cart update error relative to random trajectories.
+  \item \textbf{Soft vs.\ hard supervision (\texttt{IS} vs.\ \texttt{IH}, \texttt{RS} vs.\ \texttt{RH}):} whether exact posterior targets prevent overconfidence (measured by ECE and $H(p) - H(q)$) compared with one-hot hidden-state labels on identical prefixes.
+  \item \textbf{Difficulty matching (\texttt{IS} vs.\ \texttt{MS}):} how much of \texttt{IS}'s advantage over \texttt{RS} persists once posterior entropy, step, and state distributions are matched from a $6\times$ random pool.
+\end{enumerate}
+We further inspect the KL chain-rule decomposition to separate goal marginal error ($\mathrm{KL}_{\mathrm{goal}}$) from conditional capability coupling ($\mathrm{KL}_{C|G}$) and check whether fine-tuning removes zero-shot slot-position bias.
+% TODO(test-lock): Insert locked 120-family test numbers and cite exported tables.tex, beliefs.pdf, effects.pdf, timing_step.pdf, calibration.pdf, and decomposition.pdf.
+
+\subsection{Q3: When Does Better Inference Improve Closed-Loop Assistance?}
+\label{sec:woc-q3}
+
+Holding the controller fixed across all seven language-model predictors and the four reference policies (\texttt{oracle\_ref}, \texttt{always\_offer}, \texttt{ask\_first}, \texttt{goal\_only}), we report closed-loop net utility, success, wrong-object help, and cost across all $480$ test episodes per policy, followed by the cost-sensitivity sweeps. Whenever a paired net-utility interval crosses zero, we explicitly report that downstream utility gains are statistically inconclusive even when inference error improves.
+% TODO(test-lock): Insert locked 120-family Q3 test results and sensitivity.pdf discussion.
+
+\subsection{Out-of-Distribution Generalization}
+\label{sec:woc-ood}
+
+To test whether learned goal--capability inference transfers beyond training geometry and wording, we evaluate the locked adapters without retraining on two disjoint OOD splits:
+\begin{itemize}
+  \item \textbf{Structured obstacle terrain (\texttt{ood\_terrain}):} $60$ unseen layouts featuring bar, L-shape, U-pocket, and double-baffle walls that enforce a shortest-path detour of at least $2$ steps beyond Manhattan distance.
+  \item \textbf{Paraphrased logs (\texttt{ood\_rewrite}):} the $120$ test layouts rendered with rewritten warehouse vocabulary (e.g., ``heavy crate'', ``hand truck'', ``Action log so far'') and distinct explanation phrasing.
+\end{itemize}
+% TODO(test-lock): Insert locked OOD terrain and OOD rewrite results from score.py --split ood_terrain / ood_rewrite.
+
+% Automated paper exports from `scripts/score.py --paper --sensitivity`:
+% Uncomment after copying the locked test `paper/` export next to main.tex:
+% \input{tables.tex}

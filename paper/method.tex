@@ -1,0 +1,87 @@
+\section{Method}
+\label{sec:woc-method}
+
+We formulate joint goal--capability inference and downstream assistance in a controlled gridworld whose exact forward planner permits closed-form Bayesian posterior supervision.
+
+\subsection{Environment and Na\"{i}ve Utility Calculus Planner}
+\label{sec:woc-env}
+
+Each episode takes place on a $7 \times 7$ gridworld containing an agent, a heavy box $A$, a light box $B$, optional obstacle walls, and a hand cart that may be absent, present from the start, or delivered by an assistant during the episode. The agent has a fixed hidden joint state $h = (g, c)$ in the canonical four-element hypothesis space
+\begin{equation}
+  \mathcal{H} = (\mathrm{AL}, \mathrm{AH}, \mathrm{BL}, \mathrm{BH}),
+\end{equation}
+where $g \in \{A, B\}$ denotes the agent's preferred box and $c \in \{L, H\}$ denotes low or high bare-hand lifting strength.
+
+At each observable world state $s$ (agent position, cart availability and location, cart possession, and whether a box has been picked up), legal actions include cardinal moves, \texttt{STAY}, \texttt{PICK\_CART} when co-located with an unheld cart, and \texttt{PICK\_A}/\texttt{PICK\_B} when co-located with the corresponding box. Following the na\"{i}ve utility calculus \citep{wocBaker2009,wocJara2020}, the agent trades off terminal reward against movement and lifting effort. Let $d(u, v)$ denote the shortest-path distance respecting walls. Obtaining the preferred box yields $R_{\mathrm{pref}} = 9.5$ and the non-preferred box yields $R_{\mathrm{other}} = 3.0$. Each move incurs $c_{\mathrm{move}} = 0.50$, picking up the cart incurs $c_{\mathrm{pick}} = 0.50$, lifting light box $B$ costs $c_{\mathrm{lift}}(B) = 0.40$, and lifting heavy box $A$ costs
+\begin{equation}
+  c_{\mathrm{lift}}(A; c, \text{has\_cart}) =
+  \begin{cases}
+    0.80 & \text{if } \text{has\_cart} = 1 \text{ or } c = H, \\
+    9.00 & \text{if } \text{has\_cart} = 0 \text{ and } c = L.
+  \end{cases}
+\end{equation}
+For any non-terminal state $s$, the optimal continuation utility $V^*(s; h)$ maximizes over direct shortest-path routes to $A$ or $B$ and, when an unheld cart is present at $p_{\mathrm{cart}}$, routes via $p_{\mathrm{cart}}$ to $A$ or $B$. The state-action value $Q^*(s, a; h)$ equals the immediate reward or cost of $a$ plus $V^*(s'; h)$ for the resulting state $s'$. The agent acts according to a Boltzmann-rational policy
+\begin{equation}
+  \pi(a \mid s, h) = \frac{\exp\!\left(\beta\, Q^*(s, a; h)\right)}{\sum_{a' \in \mathcal{A}(s)} \exp\!\left(\beta\, Q^*(s, a'; h)\right)},
+  \qquad \beta = 5.5.
+\end{equation}
+These parameters place the environment in a calibrated confounding regime: without a cart, an $\mathrm{AL}$ agent faces a bare-hand lifting penalty ($9.0$) that outweighs its preference advantage ($9.5 - 3.0 = 6.5$), so it walks toward light box $B$ just like $\mathrm{BL}$ and $\mathrm{BH}$, whereas an $\mathrm{AH}$ agent moves directly toward $A$ and never diverts to a cart ($c_{\mathrm{lift}}(A; H, 0) = 0.8$ strictly dominates paying $c_{\mathrm{pick}} = 0.5$ plus detour moves). Once a cart is delivered nearby, $\mathrm{AL}$'s effective lifting cost drops to $0.8$, causing it to reverse course toward the cart and $A$.
+
+\subsection{Exact Reference Posterior and Leakage-Free Textual Interface}
+\label{sec:woc-posterior}
+
+Because $|\mathcal{H}| = 4$ and $\pi(a \mid s, h)$ is known exactly, we compute the exact model-conditional Bayesian posterior after each observed action $a_\tau$ under a uniform prior $q_0(h) = \tfrac{1}{4}$:
+\begin{equation}
+  q_t(h) \propto q_{t-1}(h)\,\pi(a_t \mid s_{t-1}, h, u_t), \qquad t \in \{1, 2, 3\},
+\end{equation}
+where $u_t$ records any known cart intervention occurring before step $t$. By construction, $q_t$ depends strictly on evidence available up to step $t$ and never uses future actions or unobserved interventions.
+
+Each prefix is rendered into a deterministic, leakage-free textual description $x_{\le t}$ containing only the grid size, walls (when present), coordinates of $A$ and $B$, initial cart status, starting agent position, the observed event sequence up to step $t$, and four numbered candidate explanations ($1$--$4$). To prevent option-position shortcuts \citep{wocZheng2024}, the mapping from slots $\{1, 2, 3, 4\}$ to $\mathcal{H}$ is randomly permuted per prefix, and every model's four-way logits or probabilities are mapped back to the canonical order $(\mathrm{AL}, \mathrm{AH}, \mathrm{BL}, \mathrm{BH})$ before loss computation, storage, or scoring.
+
+\subsection{Matched Scene Families and Equal-Token-Budget Conditions}
+\label{sec:woc-data}
+
+Layouts are sampled with minimum start-to-box distance $2$, minimum box separation $3$, and disjoint optimal first moves toward $A$ and $B$ so initial movement is informative. To prevent geometric leakage across splits, every layout is canonicalized under the full dihedral symmetry group (rotations and reflections) composed with $A \leftrightarrow B$ coordinate swapping; splits are partitioned strictly by canonical scene family: $100$ disjoint pilot families, plus $400$ formal families split $60\% / 10\% / 30\%$ into $\text{train} = 240$, $\text{val} = 40$, and $\text{test} = 120$.
+
+Within each family and true state $h \in \mathcal{H}$, we simulate three cart schedules: \texttt{none} (no cart), \texttt{start} (cart present from step $0$), and \texttt{delayed} (cart delivered immediately before step $3$). Crucially, \texttt{none} and \texttt{delayed} share the exact same step-$1$ and step-$2$ trajectory, random number stream, and option permutation, making their step-$1$ and step-$2$ textual prefixes byte-for-byte identical. Delayed delivery places the cart on a deterministic reachable cell adjacent to the agent that moves closer to $A$ without moving closer to $B$ (or at the agent's cell if none exists), maximizing diagnostic separation between $\mathrm{AL}$ and $\{\mathrm{BL}, \mathrm{BH}\}$.
+
+To isolate the effects of intervention coverage, posterior supervision, and sample difficulty under a fixed compute budget, we construct five training pools of $8{,}640$ candidate prefixes each on the same $240$ training families (Table~\ref{tab:woc-conditions}). Every fine-tuning group truncates its shuffled pool to complete prefixes up to an exact shared token budget of $B = 800{,}000$ input tokens (with budget gap $< 300$ tokens), and examples remain independent during training.
+
+\begin{table}[!htbp]
+  \centering
+  \small
+  \caption{Controlled five-condition equal-token-budget training design ($B = 800{,}000$ tokens per group).}
+  \label{tab:woc-conditions}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    Group & Trajectory sampling (240 train families) & Supervision target \\
+    \midrule
+    \texttt{IS} & Intervention-balanced: all $4$ states $\times$ $3$ cart timings & Soft reference posterior $q_t(h)$ \\
+    \texttt{RS} & Random draws ($75\%$ \texttt{none}, $12.5\%$ \texttt{start}, $12.5\%$ \texttt{delayed}) & Soft reference posterior $q_t(h)$ \\
+    \texttt{IH} & Exact same prefixes and order as \texttt{IS} & Hard one-hot true state $\mathbf{1}[h = h^*]$ \\
+    \texttt{RH} & Exact same prefixes and order as \texttt{RS} & Hard one-hot true state $\mathbf{1}[h = h^*]$ \\
+    \texttt{MS} & Sampled without replacement from $6\times$ random pool matching $(h^*, t, H\text{-bin}_8)$ & Soft reference posterior $q_t(h)$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\subsection{Single-Token Readout and Equal-Budget LoRA+ Training}
+\label{sec:woc-model}
+
+All experiments use \texttt{Qwen3-4B-Instruct-2507} \citep{wocQwen2025} in \texttt{bfloat16}. Given a formatted prompt ending at the option cue, we extract the final-position logits over the four single-token option IDs $(\text{``1''}, \text{``2''}, \text{``3''}, \text{``4''})$, gather them into canonical order $\mathcal{H}$, and normalize via softmax into $p_\theta(h \mid x_{\le t})$. Zero-shot baselines compare a \texttt{direct} prompt asking for the single most likely explanation against a \texttt{multi} prompt reminding the model to weigh both travel distance and lifting effort across multiple consistent explanations.
+
+Fine-tuned groups attach LoRA adapters \citep{wocHu2022} with rank $r = 32$, $\alpha = 64$, dropout $0.05$ on attention projections (\texttt{q/k/v/o\_proj}), minimizing the per-sample cross-entropy
+\begin{equation}
+  \mathcal{L}(\theta) = -\sum_{h \in \mathcal{H}} y_t(h) \log p_\theta(h \mid x_{\le t}),
+\end{equation}
+where $y_t = q_t$ for soft groups (\texttt{IS}, \texttt{RS}, \texttt{MS}) and $y_t = \mathbf{1}[h = h^*]$ for hard groups (\texttt{IH}, \texttt{RH}). All five groups share identical optimization hyperparameters selected strictly on the $40$-family validation split: effective batch size $8$, AdamW with asymmetric LoRA+ learning rates \citep{wocHayou2024} ($\eta_A = 4 \times 10^{-5}$, $\eta_B = 4\,\eta_A = 1.6 \times 10^{-4}$), $5\%$ linear warmup with cosine decay, and float32 tail weight averaging (SWA) \citep{wocIzmailov2018} over the final $30\%$ of optimizer steps. Both LoRA+ and tail SWA require zero additional training tokens and add zero inference latency. During evaluation, identical visible prefixes (such as step $1$ and step $2$ of \texttt{none} and \texttt{delayed}) share a single length-sorted forward pass before unshuffling each record's option order.
+
+\subsection{Cost-Sensitive Closed-Loop Assistance Controller}
+\label{sec:woc-controller}
+
+To test whether inference gains translate into better assistance (Q3), every model drives the exact same cost-sensitive controller on $4$ episodes per family ($480$ test episodes per policy), reusing precomputed step-$2$ and step-$3$ predictions without re-querying the language model online. At decision steps $t \in \{2, 3\}$, the assistant chooses among \texttt{wait} ($c = 0.00$), \texttt{ask} ($c = 0.04$, capped at one question per episode, returning the preferred box with $90\%$ accuracy for an exact Bayesian belief update), \texttt{offer\_cart} ($c = 0.10$, switching to the \texttt{delayed} branch at step $2$ or delivering before post-step-$3$ rollout at step $3$), and direct object assistance \texttt{help\_A} or \texttt{help\_B} ($c = 0.18$, plus an extra penalty of $0.25$ if the delivered box is not the agent's preferred box). After step $3$, unless direct help terminated the episode, the agent continues acting under the simulator planner for up to $15$ additional steps using a fixed per-episode random stream shared across all policies. Episode net utility is
+\begin{equation}
+  U = \mathbf{1}[\text{agent obtains preferred box}] - \text{total\_cost}.
+\end{equation}
+
+The controller computes exact continuation success probabilities via dynamic programming over the remaining horizon and performs one-step lookahead over the planner's step-$3$ action distribution when deciding at step $2$. At step $3$, it linearly pools the model's step-$3$ belief with a one-step Bayesian forecast propagated from the model's step-$2$ belief using the observed step-$3$ action ($\lambda_{\mathrm{forecast}} = 0.50$). Before committing to a last-chance \texttt{wait} or any direct \texttt{help\_A}/\texttt{help\_B} action, it rechecks the decision under a temperature-softened belief ($T = 2.0$) to guard against overconfident wrong-object help. Reference policies include \texttt{oracle\_ref} (exact $q_t$ driving the same controller), \texttt{always\_offer}, \texttt{ask\_first}, and \texttt{goal\_only} (collapsing capability to a fixed $50/50$ prior while preserving predicted goal marginals).
