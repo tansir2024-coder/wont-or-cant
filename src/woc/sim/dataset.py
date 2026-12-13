@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import json
 import math
 import random
+import statistics
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Mapping
@@ -24,6 +26,9 @@ from woc.sim.world import (
     deliver_cart,
     distinct_positions,
     layout_is_connected,
+    manhattan,
+    optimal_first_moves,
+    sample_structured_walls,
 )
 
 CART_TIMINGS: tuple[str, ...] = ("none", "start", "delayed")
@@ -38,11 +43,20 @@ def sample_unique_layouts(
     seen_signatures: set[tuple],
     start_family_id: int = 0,
     num_walls: int = 0,
+    min_start_dist: int = 2,
+    min_box_separation: int = 0,
+    require_disjoint_ab_first_moves: bool = False,
+    terrain_mode: str = "random",
+    min_detour: int = 0,
 ) -> list[Layout]:
     """Sample `count` layouts with unique dihedral + box-swap canonical signatures."""
+    if terrain_mode not in {"random", "structured"}:
+        raise ValueError(f"Unsupported terrain_mode: {terrain_mode!r}")
+
     layouts: list[Layout] = []
     attempts = 0
-    max_attempts = max(count * 500, 50000)
+    max_attempts = max(count * 1000, 100000)
+    all_cells = [(x, y) for x in range(width) for y in range(height)]
 
     while len(layouts) < count:
         attempts += 1
@@ -51,13 +65,27 @@ def sample_unique_layouts(
                 f"Failed to sample {count} unique layouts after {max_attempts} attempts."
             )
 
-        all_cells = [(x, y) for x in range(width) for y in range(height)]
-        chosen = rng.sample(all_cells, 4 + num_walls)
-        agent_start, box_a, box_b, cart_start = chosen[:4]
-        walls = tuple(sorted(chosen[4:]))
+        if terrain_mode == "structured":
+            walls = sample_structured_walls(width, height, rng)
+            wall_set = set(walls)
+            free_cells = [c for c in all_cells if c not in wall_set]
+            if len(free_cells) < 4:
+                continue
+            agent_start, box_a, box_b, cart_start = rng.sample(free_cells, 4)
+        else:
+            chosen = rng.sample(all_cells, 4 + num_walls)
+            agent_start, box_a, box_b, cart_start = chosen[:4]
+            walls = tuple(sorted(chosen[4:]))
 
         if not distinct_positions((agent_start, box_a, box_b, cart_start, *walls)):
             continue
+
+        # Fast pre-filters before BFS when no walls exist
+        if not walls:
+            if manhattan(agent_start, box_a) < min_start_dist or manhattan(agent_start, box_b) < min_start_dist:
+                continue
+            if min_box_separation > 0 and manhattan(box_a, box_b) < min_box_separation:
+                continue
 
         cand = Layout(
             family_id=start_family_id + len(layouts),
@@ -75,8 +103,20 @@ def sample_unique_layouts(
 
         # Ensure boxes are not trivially adjacent to start on step 1 (gives rich 3-step trajectories)
         d_start = dist_map[agent_start]
-        if d_start[box_a] < 2 or d_start[box_b] < 2:
+        if d_start[box_a] < min_start_dist or d_start[box_b] < min_start_dist:
             continue
+        if min_box_separation > 0 and dist_map[box_a][box_b] < min_box_separation:
+            continue
+        if require_disjoint_ab_first_moves:
+            moves_a = optimal_first_moves(cand, agent_start, box_a, dist_map)
+            moves_b = optimal_first_moves(cand, agent_start, box_b, dist_map)
+            if moves_a & moves_b:
+                continue
+        if min_detour > 0:
+            det_a = d_start[box_a] - manhattan(agent_start, box_a)
+            det_b = d_start[box_b] - manhattan(agent_start, box_b)
+            if max(det_a, det_b) < min_detour:
+                continue
 
         sig = canonical_layout_signature(cand)
         if sig in seen_signatures:
@@ -264,12 +304,20 @@ def build_matched_pool(
     target_rows: list[dict[str, Any]],
     candidate_pool: list[dict[str, Any]],
     rng: random.Random,
+    *,
+    num_bins: int = 8,
+    preserve_order: bool = True,
 ) -> list[dict[str, Any]]:
-    """Sample without replacement from candidate_pool matching (true_state, step, entropy_bin)."""
+    """Sample without replacement from candidate_pool matching (true_state, step, entropy_bin).
+
+    Uses fine entropy binning with nearest-bin fallback so entropy distributions match tightly.
+    When `preserve_order=True`, keeps 1-to-1 alignment with already-shuffled `target_rows` so
+    any prefix truncation by token budget preserves matched (state, step, entropy) distributions.
+    """
     buckets: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
     fallback_buckets: dict[tuple[str, int], list[dict[str, Any]]] = {}
     for row in candidate_pool:
-        b_key = (row["true_state"], row["step"], _entropy_bin(row["meta"]["entropy"]))
+        b_key = (row["true_state"], row["step"], _entropy_bin(row["meta"]["entropy"], num_bins=num_bins))
         buckets.setdefault(b_key, []).append(row)
         f_key = (row["true_state"], row["step"])
         fallback_buckets.setdefault(f_key, []).append(row)
@@ -282,15 +330,31 @@ def build_matched_pool(
     used_ids: set[str] = set()
     matched: list[dict[str, Any]] = []
     for t_row in target_rows:
-        b_key = (t_row["true_state"], t_row["step"], _entropy_bin(t_row["meta"]["entropy"]))
+        t_state = t_row["true_state"]
+        t_step = t_row["step"]
+        t_bin = _entropy_bin(t_row["meta"]["entropy"], num_bins=num_bins)
+
+        # Search exact entropy bin first, then expanding nearest-neighbor bins
+        bin_order = [t_bin]
+        for delta in range(1, num_bins):
+            if t_bin - delta >= 0:
+                bin_order.append(t_bin - delta)
+            if t_bin + delta < num_bins:
+                bin_order.append(t_bin + delta)
+
         picked = None
-        while buckets.get(b_key):
-            cand = buckets[b_key].pop()
-            if cand["sample_id"] not in used_ids:
-                picked = cand
+        for b_idx in bin_order:
+            b_key = (t_state, t_step, b_idx)
+            while buckets.get(b_key):
+                cand = buckets[b_key].pop()
+                if cand["sample_id"] not in used_ids:
+                    picked = cand
+                    break
+            if picked is not None:
                 break
+
         if picked is None:
-            f_key = (t_row["true_state"], t_row["step"])
+            f_key = (t_state, t_step)
             while fallback_buckets.get(f_key):
                 cand = fallback_buckets[f_key].pop()
                 if cand["sample_id"] not in used_ids:
@@ -303,8 +367,43 @@ def build_matched_pool(
         copied["condition"] = "MS"
         matched.append(copied)
 
-    rng.shuffle(matched)
+    if not preserve_order:
+        rng.shuffle(matched)
     return matched
+
+
+def compute_ms_alignment_stats(
+    is_rows: list[dict[str, Any]],
+    ms_rows: list[dict[str, Any]],
+    *,
+    num_bins: int = 8,
+) -> dict[str, Any]:
+    """Compute distribution alignment diagnostics between IS and MS (full & truncated prefixes)."""
+    def _tv(rows_a: list[dict[str, Any]], rows_b: list[dict[str, Any]], bins: int) -> float:
+        n = max(1, min(len(rows_a), len(rows_b)))
+        ca = Counter((r["true_state"], r["step"], _entropy_bin(r["meta"]["entropy"], bins)) for r in rows_a[:n])
+        cb = Counter((r["true_state"], r["step"], _entropy_bin(r["meta"]["entropy"], bins)) for r in rows_b[:n])
+        return sum(abs(ca[k] - cb[k]) for k in set(ca) | set(cb)) / (2.0 * n)
+
+    is_ents = [float(r["meta"]["entropy"]) for r in is_rows]
+    ms_ents = [float(r["meta"]["entropy"]) for r in ms_rows]
+    stats: dict[str, Any] = {
+        "num_bins": num_bins,
+        "full_bin4_tv": round(_tv(is_rows, ms_rows, 4), 6),
+        f"full_bin{num_bins}_tv": round(_tv(is_rows, ms_rows, num_bins), 6),
+        "entropy_mean_is": round(statistics.mean(is_ents), 6) if is_ents else 0.0,
+        "entropy_mean_ms": round(statistics.mean(ms_ents), 6) if ms_ents else 0.0,
+        "entropy_std_is": round(statistics.stdev(is_ents), 6) if len(is_ents) > 1 else 0.0,
+        "entropy_std_ms": round(statistics.stdev(ms_ents), 6) if len(ms_ents) > 1 else 0.0,
+        "ms_cart_timings": dict(Counter(r["cart_timing"] for r in ms_rows)),
+    }
+    for prefix_n in (2000, 4000):
+        if len(is_rows) >= prefix_n and len(ms_rows) >= prefix_n:
+            stats[f"prefix_{prefix_n}_bin4_tv"] = round(_tv(is_rows, ms_rows, 4), 6)
+            stats[f"prefix_{prefix_n}_bin{num_bins}_tv"] = round(_tv(is_rows, ms_rows, num_bins), 6)
+            h_diff = statistics.mean(ms_ents[:prefix_n]) - statistics.mean(is_ents[:prefix_n])
+            stats[f"prefix_{prefix_n}_entropy_diff"] = round(h_diff, 6)
+    return stats
 
 
 def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
@@ -323,11 +422,17 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
     width = int(grid_cfg["width"])
     height = int(grid_cfg["height"])
     steps = tuple(int(s) for s in grid_cfg.get("steps_to_extract", [1, 2, 3]))
+    min_start_dist = int(grid_cfg.get("min_start_dist", 2))
+    min_box_sep = int(grid_cfg.get("min_box_separation", 0))
+    require_disjoint_ab = bool(grid_cfg.get("require_disjoint_ab_first_moves", False))
     planner_cfg = PlannerConfig.from_mapping(sim_config["planner"])
     rand_probs = sim_config.get(
         "random_condition_probs", {"none": 0.75, "start": 0.125, "delayed": 0.125}
     )
     pool_mult = int(sim_config.get("matched_pool_multiplier", 6))
+    matched_bins = int(sim_config.get("matched_entropy_bins", 8))
+    matched_preserve_order = bool(sim_config.get("matched_preserve_order", True))
+    ood_cfg = sim_config.get("ood_terrain", {})
 
     out_dir = output_root / data_version
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -340,27 +445,32 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
     n_val = int(splits_cfg["val_families"])
     n_test = int(splits_cfg["test_families"])
 
+    layout_kwargs = {
+        "width": width,
+        "height": height,
+        "min_start_dist": min_start_dist,
+        "min_box_separation": min_box_sep,
+        "require_disjoint_ab_first_moves": require_disjoint_ab,
+    }
     pilot_layouts = sample_unique_layouts(
-        n_pilot, width=width, height=height, rng=rng, seen_signatures=seen_sigs, start_family_id=0
+        n_pilot, rng=rng, seen_signatures=seen_sigs, start_family_id=0, **layout_kwargs
     )
     train_layouts = sample_unique_layouts(
-        n_train, width=width, height=height, rng=rng, seen_signatures=seen_sigs, start_family_id=n_pilot
+        n_train, rng=rng, seen_signatures=seen_sigs, start_family_id=n_pilot, **layout_kwargs
     )
     val_layouts = sample_unique_layouts(
         n_val,
-        width=width,
-        height=height,
         rng=rng,
         seen_signatures=seen_sigs,
         start_family_id=n_pilot + n_train,
+        **layout_kwargs,
     )
     test_layouts = sample_unique_layouts(
         n_test,
-        width=width,
-        height=height,
         rng=rng,
         seen_signatures=seen_sigs,
         start_family_id=n_pilot + n_train + n_val,
+        **layout_kwargs,
     )
 
     def _build_full_family_rows(
@@ -461,7 +571,13 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
             for r in sub_rows:
                 r["sample_id"] = f"{r['sample_id']}_m{draw_idx:03d}"
             ms_candidates.extend(sub_rows)
-    ms_rows = build_matched_pool(is_rows, ms_candidates, rng=random.Random(seed + 404))
+    ms_rows = build_matched_pool(
+        is_rows,
+        ms_candidates,
+        rng=random.Random(seed + 404),
+        num_bins=matched_bins,
+        preserve_order=matched_preserve_order,
+    )
 
     # 4. Pilot, Val, Test, and optional OOD Rewrite (same test layouts, paraphrased logs)
     pilot_rows = _build_full_family_rows(pilot_layouts, split="pilot", condition="eval")
@@ -471,15 +587,24 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
         test_layouts, split="ood_rewrite", condition="eval", style="rewrite"
     )
 
-    # OOD Terrain: fresh unseen layouts with 4 obstacle walls
+    # OOD Terrain: fresh unseen layouts with obstacle barriers forcing genuine shortest-path detours
+    ood_count = int(ood_cfg.get("families", min(n_test, 60)))
+    ood_mode = str(ood_cfg.get("mode", "structured"))
+    ood_min_detour = int(ood_cfg.get("min_detour", 2 if ood_mode == "structured" else 0))
+    ood_num_walls = int(ood_cfg.get("num_walls", 4))
     ood_terrain_layouts = sample_unique_layouts(
-        min(n_test, 60),
+        min(n_test, ood_count) if n_test < ood_count else ood_count,
         width=width,
         height=height,
         rng=random.Random(seed + 777),
         seen_signatures=seen_sigs,
         start_family_id=n_pilot + n_train + n_val + n_test,
-        num_walls=4,
+        num_walls=ood_num_walls,
+        min_start_dist=min_start_dist,
+        min_box_separation=min_box_sep,
+        require_disjoint_ab_first_moves=False,
+        terrain_mode=ood_mode,
+        min_detour=ood_min_detour,
     )
     ood_terrain_rows = _build_full_family_rows(
         ood_terrain_layouts, split="ood_terrain", condition="eval"
@@ -510,6 +635,25 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
     )
 
     diag_test = sum(1 for r in test_rows if r["meta"]["diagnostic_al_near_b"] and r["step"] == 2 and r["cart_timing"] == "none")
+    diag_val = sum(1 for r in val_rows if r["meta"]["diagnostic_al_near_b"] and r["step"] == 2 and r["cart_timing"] == "none")
+
+    ood_detours = []
+    for lay in ood_terrain_layouts:
+        dm = compute_distance_matrix(lay)
+        da = dm[lay.agent_start][lay.box_a] - manhattan(lay.agent_start, lay.box_a)
+        db = dm[lay.agent_start][lay.box_b] - manhattan(lay.agent_start, lay.box_b)
+        ood_detours.append((da, db))
+    ood_stats = {
+        "mode": ood_mode,
+        "min_detour_cfg": ood_min_detour,
+        "detour_any_rate": round(sum(1 for da, db in ood_detours if max(da, db) > 0) / max(1, len(ood_detours)), 4),
+        "detour_a_rate": round(sum(1 for da, _ in ood_detours if da > 0) / max(1, len(ood_detours)), 4),
+        "detour_b_rate": round(sum(1 for _, db in ood_detours if db > 0) / max(1, len(ood_detours)), 4),
+        "mean_max_detour": round(statistics.mean(max(da, db) for da, db in ood_detours), 4) if ood_detours else 0.0,
+        "mean_wall_count": round(statistics.mean(len(l.walls) for l in ood_terrain_layouts), 4) if ood_terrain_layouts else 0.0,
+    }
+    ms_alignment = compute_ms_alignment_stats(is_rows, ms_rows, num_bins=matched_bins)
+
     manifest = {
         "data_version": data_version,
         "seed": seed,
@@ -532,7 +676,10 @@ def generate_dataset(sim_config: Mapping[str, Any], output_root: Path) -> dict[s
             "ood_rewrite_eval": len(ood_rewrite_rows),
             "ood_terrain_eval": len(ood_terrain_rows),
         },
+        "val_diagnostic_al_near_b_step2_none": diag_val,
         "test_diagnostic_al_near_b_step2_none": diag_test,
+        "ms_alignment": ms_alignment,
+        "ood_terrain_stats": ood_stats,
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

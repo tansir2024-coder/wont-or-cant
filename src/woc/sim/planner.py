@@ -21,15 +21,25 @@ from woc.sim.world import (
 class PlannerConfig:
     """Parameters trading off preference rewards against movement and lifting costs."""
 
-    beta: float = 4.0
-    move_cost: float = 0.45
+    beta: float = 5.5
+    move_cost: float = 0.50
     bare_lift_cost_low: float = 9.0
-    bare_lift_cost_high: float = 1.0
+    bare_lift_cost_high: float = 0.8
     cart_lift_cost: float = 0.8
     light_lift_cost: float = 0.4
-    preferred_reward: float = 8.0
+    preferred_reward: float = 9.5
     other_reward: float = 3.0
-    pick_cart_cost: float = 0.2
+    pick_cart_cost: float = 0.5
+
+    def __post_init__(self) -> None:
+        if self.beta <= 0.0:
+            raise ValueError(f"beta must be positive, got {self.beta}")
+        if self.move_cost < 0.0:
+            raise ValueError(f"move_cost must be non-negative, got {self.move_cost}")
+        if self.preferred_reward <= self.other_reward:
+            raise ValueError(
+                f"preferred_reward ({self.preferred_reward}) must exceed other_reward ({self.other_reward})"
+            )
 
     @classmethod
     def from_mapping(cls, cfg: Mapping[str, float]) -> "PlannerConfig":

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass
+import random
 from typing import Iterable
 
 Pos = tuple[int, int]  # (x, y), 0-indexed
@@ -93,6 +94,13 @@ def canonical_layout_signature(layout: Layout) -> tuple:
 
 def compute_distance_matrix(layout: Layout) -> dict[Pos, dict[Pos, int]]:
     """All-pairs BFS shortest path distances respecting walls (supports OOD terrain)."""
+    if not layout.walls:
+        all_cells = [(x, y) for x in range(layout.width) for y in range(layout.height)]
+        return {
+            (x1, y1): {(x2, y2): abs(x1 - x2) + abs(y1 - y2) for (x2, y2) in all_cells}
+            for (x1, y1) in all_cells
+        }
+
     walls = layout.wall_set()
     free_cells = [
         (x, y)
@@ -115,6 +123,110 @@ def compute_distance_matrix(layout: Layout) -> dict[Pos, dict[Pos, int]]:
                     q.append(nxt)
         dist_map[start] = d
     return dist_map
+
+
+def optimal_first_moves(
+    layout: Layout,
+    start: Pos,
+    target: Pos,
+    dist_map: dict[Pos, dict[Pos, int]],
+) -> frozenset[str]:
+    """Return cardinal moves from `start` that strictly decrease shortest-path distance to `target`."""
+    d0 = dist_map.get(start, {}).get(target)
+    if d0 is None or d0 <= 0:
+        return frozenset()
+    best: set[str] = set()
+    sx, sy = start
+    for act in ("UP", "DOWN", "LEFT", "RIGHT"):
+        dx, dy = MOVE_DELTAS[act]
+        nxt = (sx + dx, sy + dy)
+        if nxt in dist_map and dist_map[nxt].get(target, 999) == d0 - 1:
+            best.add(act)
+    return frozenset(best)
+
+
+def sample_structured_walls(
+    width: int,
+    height: int,
+    rng: random.Random,
+) -> tuple[Pos, ...]:
+    """Generate diverse architectural obstacle motifs (bar, L-shape, U-pocket, double-baffle)."""
+    if width < 5 or height < 5:
+        all_cells = [(x, y) for x in range(width) for y in range(height)]
+        return tuple(sorted(rng.sample(all_cells, min(2, max(0, len(all_cells) - 4)))))
+
+    motif = rng.choice(("bar", "l_shape", "u_pocket", "double_baffle"))
+    cells: set[Pos] = set()
+
+    if motif == "bar":
+        length = rng.choice((3, 4))
+        horizontal = rng.choice((True, False))
+        if horizontal:
+            y = rng.randint(1, height - 2)
+            x0 = rng.randint(0, width - length)
+            for dx in range(length):
+                cells.add((x0 + dx, y))
+        else:
+            x = rng.randint(1, width - 2)
+            y0 = rng.randint(0, height - length)
+            for dy in range(length):
+                cells.add((x, y0 + dy))
+    elif motif == "l_shape":
+        cx = rng.randint(1, width - 2)
+        cy = rng.randint(1, height - 2)
+        sx = rng.choice((-1, 1))
+        sy = rng.choice((-1, 1))
+        arm_x = rng.choice((2, 3))
+        arm_y = rng.choice((2, 3))
+        cells.add((cx, cy))
+        for k in range(1, arm_x):
+            nx = cx + sx * k
+            if 0 <= nx < width:
+                cells.add((nx, cy))
+        for k in range(1, arm_y):
+            ny = cy + sy * k
+            if 0 <= ny < height:
+                cells.add((cx, ny))
+    elif motif == "u_pocket":
+        horizontal = rng.choice((True, False))
+        if horizontal:
+            x0 = rng.randint(1, width - 4)
+            y = rng.randint(1, height - 2)
+            side = rng.choice((-1, 1))
+            if not (0 <= y + side < height):
+                side = -side
+            for dx in range(3):
+                cells.add((x0 + dx, y))
+            cells.add((x0, y + side))
+            cells.add((x0 + 2, y + side))
+        else:
+            y0 = rng.randint(1, height - 4)
+            x = rng.randint(1, width - 2)
+            side = rng.choice((-1, 1))
+            if not (0 <= x + side < width):
+                side = -side
+            for dy in range(3):
+                cells.add((x, y0 + dy))
+            cells.add((x + side, y0))
+            cells.add((x + side, y0 + 2))
+    else:  # double_baffle
+        horizontal = rng.choice((True, False))
+        if horizontal:
+            y1 = rng.randint(1, height // 2)
+            y2 = rng.randint(height // 2 + 1, height - 2)
+            for x in range(0, min(3, width - 1)):
+                cells.add((x, y1))
+            for x in range(max(1, width - 3), width):
+                cells.add((x, y2))
+        else:
+            x1 = rng.randint(1, width // 2)
+            x2 = rng.randint(width // 2 + 1, width - 2)
+            for y in range(0, min(3, height - 1)):
+                cells.add((x1, y))
+            for y in range(max(1, height - 3), height):
+                cells.add((x2, y))
+
+    return tuple(sorted(cells))
 
 
 def legal_actions(layout: Layout, state: WorldState) -> list[str]:
@@ -212,26 +324,47 @@ def choose_delayed_cart_pos(
     agent_pos: Pos,
     dist_map: dict[Pos, dict[Pos, int]],
 ) -> Pos:
-    """Pick a deterministic reachable cell adjacent to (or at) the agent for delayed cart delivery."""
-    # Prefer an adjacent cell on the way toward box A (not on top of A or B if possible),
-    # falling back to agent_pos itself.
+    """Pick a deterministic reachable cell adjacent to (or at) the agent for delayed cart delivery.
+
+    Prioritizes a diagnostic adjacent cell that moves closer to heavy box A without moving
+    closer to light box B (maximally separating AL from BL/BH). If every adjacent cell toward A
+    also moves toward B, places the cart directly at `agent_pos` so AL can take `PICK_CART`.
+    """
     walls = layout.wall_set()
-    candidates: list[Pos] = []
-    for dx, dy in ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0)):
+    d_agent_a = dist_map.get(agent_pos, {}).get(layout.box_a, 999)
+    d_agent_b = dist_map.get(agent_pos, {}).get(layout.box_b, 999)
+
+    diag_adj: list[Pos] = []
+    other_adj: list[Pos] = []
+    for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
         p = (agent_pos[0] + dx, agent_pos[1] + dy)
         if layout.in_bounds(p) and p not in walls and p in dist_map:
-            candidates.append(p)
-    # Sort by: not on B, not on A, closer to box A, then coordinate tie-break
-    candidates.sort(
-        key=lambda p: (
-            p == layout.box_b,
-            p == layout.box_a,
-            dist_map[p].get(layout.box_a, 999),
-            p != agent_pos,
-            p,
+            if p == layout.box_a or p == layout.box_b:
+                continue
+            d_a = dist_map[p].get(layout.box_a, 999)
+            d_b = dist_map[p].get(layout.box_b, 999)
+            if d_a < d_agent_a and d_b >= d_agent_b:
+                diag_adj.append(p)
+            else:
+                other_adj.append(p)
+
+    if diag_adj:
+        diag_adj.sort(
+            key=lambda p: (
+                -dist_map[p].get(layout.box_b, -1),
+                dist_map[p].get(layout.box_a, 999),
+                p,
+            )
         )
-    )
-    return candidates[0] if candidates else agent_pos
+        return diag_adj[0]
+
+    if agent_pos in dist_map and agent_pos not in walls:
+        return agent_pos
+
+    if other_adj:
+        other_adj.sort(key=lambda p: (dist_map[p].get(layout.box_a, 999), p))
+        return other_adj[0]
+    return agent_pos
 
 
 def layout_is_connected(layout: Layout, dist_map: dict[Pos, dict[Pos, int]]) -> bool:

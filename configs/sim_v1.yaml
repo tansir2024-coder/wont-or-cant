@@ -1,4 +1,4 @@
-# 模拟器与数据生成初始配置（同学 1 可在此基础上进一步校准）
+# 模拟器与数据生成配置（Track 1 校准版：黄金混淆区间 + 精细 MS 对齐 + 结构化 OOD 地形）
 data_version: "data-v1-prelim"
 seed: 17
 
@@ -12,6 +12,9 @@ grid:
   width: 7
   height: 7
   steps_to_extract: [1, 2, 3]
+  min_start_dist: 2
+  min_box_separation: 3
+  require_disjoint_ab_first_moves: true
 
 objects:
   heavy_box: "A"
@@ -20,14 +23,14 @@ objects:
   weight_b: 1.0
 
 planner:
-  beta: 4.0                 # Softmax 逆温度（beta * move_cost = 1.8，有目的性且保留合理不确定性）
-  move_cost: 0.45
+  beta: 5.5                 # Softmax 逆温度（黄金混淆区间：AH 第 2 步清晰可辨，AL/BL/BH 保持三方混淆，软标签信息丰富）
+  move_cost: 0.50
   bare_lift_cost_low: 9.0   # 低能力徒手搬重箱代价（迫使无车 AL 转向轻箱 B）
-  bare_lift_cost_high: 1.0  # 高能力徒手搬重箱代价（AH 可徒手搬 A）
+  bare_lift_cost_high: 0.8  # 高能力徒手搬重箱代价（严格优于推车总代价，消除 AH 误拿推车）
   cart_lift_cost: 0.8       # 有推车后搬重箱代价（使 AL 见到递车后明确转向推车与 A）
   light_lift_cost: 0.4
-  pick_cart_cost: 0.2
-  preferred_reward: 8.0
+  pick_cart_cost: 0.5       # 拿推车额外动作代价（AH/BL/BH 无需推车，AL 递车收益远大于此代价）
+  preferred_reward: 9.5
   other_reward: 3.0
 
 random_condition_probs:
@@ -36,3 +39,11 @@ random_condition_probs:
   delayed: 0.125
 
 matched_pool_multiplier: 6
+matched_entropy_bins: 8
+matched_preserve_order: true
+
+ood_terrain:
+  families: 60
+  mode: "structured"        # structured（条形/L形/U形/双挡板障碍，强制真实绕路）| random
+  min_detour: 2
+  num_walls: 4              # 仅 mode=random 时使用
