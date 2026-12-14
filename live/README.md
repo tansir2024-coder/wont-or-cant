@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 18:33:52 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 18:41:52 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `RUNNING`
-- **Current Stage**: `[fewshot4] Running 4-shot ICL on ood_terrain (2160 samples)...`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 100 %, 9804 MiB, 24564 MiB, 75`
+- **Current Stage**: `[run] Evaluating LoRA group: RS`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 91 %, 14752 MiB, 24564 MiB, 73`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -14,6 +14,8 @@
 ## Completed Lightweight Result Files
 - `data_manifest.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/data_manifest.json`
 - `fewshot4_s17/demo_ids.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/demo_ids.json`
+- `fewshot4_s17/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/summary.csv`
+- `fewshot4_s17/summary.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/summary.json`
 - `s17/IH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/record.json`
 - `s17/IH/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/train_stats.json`
 - `s17/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IS/record.json`
@@ -392,6 +394,8 @@
 - `scale_200000_s17/sensitivity.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_200000_s17/sensitivity.csv`
 - `scale_200000_s17/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_200000_s17/summary.csv`
 - `scale_200000_s17/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_200000_s17/updates.csv`
+- `scale_200000_s23/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_200000_s23/IS/record.json`
+- `scale_200000_s23/RS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_200000_s23/RS/record.json`
 - `scale_400000_s17/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s17/IS/record.json`
 - `scale_400000_s17/IS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s17/IS/train_stats.json`
 - `scale_400000_s17/RS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s17/RS/record.json`
