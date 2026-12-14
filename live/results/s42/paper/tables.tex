@@ -1,0 +1,168 @@
+% Requires \usepackage{booktabs}
+\begin{table}[!htbp]\centering\small
+\caption{Joint inference. TEST / HF / 120 families.}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Policy & $D$ & Brier & KL & Update & $n$ & $B_{ex}$ & $L_{sf}$ \\
+\midrule
+direct & 0.5735 & 1.0147 & 1.5046 & 0.6858 & 44 & -0.4157 & 0.0703 \\
+multi & 0.3762 & 0.8236 & 0.8168 & 0.3532 & 44 & -0.0411 & 0.0611 \\
+IS & 0.0201 & 0.4751 & 0.0568 & 0.0359 & 44 & -0.0096 & -0.0034 \\
+RS & 0.0223 & 0.4760 & 0.0606 & 0.0272 & 44 & -0.0118 & -0.0040 \\
+IH & 0.0430 & 0.5002 & 0.1468 & 0.0478 & 44 & 0.0119 & 0.0023 \\
+RH & 0.0693 & 0.5259 & 0.1900 & 0.1143 & 44 & 0.0076 & 0.0041 \\
+MS & 0.0189 & 0.4754 & 0.0523 & 0.0468 & 44 & -0.0149 & -0.0039 \\
+\bottomrule
+\end{tabular*}\par\smallskip
+\parbox{\linewidth}{\footnotesize Lower is better for the first four scores. $n$ counts step-2 no-cart AL cases closer to B. $B_{ex}$ and $L_{sf}$ are signed excess preference for B and shortfall in low-strength belief relative to the reference.}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{Closed-loop assistance. TEST / HF / 120 families.}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Success & Wrong help & Ask & Offer & Cost & Net \\
+\midrule
+direct & 0.9938 & 0.0000 & 0.0563 & 0.7521 & 0.0775 & 0.9163 \\
+multi & 0.9917 & 0.0000 & 0.1729 & 0.6854 & 0.0755 & 0.9162 \\
+IS & 1.0000 & 0.0000 & 0.0042 & 0.7292 & 0.0731 & 0.9269 \\
+RS & 1.0000 & 0.0000 & 0.0042 & 0.7292 & 0.0731 & 0.9269 \\
+IH & 0.9875 & 0.0000 & 0.2146 & 0.5854 & 0.0671 & 0.9204 \\
+RH & 1.0000 & 0.0000 & 0.0063 & 0.7271 & 0.0730 & 0.9270 \\
+MS & 1.0000 & 0.0000 & 0.0167 & 0.7229 & 0.0730 & 0.9270 \\
+oracle\_ref & 1.0000 & 0.0000 & 0.0521 & 0.6979 & 0.0719 & 0.9281 \\
+always\_offer & 1.0000 & 0.0000 & 0.0000 & 1.0000 & 0.1000 & 0.9000 \\
+ask\_first & 0.9729 & 0.0000 & 1.0000 & 0.2625 & 0.0663 & 0.9067 \\
+goal\_only & 0.9729 & 0.0000 & 0.7146 & 0.3312 & 0.0617 & 0.9112 \\
+\bottomrule
+\end{tabular*}\par\smallskip
+\parbox{\linewidth}{\footnotesize The first four columns after policy are rates. Net utility equals success minus total cost. Higher net utility is better.}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Paired differences with 95\% intervals. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Left minus right & $\Delta D$ & $\Delta$ net utility \\
+\midrule
+IS - RS & $ -0.00216\;[-0.00494, +0.00062]$ & $ +0.00000\;[+0.00000, +0.00000]$ \\
+IS - IH & $ -0.02288\;[-0.02644, -0.01930]$ & $ +0.00654\;[-0.00192, +0.01621]$ \\
+IS - MS & $ +0.00121\;[-0.00160, +0.00409]$ & $ -0.00012\;[-0.00100, +0.00075]$ \\
+IS - direct & $ -0.55336\;[-0.56897, -0.53671]$ & $ +0.01063\;[+0.00483, +0.01754]$ \\
+IS - multi & $ -0.35609\;[-0.36635, -0.34577]$ & $ +0.01071\;[+0.00333, +0.01913]$ \\
+RS - RH & $ -0.04703\;[-0.05309, -0.04127]$ & $ -0.00012\;[-0.00037, +0.00000]$ \\
+IH - RH & $ -0.02631\;[-0.03228, -0.02030]$ & $ -0.00667\;[-0.01638, +0.00179]$ \\
+multi - direct & $ -0.19727\;[-0.21412, -0.18016]$ & $ -0.00008\;[-0.00900, +0.00858]$ \\
+IS - oracle\_ref & --- & $ -0.00121\;[-0.00229, -0.00033]$ \\
+IS - always\_offer & --- & $ +0.02692\;[+0.02583, +0.02817]$ \\
+IS - ask\_first & --- & $ +0.02025\;[+0.00821, +0.03338]$ \\
+IS - goal\_only & --- & $ +0.01571\;[+0.00367, +0.02871]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Q1 diagnostic bias with family-level 95\% bootstrap CIs. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & $n_{\mathrm{diag}}$ & $B_{\mathrm{ex}}$ [95\% CI] & $L_{\mathrm{sf}}$ [95\% CI] \\
+\midrule
+direct & 44 & $-0.4157\;[-0.4860, -0.3366]$ & $+0.0703\;[-0.0181, +0.1577]$ \\
+multi & 44 & $-0.0411\;[-0.0867, +0.0071]$ & $+0.0611\;[-0.0062, +0.1243]$ \\
+IS & 44 & $-0.0096\;[-0.0378, +0.0071]$ & $-0.0034\;[-0.0093, +0.0017]$ \\
+RS & 44 & $-0.0118\;[-0.0368, +0.0030]$ & $-0.0040\;[-0.0085, +0.0005]$ \\
+IH & 44 & $+0.0119\;[-0.0223, +0.0377]$ & $+0.0023\;[-0.0090, +0.0131]$ \\
+RH & 44 & $+0.0076\;[+0.0006, +0.0141]$ & $+0.0041\;[-0.0060, +0.0141]$ \\
+MS & 44 & $-0.0149\;[-0.0325, -0.0031]$ & $-0.0039\;[-0.0105, +0.0029]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Calibration (ECE) and predictive entropy relative to exact posterior $q_{\mathrm{ref}}$. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & ECE $\downarrow$ & Top-1 Acc $\uparrow$ & $\bar{p}_{\max}$ & $H(p)$ & $H(p)-H(q)$ \\
+\midrule
+direct & 0.4109 & 0.2875 & 0.6984 & 0.7512 & +0.0267 \\
+multi & 0.2138 & 0.2845 & 0.4982 & 1.1415 & +0.4170 \\
+IS & 0.0343 & 0.5377 & 0.5720 & 0.7387 & +0.0142 \\
+RS & 0.0204 & 0.5519 & 0.5722 & 0.7580 & +0.0335 \\
+IH & 0.0724 & 0.5352 & 0.6076 & 0.7072 & -0.0173 \\
+RH & 0.0746 & 0.5009 & 0.5755 & 0.7678 & +0.0433 \\
+MS & 0.0212 & 0.5563 & 0.5773 & 0.7351 & +0.0107 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Q3 closed-loop net utility sensitivity to cost\_offer\_cart. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & 0.05 & 0.10 & 0.15 & 0.20 \\
+\midrule
+oracle\_ref & 0.9634 & 0.9281 & 0.9035 & 0.8908 \\
+IS & 0.9619 & 0.9269 & 0.9051 & 0.8920 \\
+RS & 0.9624 & 0.9269 & 0.9050 & 0.8922 \\
+IH & 0.9627 & 0.9204 & 0.9042 & 0.8919 \\
+direct & 0.9589 & 0.9163 & 0.8836 & 0.8552 \\
+multi & 0.9594 & 0.9162 & 0.8864 & 0.8722 \\
+always\_offer & 0.9500 & 0.9000 & 0.8500 & 0.8000 \\
+goal\_only & 0.9586 & 0.9112 & 0.8946 & 0.8764 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Q3 closed-loop net utility sensitivity to cost\_ask. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & 0.02 & 0.04 & 0.08 \\
+\midrule
+oracle\_ref & 0.9308 & 0.9281 & 0.9269 \\
+IS & 0.9321 & 0.9269 & 0.9269 \\
+RS & 0.9325 & 0.9269 & 0.9269 \\
+IH & 0.9305 & 0.9204 & 0.9269 \\
+direct & 0.9160 & 0.9163 & 0.9183 \\
+multi & 0.9237 & 0.9162 & 0.9204 \\
+always\_offer & 0.9000 & 0.9000 & 0.9000 \\
+goal\_only & 0.9255 & 0.9112 & 0.9202 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Goal vs.\ capability marginal error and KL chain-rule decomposition. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Policy & $D_{\mathrm{goal}}$ & $D_{\mathrm{cap}}$ & $\mathrm{KL}_{\mathrm{joint}}$ & $\mathrm{KL}_{\mathrm{goal}}$ & $\mathrm{KL}_{C|G}$ & $I_p(G;C)$ & $I_q(G;C)$ \\
+\midrule
+direct & 0.4383 & 0.3688 & 1.5046 & 0.7583 & 0.7463 & 0.0558 & 0.0826 \\
+multi & 0.2745 & 0.2471 & 0.8168 & 0.3702 & 0.4466 & 0.0634 & 0.0826 \\
+IS & 0.0096 & 0.0156 & 0.0568 & 0.0213 & 0.0356 & 0.0837 & 0.0826 \\
+RS & 0.0101 & 0.0173 & 0.0606 & 0.0225 & 0.0381 & 0.0848 & 0.0826 \\
+IH & 0.0256 & 0.0304 & 0.1468 & 0.0662 & 0.0805 & 0.0748 & 0.0826 \\
+RH & 0.0562 & 0.0411 & 0.1900 & 0.0939 & 0.0961 & 0.1160 & 0.0826 \\
+MS & 0.0090 & 0.0146 & 0.0523 & 0.0207 & 0.0316 & 0.0822 & 0.0826 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Option-position bias across displayed slots 1--4. Exact ties share one vote equally in the top-1 audit. TEST / HF / 120 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Slot 1 & Slot 2 & Slot 3 & Slot 4 & $\mathrm{TV}_{\mathrm{pos}}$ & $\mathrm{TV}_{\mathrm{top1}}$ \\
+\midrule
+direct & 0.1717 & 0.4187 & 0.2273 & 0.1823 & 0.1666 & 0.2161 \\
+multi & 0.4683 & 0.2247 & 0.1931 & 0.1139 & 0.2186 & 0.5113 \\
+IS & 0.2516 & 0.2483 & 0.2446 & 0.2554 & 0.0040 & 0.0504 \\
+RS & 0.2563 & 0.2507 & 0.2416 & 0.2514 & 0.0066 & 0.0342 \\
+IH & 0.2450 & 0.2594 & 0.2553 & 0.2402 & 0.0178 & 0.1522 \\
+RH & 0.2654 & 0.2455 & 0.2405 & 0.2487 & 0.0157 & 0.2073 \\
+MS & 0.2450 & 0.2573 & 0.2465 & 0.2513 & 0.0069 & 0.0412 \\
+\bottomrule
+\end{tabular*}
+\end{table}
