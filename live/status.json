@@ -1,18 +1,20 @@
 {
-  "updated_at_beijing": "2026-12-14 15:20:01 +08:00",
-  "updated_at_utc": "2026-12-14T07:20:01Z",
+  "updated_at_beijing": "2026-12-14 15:24:06 +08:00",
+  "updated_at_utc": "2026-12-14T07:24:06Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
   "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[run] Zero-shot inference: multi (hf)",
-  "gpu": "NVIDIA GeForce RTX 4090, 100 %, 8674 MiB, 24564 MiB, 73",
+  "current_stage": "[run] Evaluating LoRA group: IS",
+  "gpu": "NVIDIA GeForce RTX 4090, 100 %, 14738 MiB, 24564 MiB, 74",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
     "results_base": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/",
     "browse_github": "https://github.com/tansir2024-coder/wont-or-cant/tree/exp-live-logs/live"
   },
-  "completed_result_files": [],
+  "completed_result_files": [
+    "live/results/s17/IS/record.json"
+  ],
   "headline_metrics": {}
 }
