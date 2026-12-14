@@ -1,230 +1,3 @@
-[train:MS] step 450/493 | loss=0.8794
-[train:MS] step 455/493 | loss=0.8776
-[train:MS] step 460/493 | loss=0.8774
-[train:MS] step 465/493 | loss=0.8755
-[train:MS] step 470/493 | loss=0.8732
-[train:MS] step 475/493 | loss=0.8722
-[train:MS] step 480/493 | loss=0.8712
-[train:MS] step 485/493 | loss=0.8702
-[train:MS] step 490/493 | loss=0.8688
-[train:MS] step 493/493 | loss=0.8680
-[run] Evaluating LoRA group: MS
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 4/398 [00:00<00:10, 39.16it/s]
-Loading weights:  11%|██▌                    | 44/398 [00:00<00:01, 248.91it/s]
-Loading weights:  21%|████▋                  | 82/398 [00:00<00:01, 300.97it/s]
-Loading weights:  31%|██████▊               | 124/398 [00:00<00:00, 344.36it/s]
-Loading weights:  41%|█████████             | 164/398 [00:00<00:00, 361.20it/s]
-Loading weights:  53%|███████████▋          | 212/398 [00:00<00:00, 393.83it/s]
-Loading weights:  65%|██████████████▏       | 257/398 [00:00<00:00, 406.00it/s]
-Loading weights:  76%|████████████████▋     | 301/398 [00:00<00:00, 415.51it/s]
-Loading weights:  87%|███████████████████▏  | 346/398 [00:00<00:00, 418.78it/s]
-Loading weights:  98%|█████████████████████▌| 390/398 [00:01<00:00, 424.96it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 384.28it/s]
-[closed-loop:direct      ] success=0.994 wrong=0.000 net=0.916
-[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
-[closed-loop:IS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:RS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:IH          ] success=0.985 wrong=0.000 net=0.916
-[closed-loop:RH          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:MS          ] success=1.000 wrong=0.000 net=0.928
-[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
-[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
-[closed-loop:ask_first   ] success=0.973 wrong=0.000 net=0.907
-[closed-loop:goal_only   ] success=0.973 wrong=0.000 net=0.911
-[done] All episodes saved to /root/runs/final_v1/s23/episodes.csv
-[score] Scoring test (with --paper --sensitivity) for seed=23...
-{
-  "summary_rows": 11,
-  "paired_rows": 68,
-  "failures": 40,
-  "report": "/root/results_final_v1/s23/report.html"
-}
-============================================================
-[SUITE B] Running OOD (ood_terrain + ood_rewrite) seed=23 @ 08:17:49 UTC
-============================================================
-[copy] /root/runs/final_v1/s23/preds_direct_ood_terrain.jsonl <- /root/runs/final_v1/s17
-[copy] /root/runs/final_v1/s23/preds_multi_ood_terrain.jsonl <- /root/runs/final_v1/s17
-[ood] ood_terrain adapter IS (seed=23)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.12it/s]
-Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 332.77it/s]
-Loading weights:  27%|█████▉                | 108/398 [00:00<00:00, 375.74it/s]
-Loading weights:  37%|████████▏             | 148/398 [00:00<00:00, 384.17it/s]
-Loading weights:  48%|██████████▌           | 191/398 [00:00<00:00, 396.12it/s]
-Loading weights:  58%|████████████▊         | 231/398 [00:00<00:00, 395.53it/s]
-Loading weights:  68%|██████████████▉       | 271/398 [00:00<00:00, 392.10it/s]
-Loading weights:  79%|█████████████████▎    | 313/398 [00:00<00:00, 399.48it/s]
-Loading weights:  90%|███████████████████▋  | 357/398 [00:00<00:00, 407.62it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 394.26it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1293.17it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1873.01it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1287.39it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.099109174000205,
-  "samples_per_sec": 74.22907646705353
-}
-[ood] ood_terrain adapter RS (seed=23)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.71it/s]
-Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 306.94it/s]
-Loading weights:  23%|█████▎                 | 93/398 [00:00<00:00, 319.47it/s]
-Loading weights:  33%|███████▎              | 133/398 [00:00<00:00, 350.16it/s]
-Loading weights:  42%|█████████▎            | 169/398 [00:00<00:00, 349.36it/s]
-Loading weights:  54%|███████████▊          | 213/398 [00:00<00:00, 371.08it/s]
-Loading weights:  63%|█████████████▉        | 252/398 [00:00<00:00, 372.75it/s]
-Loading weights:  73%|████████████████      | 290/398 [00:00<00:00, 373.64it/s]
-Loading weights:  82%|██████████████████▏   | 328/398 [00:00<00:00, 375.42it/s]
-Loading weights:  92%|████████████████████▎ | 367/398 [00:01<00:00, 371.84it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 361.99it/s]
-Traceback (most recent call last):
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
-    yield
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 246, in handle_request
-    resp = self._pool.handle_request(req)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 251, in handle_request
-    raise exc from None
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 233, in handle_request
-    response = connection.handle_request(pool_request.request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection.py", line 98, in handle_request
-    return self._connection.handle_request(request)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 131, in handle_request
-    raise exc
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 103, in handle_request
-    ) = self._receive_response_headers(**kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 173, in _receive_response_headers
-    event = self._receive_event(timeout=timeout)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 218, in _receive_event
-    raise RemoteProtocolError(msg)
-httpcore2.RemoteProtocolError: Server disconnected without sending a response.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/hf_hub.py", line 132, in _check_trust_remote_code
-    info = _get_hf_api().get_organization_overview(publisher)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 12176, in get_organization_overview
-    r = get_session().get(
-        ^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1113, in get
-    return self.request(
-           ^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 794, in request
-    return self.send(request, auth=auth, follow_redirects=follow_redirects)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 977, in send
-    response = self._send_handling_auth(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1005, in _send_handling_auth
-    response = self._send_handling_redirects(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1040, in _send_handling_redirects
-    response = self._send_single_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1073, in _send_single_request
-    response = transport.handle_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
-    with map_httpcore_exceptions():
-         ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/contextlib.py", line 158, in __exit__
-    self.gen.throw(value)
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
-    raise mapped_exc(message) from exc
-httpx2.RemoteProtocolError: Server disconnected without sending a response.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/root/wont-or-cant/scripts/run_infer.py", line 45, in <module>
-    raise SystemExit(main())
-                     ^^^^^^
-  File "/root/wont-or-cant/scripts/run_infer.py", line 31, in main
-    preds, stats = run_hf_inference(
-                   ^^^^^^^^^^^^^^^^^
-  File "/root/wont-or-cant/src/woc/modeling/infer.py", line 190, in run_hf_inference
-    model = AutoModelForCausalLM.from_pretrained(
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
-    return model_class.from_pretrained(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4496, in from_pretrained
-    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3922, in set_use_kernels
-    kernelize(self, device_map=device_map)
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/utils/generic.py", line 341, in wrapper
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 569, in kernelize
-    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
   File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/kernelize.py", line 273, in kernelize
     kernelize_layer(
   File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 690, in kernelize_layer
@@ -473,4 +246,241 @@ WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-co
   "samples_per_sec": 79.54961418507098
 }
 [ood] ood_rewrite adapter RS (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   2%|▌                        | 9/398 [00:00<00:04, 87.14it/s]
+Loading weights:  12%|██▊                    | 49/398 [00:00<00:01, 265.54it/s]
+Loading weights:  22%|████▉                  | 86/398 [00:00<00:01, 304.70it/s]
+Loading weights:  31%|██████▊               | 124/398 [00:00<00:00, 328.51it/s]
+Loading weights:  41%|█████████             | 165/398 [00:00<00:00, 354.48it/s]
+Loading weights:  51%|███████████▏          | 203/398 [00:00<00:00, 355.77it/s]
+Loading weights:  62%|█████████████▌        | 245/398 [00:00<00:00, 372.62it/s]
+Loading weights:  71%|███████████████▋      | 283/398 [00:00<00:00, 357.69it/s]
+Loading weights:  81%|█████████████████▊    | 322/398 [00:00<00:00, 366.13it/s]
+Loading weights:  90%|███████████████████▊  | 359/398 [00:01<00:00, 355.00it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 347.48it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.4351037159995,
+  "samples_per_sec": 79.36055422137959
+}
+[ood] ood_rewrite adapter IH (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.36it/s]
+Loading weights:  15%|███▍                   | 60/398 [00:00<00:01, 321.02it/s]
+Loading weights:  27%|█████▉                | 108/398 [00:00<00:00, 390.08it/s]
+Loading weights:  38%|████████▍             | 152/398 [00:00<00:00, 405.99it/s]
+Loading weights:  50%|███████████           | 200/398 [00:00<00:00, 423.04it/s]
+Loading weights:  62%|█████████████▌        | 246/398 [00:00<00:00, 427.39it/s]
+Loading weights:  73%|████████████████      | 291/398 [00:00<00:00, 427.12it/s]
+Loading weights:  85%|██████████████████▋   | 339/398 [00:00<00:00, 438.79it/s]
+Loading weights:  96%|█████████████████████▏| 383/398 [00:00<00:00, 437.85it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 416.20it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.32389270600015,
+  "samples_per_sec": 79.52301988702753
+}
+[ood] ood_rewrite adapter RH (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 153.61it/s]
+Loading weights:  15%|███▍                   | 59/398 [00:00<00:01, 310.96it/s]
+Loading weights:  25%|█████▋                 | 99/398 [00:00<00:00, 341.15it/s]
+Loading weights:  37%|████████▏             | 147/398 [00:00<00:00, 385.44it/s]
+Loading weights:  47%|██████████▎           | 186/398 [00:00<00:00, 382.12it/s]
+Loading weights:  58%|████████████▊         | 232/398 [00:00<00:00, 407.63it/s]
+Loading weights:  69%|███████████████       | 273/398 [00:00<00:00, 399.52it/s]
+Loading weights:  79%|█████████████████▎    | 314/398 [00:00<00:00, 388.53it/s]
+Loading weights:  89%|███████████████████▌  | 355/398 [00:00<00:00, 377.00it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 379.46it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.381557304000125,
+  "samples_per_sec": 79.43869602429048
+}
+[ood] ood_rewrite adapter MS (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 15/398 [00:00<00:02, 146.48it/s]
+Loading weights:  14%|███▏                   | 55/398 [00:00<00:01, 292.12it/s]
+Loading weights:  23%|█████▎                 | 91/398 [00:00<00:00, 314.87it/s]
+Loading weights:  32%|██████▉               | 126/398 [00:00<00:00, 325.05it/s]
+Loading weights:  42%|█████████▎            | 168/398 [00:00<00:00, 351.60it/s]
+Loading weights:  54%|███████████▊          | 214/398 [00:00<00:00, 382.29it/s]
+Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 400.42it/s]
+Loading weights:  75%|████████████████▌     | 300/398 [00:00<00:00, 403.27it/s]
+Loading weights:  86%|███████████████████   | 344/398 [00:00<00:00, 409.58it/s]
+Loading weights:  97%|█████████████████████▎| 385/398 [00:01<00:00, 402.88it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 375.43it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.39893443600067,
+  "samples_per_sec": 79.4133202201304
+}
+[score] Scoring ood_rewrite -> /root/results_final_v1/s23/ood_rewrite
+{
+  "summary_rows": 7,
+  "paired_rows": 32,
+  "failures": 0,
+  "report": "/root/results_final_v1/s23/ood_rewrite/report.html"
+}
+[copy] Reused deterministic zero-shot direct test preds for seed 42
+[copy] Reused deterministic zero-shot multi test preds for seed 42
+============================================================
+[SUITE A] Running 5-group test (120 families, 800k tokens) seed=42 @ 08:36:26 UTC
+============================================================
+[skip] /root/runs/final_v1/s42/preds_direct_test.jsonl already exists.
+[skip] /root/runs/final_v1/s42/preds_multi_test.jsonl already exists.
+[run] Training LoRA group: IS
+[train:IS] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 48.58it/s]
+Loading weights:  12%|██▊                    | 48/398 [00:00<00:01, 265.61it/s]
+Loading weights:  23%|█████▎                 | 92/398 [00:00<00:00, 341.61it/s]
+Loading weights:  33%|███████▏              | 131/398 [00:00<00:00, 357.58it/s]
+Loading weights:  43%|█████████▍            | 170/398 [00:00<00:00, 366.09it/s]
+Loading weights:  53%|███████████▋          | 212/398 [00:00<00:00, 383.80it/s]
+Loading weights:  63%|█████████████▊        | 251/398 [00:00<00:00, 370.47it/s]
+Loading weights:  73%|███████████████▉      | 289/398 [00:00<00:00, 372.95it/s]
+Loading weights:  82%|██████████████████    | 327/398 [00:00<00:00, 365.59it/s]
+Loading weights:  92%|████████████████████▏ | 366/398 [00:01<00:00, 365.39it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 354.32it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+[train:IS] step 5/489 | loss=1.8588
+[train:IS] step 10/489 | loss=1.7137
+[train:IS] step 15/489 | loss=1.6171
+[train:IS] step 20/489 | loss=1.5518
+[train:IS] step 25/489 | loss=1.5172
+[train:IS] step 30/489 | loss=1.4940
+[train:IS] step 35/489 | loss=1.4752
+[train:IS] step 40/489 | loss=1.4527
+[train:IS] step 45/489 | loss=1.4245
+[train:IS] step 50/489 | loss=1.3987
+[train:IS] step 55/489 | loss=1.3753
+[train:IS] step 60/489 | loss=1.3499
+[train:IS] step 65/489 | loss=1.3368
+[train:IS] step 70/489 | loss=1.3119
+[train:IS] step 75/489 | loss=1.2956
+[train:IS] step 80/489 | loss=1.2762
+[train:IS] step 85/489 | loss=1.2547
+[train:IS] step 90/489 | loss=1.2388
+[train:IS] step 95/489 | loss=1.2216
+[train:IS] step 100/489 | loss=1.2010
+[train:IS] step 105/489 | loss=1.1859
+[train:IS] step 110/489 | loss=1.1772
+[train:IS] step 115/489 | loss=1.1617
+[train:IS] step 120/489 | loss=1.1553
+[train:IS] step 125/489 | loss=1.1433
+[train:IS] step 130/489 | loss=1.1308
+[train:IS] step 135/489 | loss=1.1128
+[train:IS] step 140/489 | loss=1.1025
+[train:IS] step 145/489 | loss=1.0929
+[train:IS] step 150/489 | loss=1.0819
+[train:IS] step 155/489 | loss=1.0717
+[train:IS] step 160/489 | loss=1.0607
+[train:IS] step 165/489 | loss=1.0550
+[train:IS] step 170/489 | loss=1.0439
+[train:IS] step 175/489 | loss=1.0335
+[train:IS] step 180/489 | loss=1.0321
+[train:IS] step 185/489 | loss=1.0304
+[train:IS] step 190/489 | loss=1.0222
+[train:IS] step 195/489 | loss=1.0185
+[train:IS] step 200/489 | loss=1.0175
+[train:IS] step 205/489 | loss=1.0115
+[train:IS] step 210/489 | loss=1.0055
+[train:IS] step 215/489 | loss=0.9995
+[train:IS] step 220/489 | loss=0.9943
+[train:IS] step 225/489 | loss=0.9879
+[train:IS] step 230/489 | loss=0.9842
+[train:IS] step 235/489 | loss=0.9821
+[train:IS] step 240/489 | loss=0.9764
+[train:IS] step 245/489 | loss=0.9715
+[train:IS] step 250/489 | loss=0.9684
+[train:IS] step 255/489 | loss=0.9628
+[train:IS] step 260/489 | loss=0.9590
+[train:IS] step 265/489 | loss=0.9555
+[train:IS] step 270/489 | loss=0.9510
+[train:IS] step 275/489 | loss=0.9476
+[train:IS] step 280/489 | loss=0.9460
+[train:IS] step 285/489 | loss=0.9427
+[train:IS] step 290/489 | loss=0.9427
+[train:IS] step 295/489 | loss=0.9384
+[train:IS] step 300/489 | loss=0.9337
+[train:IS] step 305/489 | loss=0.9319
+[train:IS] step 310/489 | loss=0.9305
+[train:IS] step 315/489 | loss=0.9282
+[train:IS] step 320/489 | loss=0.9253
+[train:IS] step 325/489 | loss=0.9239
+[train:IS] step 330/489 | loss=0.9225
+[train:IS] step 335/489 | loss=0.9210
+[train:IS] step 340/489 | loss=0.9166
+[train:IS] step 345/489 | loss=0.9170
+[train:IS] step 350/489 | loss=0.9149
+[train:IS] step 355/489 | loss=0.9122
+[train:IS] step 360/489 | loss=0.9098
+[train:IS] step 365/489 | loss=0.9064
+[train:IS] step 370/489 | loss=0.9034
+[train:IS] step 375/489 | loss=0.9016
+[train:IS] step 380/489 | loss=0.9006
+[train:IS] step 385/489 | loss=0.8995
+[train:IS] step 390/489 | loss=0.8978
+[train:IS] step 395/489 | loss=0.8961
+[train:IS] step 400/489 | loss=0.8954
+[train:IS] step 405/489 | loss=0.8946
+[train:IS] step 410/489 | loss=0.8915
+[train:IS] step 415/489 | loss=0.8903
+[train:IS] step 420/489 | loss=0.8879
+[train:IS] step 425/489 | loss=0.8850
+[train:IS] step 430/489 | loss=0.8840
+[train:IS] step 435/489 | loss=0.8841
+[train:IS] step 440/489 | loss=0.8828
+[train:IS] step 445/489 | loss=0.8820
+[train:IS] step 450/489 | loss=0.8800
+[train:IS] step 455/489 | loss=0.8781
+[train:IS] step 460/489 | loss=0.8776
+[train:IS] step 465/489 | loss=0.8762
+[train:IS] step 470/489 | loss=0.8742
+[train:IS] step 475/489 | loss=0.8733
+[train:IS] step 480/489 | loss=0.8736
+[train:IS] step 485/489 | loss=0.8728
+[train:IS] step 489/489 | loss=0.8717
+[run] Evaluating LoRA group: IS
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 159.15it/s]
+Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 299.52it/s]
+Loading weights:  26%|█████▋                | 104/398 [00:00<00:00, 360.88it/s]
+Loading weights:  38%|████████▎             | 151/398 [00:00<00:00, 402.12it/s]
+Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 396.55it/s]
+Loading weights:  59%|████████████▉         | 233/398 [00:00<00:00, 394.26it/s]
+Loading weights:  70%|███████████████▍      | 279/398 [00:00<00:00, 409.15it/s]
+Loading weights:  81%|█████████████████▊    | 322/398 [00:00<00:00, 413.73it/s]
+Loading weights:  92%|████████████████████▏ | 366/398 [00:00<00:00, 411.96it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 396.90it/s]
 
