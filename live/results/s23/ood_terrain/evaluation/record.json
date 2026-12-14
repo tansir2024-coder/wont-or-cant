@@ -1,0 +1,35 @@
+{
+  "exp_id": "s23_ood_terrain",
+  "group": "eval",
+  "seed": 17,
+  "data_version": "data-v1-prelim",
+  "config_path": "manifest.json",
+  "token_budget": null,
+  "actual_tokens": null,
+  "timestamp_utc": "2026-12-14T08:30:57.649515+00:00",
+  "python_version": "3.12.11",
+  "tracker_url": null,
+  "git_commit": "623adcb877",
+  "git_branch": "main",
+  "git_dirty": false,
+  "metrics": {
+    "policies": 7,
+    "prefixes": 2160,
+    "episodes": 0
+  },
+  "extra": {
+    "split": "ood_terrain",
+    "backend": "hf",
+    "resamples": 5000,
+    "models": [
+      "direct",
+      "multi",
+      "IS",
+      "RS",
+      "IH",
+      "RH",
+      "MS"
+    ],
+    "run_seed": null
+  }
+}

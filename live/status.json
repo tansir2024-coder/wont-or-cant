@@ -1,12 +1,12 @@
 {
-  "updated_at_beijing": "2026-12-14 16:24:05 +08:00",
-  "updated_at_utc": "2026-12-14T08:24:05Z",
+  "updated_at_beijing": "2026-12-14 16:32:06 +08:00",
+  "updated_at_utc": "2026-12-14T08:32:06Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
-  "suite_running": false,
+  "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[ood] ood_terrain adapter RS (seed=23)...",
-  "gpu": "NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 30",
+  "current_stage": "[ood] ood_rewrite adapter RS (seed=23)...",
+  "gpu": "NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 55",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
@@ -110,6 +110,28 @@
     "live/results/s23/evaluation/record.json",
     "live/results/s23/failures.csv",
     "live/results/s23/flip_summary.csv",
+    "live/results/s23/ood_terrain/by_state.csv",
+    "live/results/s23/ood_terrain/by_timing_step.csv",
+    "live/results/s23/ood_terrain/calibration.csv",
+    "live/results/s23/ood_terrain/calibration_bins.csv",
+    "live/results/s23/ood_terrain/decomposition.csv",
+    "live/results/s23/ood_terrain/evaluation/record.json",
+    "live/results/s23/ood_terrain/failures.csv",
+    "live/results/s23/ood_terrain/flip_summary.csv",
+    "live/results/s23/ood_terrain/paired.csv",
+    "live/results/s23/ood_terrain/paper/beliefs.pdf",
+    "live/results/s23/ood_terrain/paper/calibration.pdf",
+    "live/results/s23/ood_terrain/paper/decomposition.pdf",
+    "live/results/s23/ood_terrain/paper/effects.pdf",
+    "live/results/s23/ood_terrain/paper/paper.tex",
+    "live/results/s23/ood_terrain/paper/q1_diagnostic.pdf",
+    "live/results/s23/ood_terrain/paper/tables.tex",
+    "live/results/s23/ood_terrain/paper/timing_step.pdf",
+    "live/results/s23/ood_terrain/position_bias.csv",
+    "live/results/s23/ood_terrain/q1_summary.csv",
+    "live/results/s23/ood_terrain/report.html",
+    "live/results/s23/ood_terrain/summary.csv",
+    "live/results/s23/ood_terrain/updates.csv",
     "live/results/s23/paired.csv",
     "live/results/s23/paper/beliefs.pdf",
     "live/results/s23/paper/calibration.pdf",
@@ -389,6 +411,81 @@
           "cl_success": "0.9729166666666667",
           "cl_wrong_help": "0.0",
           "cl_net_utility": "0.9109166666666666"
+        }
+      ],
+      "paired_IS": []
+    },
+    "s23/ood_terrain": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.4637978896229162",
+          "kl": "1.3298274456348793",
+          "brier": "1.0918772364096816",
+          "update_err": "0.7152851851362002",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "multi",
+          "D": "0.22451275823559194",
+          "kl": "0.5030168281087198",
+          "brier": "0.857847875882315",
+          "update_err": "0.34849088062513706",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IS",
+          "D": "0.2204173870066515",
+          "kl": "1.0189582804002655",
+          "brier": "0.8503844868363759",
+          "update_err": "0.23111613860103802",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RS",
+          "D": "0.20532498466164031",
+          "kl": "0.7740448650920463",
+          "brier": "0.8333510936321674",
+          "update_err": "0.19923022993153336",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IH",
+          "D": "0.27577446774545505",
+          "kl": "1.0376107676002047",
+          "brier": "0.906310562175064",
+          "update_err": "0.276203783696367",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RH",
+          "D": "0.27437931584861747",
+          "kl": "1.0408044643319916",
+          "brier": "0.9050917837293182",
+          "update_err": "0.35756380753148365",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "MS",
+          "D": "0.24266711274910882",
+          "kl": "1.002122440354356",
+          "brier": "0.8708046897381905",
+          "update_err": "0.23079155248878555",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
         }
       ],
       "paired_IS": []
