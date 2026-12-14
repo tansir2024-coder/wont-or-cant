@@ -1,0 +1,105 @@
+% Requires \usepackage{booktabs}
+\begin{table}[!htbp]\centering\small
+\caption{Joint inference. OOD TERRAIN / HF / 60 families.}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Policy & $D$ & Brier & KL & Update & $n$ & $B_{ex}$ & $L_{sf}$ \\
+\midrule
+direct & 0.5219 & 1.1589 & 1.3546 & 0.7807 & 29 & -0.2452 & -0.1208 \\
+multi & 0.2742 & 0.9076 & 0.5990 & 0.4327 & 29 & -0.0432 & -0.0259 \\
+IS & 0.2447 & 0.8673 & 1.0523 & 0.2102 & 29 & 0.0902 & -0.0297 \\
+RS & 0.2475 & 0.8671 & 1.0115 & 0.2571 & 29 & 0.0476 & -0.0368 \\
+IH & 0.2878 & 0.9080 & 1.1897 & 0.3117 & 29 & 0.0509 & -0.0535 \\
+RH & 0.3101 & 0.9348 & 1.1983 & 0.2903 & 29 & -0.0209 & -0.0083 \\
+MS & 0.2518 & 0.8787 & 1.0884 & 0.1767 & 29 & 0.0360 & -0.0189 \\
+\bottomrule
+\end{tabular*}\par\smallskip
+\parbox{\linewidth}{\footnotesize Lower is better for the first four scores. $n$ counts step-2 no-cart AL cases closer to B. $B_{ex}$ and $L_{sf}$ are signed excess preference for B and shortfall in low-strength belief relative to the reference.}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Paired differences with 95\% intervals. OOD TERRAIN / HF / 60 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Left minus right & $\Delta D$ \\
+\midrule
+IS - RS & $ -0.00285\;[-0.02389, +0.01765]$ \\
+IS - IH & $ -0.04310\;[-0.06688, -0.01891]$ \\
+IS - MS & $ -0.00709\;[-0.03004, +0.01541]$ \\
+IS - direct & $ -0.27726\;[-0.32695, -0.22686]$ \\
+IS - multi & $ -0.02954\;[-0.07784, +0.02117]$ \\
+RS - RH & $ -0.06254\;[-0.08723, -0.03900]$ \\
+IH - RH & $ -0.02229\;[-0.04671, +0.00133]$ \\
+multi - direct & $ -0.24772\;[-0.26581, -0.22982]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Q1 diagnostic bias with family-level 95\% bootstrap CIs. OOD TERRAIN / HF / 60 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & $n_{\mathrm{diag}}$ & $B_{\mathrm{ex}}$ [95\% CI] & $L_{\mathrm{sf}}$ [95\% CI] \\
+\midrule
+direct & 29 & $-0.2452\;[-0.3677, -0.1110]$ & $-0.1208\;[-0.2403, +0.0099]$ \\
+multi & 29 & $-0.0432\;[-0.1296, +0.0438]$ & $-0.0259\;[-0.1002, +0.0467]$ \\
+IS & 29 & $+0.0902\;[-0.0052, +0.1753]$ & $-0.0297\;[-0.1006, +0.0509]$ \\
+RS & 29 & $+0.0476\;[-0.0443, +0.1258]$ & $-0.0368\;[-0.1048, +0.0429]$ \\
+IH & 29 & $+0.0509\;[-0.0553, +0.1461]$ & $-0.0535\;[-0.1173, +0.0187]$ \\
+RH & 29 & $-0.0209\;[-0.1138, +0.0638]$ & $-0.0083\;[-0.0780, +0.0714]$ \\
+MS & 29 & $+0.0360\;[-0.0753, +0.1323]$ & $-0.0189\;[-0.0845, +0.0539]$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Calibration (ECE) and predictive entropy relative to exact posterior $q_{\mathrm{ref}}$. OOD TERRAIN / HF / 60 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & ECE $\downarrow$ & Top-1 Acc $\uparrow$ & $\bar{p}_{\max}$ & $H(p)$ & $H(p)-H(q)$ \\
+\midrule
+direct & 0.5162 & 0.2486 & 0.7648 & 0.6636 & -0.4478 \\
+multi & 0.3000 & 0.2412 & 0.5401 & 1.1045 & -0.0070 \\
+IS & 0.2349 & 0.3380 & 0.5729 & 0.8314 & -0.2800 \\
+RS & 0.2140 & 0.3176 & 0.5316 & 0.9101 & -0.2014 \\
+IH & 0.2917 & 0.3069 & 0.5987 & 0.8110 & -0.3004 \\
+RH & 0.2971 & 0.2935 & 0.5906 & 0.8252 & -0.2862 \\
+MS & 0.2669 & 0.3352 & 0.6021 & 0.7729 & -0.3385 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Goal vs.\ capability marginal error and KL chain-rule decomposition. OOD TERRAIN / HF / 60 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Policy & $D_{\mathrm{goal}}$ & $D_{\mathrm{cap}}$ & $\mathrm{KL}_{\mathrm{joint}}$ & $\mathrm{KL}_{\mathrm{goal}}$ & $\mathrm{KL}_{C|G}$ & $I_p(G;C)$ & $I_q(G;C)$ \\
+\midrule
+direct & 0.4206 & 0.3386 & 1.3546 & 0.7729 & 0.5817 & 0.0225 & 0.0388 \\
+multi & 0.2228 & 0.1695 & 0.5990 & 0.2877 & 0.3114 & 0.0598 & 0.0388 \\
+IS & 0.2153 & 0.1402 & 1.0523 & 0.5301 & 0.5222 & 0.0644 & 0.0388 \\
+RS & 0.1988 & 0.1522 & 1.0115 & 0.4222 & 0.5893 & 0.0852 & 0.0388 \\
+IH & 0.2399 & 0.1778 & 1.1897 & 0.5920 & 0.5976 & 0.0694 & 0.0388 \\
+RH & 0.2442 & 0.1913 & 1.1983 & 0.6070 & 0.5913 & 0.0828 & 0.0388 \\
+MS & 0.2324 & 0.1369 & 1.0884 & 0.6019 & 0.4865 & 0.0635 & 0.0388 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{Option-position bias across displayed slots 1--4. Exact ties share one vote equally in the top-1 audit. OOD TERRAIN / HF / 60 families.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Policy & Slot 1 & Slot 2 & Slot 3 & Slot 4 & $\mathrm{TV}_{\mathrm{pos}}$ & $\mathrm{TV}_{\mathrm{top1}}$ \\
+\midrule
+direct & 0.1571 & 0.3149 & 0.3767 & 0.1513 & 0.1868 & 0.2331 \\
+multi & 0.5094 & 0.1994 & 0.2209 & 0.0702 & 0.2633 & 0.5497 \\
+IS & 0.2369 & 0.2470 & 0.2506 & 0.2655 & 0.0163 & 0.0557 \\
+RS & 0.2767 & 0.2358 & 0.2447 & 0.2427 & 0.0307 & 0.0659 \\
+IH & 0.2201 & 0.2630 & 0.2761 & 0.2408 & 0.0343 & 0.0840 \\
+RH & 0.2680 & 0.2288 & 0.2458 & 0.2574 & 0.0302 & 0.1664 \\
+MS & 0.2378 & 0.2534 & 0.2695 & 0.2394 & 0.0180 & 0.0447 \\
+\bottomrule
+\end{tabular*}
+\end{table}

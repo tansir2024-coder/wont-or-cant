@@ -1,0 +1,16 @@
+{
+  "group": "MS",
+  "seed": 17,
+  "token_budget": 800000,
+  "actual_tokens": 799978,
+  "budget_gap": 22,
+  "num_samples": 3938,
+  "trainable_params": 14745600,
+  "total_params": 3100684288,
+  "final_avg_loss": 0.910171430185248,
+  "elapsed_sec": 187.48194721500113,
+  "tokens_per_sec": 4266.960162743556,
+  "tail_avg_snapshots": 148,
+  "lora_plus_lr_ratio": 4.0,
+  "tracker_url": null
+}

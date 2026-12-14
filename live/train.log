@@ -1,153 +1,3 @@
-[train:RS] step 325/499 | loss=1.0237
-[train:RS] step 330/499 | loss=1.0206
-[train:RS] step 335/499 | loss=1.0174
-[train:RS] step 340/499 | loss=1.0200
-[train:RS] step 345/499 | loss=1.0182
-[train:RS] step 350/499 | loss=1.0170
-[train:RS] step 355/499 | loss=1.0149
-[train:RS] step 360/499 | loss=1.0126
-[train:RS] step 365/499 | loss=1.0092
-[train:RS] step 370/499 | loss=1.0066
-[train:RS] step 375/499 | loss=1.0046
-[train:RS] step 380/499 | loss=1.0033
-[train:RS] step 385/499 | loss=1.0006
-[train:RS] step 390/499 | loss=0.9999
-[train:RS] step 395/499 | loss=0.9998
-[train:RS] step 400/499 | loss=0.9998
-[train:RS] step 405/499 | loss=0.9981
-[train:RS] step 410/499 | loss=0.9966
-[train:RS] step 415/499 | loss=0.9959
-[train:RS] step 420/499 | loss=0.9929
-[train:RS] step 425/499 | loss=0.9927
-[train:RS] step 430/499 | loss=0.9902
-[train:RS] step 435/499 | loss=0.9882
-[train:RS] step 440/499 | loss=0.9873
-[train:RS] step 445/499 | loss=0.9845
-[train:RS] step 450/499 | loss=0.9831
-[train:RS] step 455/499 | loss=0.9806
-[train:RS] step 460/499 | loss=0.9800
-[train:RS] step 465/499 | loss=0.9802
-[train:RS] step 470/499 | loss=0.9797
-[train:RS] step 475/499 | loss=0.9797
-[train:RS] step 480/499 | loss=0.9798
-[train:RS] step 485/499 | loss=0.9773
-[train:RS] step 490/499 | loss=0.9755
-[train:RS] step 495/499 | loss=0.9738
-[train:RS] step 499/499 | loss=0.9733
-[run] Evaluating LoRA group: RS
-
-Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
-Loading weights:  12%|██▊                    | 52/434 [00:00<00:00, 490.70it/s]
-Loading weights:  24%|█████▏                | 102/434 [00:00<00:00, 458.61it/s]
-Loading weights:  34%|███████▌              | 148/434 [00:00<00:00, 429.52it/s]
-Loading weights:  45%|█████████▉            | 196/434 [00:00<00:00, 442.02it/s]
-Loading weights:  56%|████████████▏         | 241/434 [00:00<00:00, 441.65it/s]
-Loading weights:  66%|██████████████▍       | 286/434 [00:00<00:00, 430.46it/s]
-Loading weights:  76%|████████████████▋     | 330/434 [00:00<00:00, 414.45it/s]
-Loading weights:  86%|███████████████████   | 375/434 [00:00<00:00, 420.06it/s]
-Loading weights:  96%|█████████████████████▏| 418/434 [00:00<00:00, 397.09it/s]
-Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 421.47it/s]
-[run] Training LoRA group: IH
-[train:IH] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
-
-Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
-Loading weights:   5%|█▏                     | 22/434 [00:00<00:01, 219.93it/s]
-Loading weights:  14%|███▏                   | 61/434 [00:00<00:01, 319.79it/s]
-Loading weights:  23%|█████                 | 101/434 [00:00<00:00, 352.39it/s]
-Loading weights:  32%|███████               | 140/434 [00:00<00:00, 367.08it/s]
-Loading weights:  42%|█████████▏            | 182/434 [00:00<00:00, 369.23it/s]
-Loading weights:  53%|███████████▋          | 231/434 [00:00<00:00, 387.86it/s]
-Loading weights:  65%|██████████████▏       | 280/434 [00:00<00:00, 416.37it/s]
-Loading weights:  74%|████████████████▎     | 322/434 [00:00<00:00, 416.87it/s]
-Loading weights:  84%|██████████████████▍   | 364/434 [00:00<00:00, 392.54it/s]
-Loading weights:  95%|████████████████████▉ | 412/434 [00:01<00:00, 404.71it/s]
-Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 394.24it/s]
-[train:IH] step 5/489 | loss=2.0140
-[train:IH] step 10/489 | loss=2.0522
-[train:IH] step 15/489 | loss=1.8559
-[train:IH] step 20/489 | loss=1.7318
-[train:IH] step 25/489 | loss=1.6639
-[train:IH] step 30/489 | loss=1.6235
-[train:IH] step 35/489 | loss=1.5923
-[train:IH] step 40/489 | loss=1.5554
-[train:IH] step 45/489 | loss=1.5524
-[train:IH] step 50/489 | loss=1.5422
-[train:IH] step 55/489 | loss=1.5250
-[train:IH] step 60/489 | loss=1.5053
-[train:IH] step 65/489 | loss=1.4945
-[train:IH] step 70/489 | loss=1.4821
-[train:IH] step 75/489 | loss=1.4646
-[train:IH] step 80/489 | loss=1.4542
-[train:IH] step 85/489 | loss=1.4360
-[train:IH] step 90/489 | loss=1.4328
-[train:IH] step 95/489 | loss=1.4212
-[train:IH] step 100/489 | loss=1.4059
-[train:IH] step 105/489 | loss=1.3873
-[train:IH] step 110/489 | loss=1.3799
-[train:IH] step 115/489 | loss=1.3642
-[train:IH] step 120/489 | loss=1.3545
-[train:IH] step 125/489 | loss=1.3441
-[train:IH] step 130/489 | loss=1.3318
-[train:IH] step 135/489 | loss=1.3168
-[train:IH] step 140/489 | loss=1.3152
-[train:IH] step 145/489 | loss=1.3105
-[train:IH] step 150/489 | loss=1.2979
-[train:IH] step 155/489 | loss=1.2860
-[train:IH] step 160/489 | loss=1.2808
-[train:IH] step 165/489 | loss=1.2809
-[train:IH] step 170/489 | loss=1.2665
-[train:IH] step 175/489 | loss=1.2556
-[train:IH] step 180/489 | loss=1.2479
-[train:IH] step 185/489 | loss=1.2438
-[train:IH] step 190/489 | loss=1.2319
-[train:IH] step 195/489 | loss=1.2259
-[train:IH] step 200/489 | loss=1.2227
-[train:IH] step 205/489 | loss=1.2166
-[train:IH] step 210/489 | loss=1.2081
-[train:IH] step 215/489 | loss=1.2023
-[train:IH] step 220/489 | loss=1.1949
-[train:IH] step 225/489 | loss=1.1941
-[train:IH] step 230/489 | loss=1.1863
-[train:IH] step 235/489 | loss=1.1842
-[train:IH] step 240/489 | loss=1.1773
-[train:IH] step 245/489 | loss=1.1727
-[train:IH] step 250/489 | loss=1.1700
-[train:IH] step 255/489 | loss=1.1626
-[train:IH] step 260/489 | loss=1.1558
-[train:IH] step 265/489 | loss=1.1490
-[train:IH] step 270/489 | loss=1.1418
-[train:IH] step 275/489 | loss=1.1397
-[train:IH] step 280/489 | loss=1.1412
-[train:IH] step 285/489 | loss=1.1361
-[train:IH] step 290/489 | loss=1.1355
-[train:IH] step 295/489 | loss=1.1288
-[train:IH] step 300/489 | loss=1.1217
-[train:IH] step 305/489 | loss=1.1163
-[train:IH] step 310/489 | loss=1.1167
-[train:IH] step 315/489 | loss=1.1124
-[train:IH] step 320/489 | loss=1.1102
-[train:IH] step 325/489 | loss=1.1072
-[train:IH] step 330/489 | loss=1.1030
-[train:IH] step 335/489 | loss=1.1017
-[train:IH] step 340/489 | loss=1.0969
-[train:IH] step 345/489 | loss=1.0958
-[train:IH] step 350/489 | loss=1.0941
-[train:IH] step 355/489 | loss=1.0897
-[train:IH] step 360/489 | loss=1.0854
-[train:IH] step 365/489 | loss=1.0798
-[train:IH] step 370/489 | loss=1.0748
-[train:IH] step 375/489 | loss=1.0727
-[train:IH] step 380/489 | loss=1.0735
-[train:IH] step 385/489 | loss=1.0738
-[train:IH] step 390/489 | loss=1.0719
-[train:IH] step 395/489 | loss=1.0692
-[train:IH] step 400/489 | loss=1.0670
-[train:IH] step 405/489 | loss=1.0652
-[train:IH] step 410/489 | loss=1.0613
-[train:IH] step 415/489 | loss=1.0595
-[train:IH] step 420/489 | loss=1.0571
-[train:IH] step 425/489 | loss=1.0543
-[train:IH] step 430/489 | loss=1.0509
 [train:IH] step 435/489 | loss=1.0527
 [train:IH] step 440/489 | loss=1.0521
 [train:IH] step 445/489 | loss=1.0498
@@ -430,4 +280,239 @@ Loading weights:  70%|███████████████▍      | 30
 Loading weights:  81%|█████████████████▊    | 351/434 [00:00<00:00, 399.94it/s]
 Loading weights:  90%|███████████████████▊  | 392/434 [00:01<00:00, 389.32it/s]
 Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 377.29it/s]
+[closed-loop:direct      ] success=0.992 wrong=0.000 net=0.918
+[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
+[closed-loop:IS          ] success=1.000 wrong=0.000 net=0.927
+[closed-loop:RS          ] success=1.000 wrong=0.000 net=0.927
+[closed-loop:IH          ] success=0.979 wrong=0.000 net=0.917
+[closed-loop:RH          ] success=0.996 wrong=0.000 net=0.925
+[closed-loop:MS          ] success=1.000 wrong=0.000 net=0.926
+[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
+[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
+[closed-loop:ask_first   ] success=0.973 wrong=0.000 net=0.907
+[closed-loop:goal_only   ] success=0.973 wrong=0.000 net=0.911
+[done] All episodes saved to /root/runs/final_v1/qwen25_3b_s17/episodes.csv
+{
+  "summary_rows": 11,
+  "paired_rows": 68,
+  "failures": 46,
+  "report": "/root/results_final_v1/qwen25_3b_s17/report.html"
+}
+[ood] ood_terrain zero-shot direct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 17/434 [00:00<00:02, 159.39it/s]
+Loading weights:  14%|███▏                   | 61/434 [00:00<00:01, 294.23it/s]
+Loading weights:  23%|█████                 | 101/434 [00:00<00:00, 338.53it/s]
+Loading weights:  34%|███████▍              | 147/434 [00:00<00:00, 373.34it/s]
+Loading weights:  43%|█████████▍            | 185/434 [00:00<00:00, 368.33it/s]
+Loading weights:  53%|███████████▌          | 229/434 [00:00<00:00, 381.74it/s]
+Loading weights:  64%|██████████████▏       | 279/434 [00:00<00:00, 413.30it/s]
+Loading weights:  74%|████████████████▎     | 321/434 [00:00<00:00, 391.98it/s]
+Loading weights:  83%|██████████████████▎   | 362/434 [00:00<00:00, 369.19it/s]
+Loading weights:  95%|████████████████████▊ | 411/434 [00:01<00:00, 386.74it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 375.97it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 21.5555454309997,
+  "samples_per_sec": 100.20623263346594
+}
+[ood] ood_terrain zero-shot multi...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   3%|▋                      | 13/434 [00:00<00:03, 129.75it/s]
+Loading weights:  12%|██▊                    | 52/434 [00:00<00:01, 278.10it/s]
+Loading weights:  23%|█████                 | 100/434 [00:00<00:00, 360.77it/s]
+Loading weights:  34%|███████▌              | 148/434 [00:00<00:00, 392.82it/s]
+Loading weights:  45%|█████████▉            | 195/434 [00:00<00:00, 408.29it/s]
+Loading weights:  54%|███████████▉          | 236/434 [00:00<00:00, 396.57it/s]
+Loading weights:  64%|██████████████        | 278/434 [00:00<00:00, 387.35it/s]
+Loading weights:  73%|████████████████      | 317/434 [00:00<00:00, 381.68it/s]
+Loading weights:  83%|██████████████████▎   | 362/434 [00:00<00:00, 401.18it/s]
+Loading weights:  93%|████████████████████▍ | 403/434 [00:01<00:00, 385.04it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 380.57it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 25.45245525500104,
+  "samples_per_sec": 84.8641114721375
+}
+[ood] ood_terrain adapter IS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   3%|▌                      | 11/434 [00:00<00:03, 108.59it/s]
+Loading weights:  12%|██▋                    | 51/434 [00:00<00:01, 272.11it/s]
+Loading weights:  21%|████▉                  | 93/434 [00:00<00:01, 325.17it/s]
+Loading weights:  34%|███████▍              | 147/434 [00:00<00:00, 405.06it/s]
+Loading weights:  44%|█████████▋            | 192/434 [00:00<00:00, 413.25it/s]
+Loading weights:  54%|███████████▊          | 234/434 [00:00<00:00, 391.23it/s]
+Loading weights:  63%|█████████████▉        | 274/434 [00:00<00:00, 389.12it/s]
+Loading weights:  73%|███████████████▉      | 315/434 [00:00<00:00, 381.44it/s]
+Loading weights:  84%|██████████████████▍   | 363/434 [00:00<00:00, 381.20it/s]
+Loading weights:  93%|████████████████████▍ | 402/434 [00:01<00:00, 375.71it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 374.17it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 22.012359493000986,
+  "samples_per_sec": 98.12669108401533
+}
+[ood] ood_terrain adapter RS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 16/434 [00:00<00:03, 137.13it/s]
+Loading weights:  15%|███▍                   | 64/434 [00:00<00:01, 319.26it/s]
+Loading weights:  26%|█████▋                | 111/434 [00:00<00:00, 357.76it/s]
+Loading weights:  37%|████████▏             | 161/434 [00:00<00:00, 401.84it/s]
+Loading weights:  48%|██████████▌           | 208/434 [00:00<00:00, 414.34it/s]
+Loading weights:  58%|████████████▋         | 250/434 [00:00<00:00, 414.07it/s]
+Loading weights:  67%|██████████████▊       | 292/434 [00:00<00:00, 389.54it/s]
+Loading weights:  78%|█████████████████▏    | 339/434 [00:00<00:00, 396.33it/s]
+Loading weights:  88%|███████████████████▎  | 381/434 [00:00<00:00, 402.89it/s]
+Loading weights:  98%|█████████████████████▍| 424/434 [00:01<00:00, 402.09it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 390.80it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 22.062585775000116,
+  "samples_per_sec": 97.90330208925788
+}
+[ood] ood_terrain adapter IH (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 16/434 [00:00<00:02, 155.98it/s]
+Loading weights:  13%|██▉                    | 55/434 [00:00<00:01, 291.83it/s]
+Loading weights:  23%|█████▏                 | 99/434 [00:00<00:00, 355.05it/s]
+Loading weights:  32%|██████▉               | 137/434 [00:00<00:00, 356.68it/s]
+Loading weights:  42%|█████████▎            | 183/434 [00:00<00:00, 389.67it/s]
+Loading weights:  51%|███████████▎          | 222/434 [00:00<00:00, 382.73it/s]
+Loading weights:  61%|█████████████▍        | 266/434 [00:00<00:00, 395.10it/s]
+Loading weights:  71%|███████████████▌      | 306/434 [00:00<00:00, 387.39it/s]
+Loading weights:  81%|█████████████████▋    | 350/434 [00:00<00:00, 398.12it/s]
+Loading weights:  90%|███████████████████▊  | 390/434 [00:01<00:00, 392.44it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 383.61it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 22.02773264999996,
+  "samples_per_sec": 98.05820845569431
+}
+[ood] ood_terrain adapter RH (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   3%|▊                      | 15/434 [00:00<00:02, 149.48it/s]
+Loading weights:  12%|██▋                    | 50/434 [00:00<00:01, 248.75it/s]
+Loading weights:  23%|█████▏                 | 98/434 [00:00<00:00, 349.66it/s]
+Loading weights:  31%|██████▉               | 136/434 [00:00<00:00, 355.10it/s]
+Loading weights:  42%|█████████▏            | 182/434 [00:00<00:00, 372.01it/s]
+Loading weights:  52%|███████████▌          | 227/434 [00:00<00:00, 396.86it/s]
+Loading weights:  62%|█████████████▌        | 267/434 [00:00<00:00, 394.09it/s]
+Loading weights:  71%|███████████████▌      | 307/434 [00:00<00:00, 371.58it/s]
+Loading weights:  80%|█████████████████▌    | 347/434 [00:00<00:00, 378.60it/s]
+Loading weights:  89%|███████████████████▌  | 386/434 [00:01<00:00, 381.51it/s]
+Loading weights:  98%|█████████████████████▌| 425/434 [00:01<00:00, 357.48it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 364.55it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 22.06456197499938,
+  "samples_per_sec": 97.89453343544386
+}
+[ood] ood_terrain adapter MS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 16/434 [00:00<00:02, 153.59it/s]
+Loading weights:  14%|███▏                   | 61/434 [00:00<00:01, 317.62it/s]
+Loading weights:  26%|█████▋                | 111/434 [00:00<00:00, 385.36it/s]
+Loading weights:  37%|████████              | 159/434 [00:00<00:00, 413.09it/s]
+Loading weights:  46%|██████████▏           | 201/434 [00:00<00:00, 413.86it/s]
+Loading weights:  56%|████████████▎         | 243/434 [00:00<00:00, 407.94it/s]
+Loading weights:  65%|██████████████▍       | 284/434 [00:00<00:00, 399.51it/s]
+Loading weights:  75%|████████████████▌     | 326/434 [00:00<00:00, 395.46it/s]
+Loading weights:  85%|██████████████████▊   | 370/434 [00:00<00:00, 398.15it/s]
+Loading weights:  95%|████████████████████▉ | 412/434 [00:01<00:00, 389.75it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 392.94it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 22.064548489999652,
+  "samples_per_sec": 97.89459326480123
+}
+[score] Scoring ood_terrain -> /root/results_final_v1/qwen25_3b_s17/ood_terrain
+{
+  "summary_rows": 7,
+  "paired_rows": 32,
+  "failures": 0,
+  "report": "/root/results_final_v1/qwen25_3b_s17/ood_terrain/report.html"
+}
+[ood] ood_rewrite zero-shot direct...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   3%|▊                      | 15/434 [00:00<00:02, 144.70it/s]
+Loading weights:  12%|██▊                    | 53/434 [00:00<00:01, 270.85it/s]
+Loading weights:  23%|█████▏                 | 99/434 [00:00<00:00, 354.02it/s]
+Loading weights:  34%|███████▍              | 147/434 [00:00<00:00, 398.17it/s]
+Loading weights:  44%|█████████▌            | 189/434 [00:00<00:00, 405.11it/s]
+Loading weights:  53%|███████████▋          | 230/434 [00:00<00:00, 368.31it/s]
+Loading weights:  64%|██████████████▏       | 279/434 [00:00<00:00, 394.27it/s]
+Loading weights:  74%|████████████████▏     | 319/434 [00:00<00:00, 382.00it/s]
+Loading weights:  84%|██████████████████▍   | 364/434 [00:00<00:00, 390.04it/s]
+Loading weights:  93%|████████████████████▍ | 404/434 [00:01<00:00, 378.46it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 374.02it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 40.478018157000406,
+  "samples_per_sec": 106.72459267260061
+}
+[ood] ood_rewrite zero-shot multi...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/434 [00:00<?, ?it/s]
+Loading weights:   3%|▊                      | 15/434 [00:00<00:03, 130.90it/s]
+Loading weights:  15%|███▍                   | 64/434 [00:00<00:01, 307.38it/s]
+Loading weights:  25%|█████▌                | 109/434 [00:00<00:00, 355.14it/s]
+Loading weights:  36%|███████▉              | 157/434 [00:00<00:00, 394.38it/s]
+Loading weights:  48%|██████████▍           | 207/434 [00:00<00:00, 419.29it/s]
+Loading weights:  59%|████████████▉         | 255/434 [00:00<00:00, 436.12it/s]
+Loading weights:  69%|███████████████▏      | 299/434 [00:00<00:00, 423.53it/s]
+Loading weights:  79%|█████████████████▎    | 342/434 [00:00<00:00, 402.86it/s]
+Loading weights:  89%|███████████████████▋  | 388/434 [00:00<00:00, 404.05it/s]
+Loading weights: 100%|██████████████████████| 434/434 [00:01<00:00, 399.68it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
 

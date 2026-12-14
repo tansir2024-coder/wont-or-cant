@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 20:33:57 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 20:41:56 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `RUNNING`
-- **Current Stage**: `[run] Evaluating LoRA group: MS`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 11924 MiB, 24564 MiB, 53`
+- **Current Stage**: `[ood] ood_rewrite zero-shot multi...`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 100 %, 8418 MiB, 24564 MiB, 74`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -17,10 +17,61 @@
 - `fewshot4_s17/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/summary.csv`
 - `fewshot4_s17/summary.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/summary.json`
 - `qwen25_3b_s17/IH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/IH/record.json`
+- `qwen25_3b_s17/IH/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/IH/train_stats.json`
 - `qwen25_3b_s17/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/IS/record.json`
+- `qwen25_3b_s17/IS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/IS/train_stats.json`
 - `qwen25_3b_s17/MS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/MS/record.json`
+- `qwen25_3b_s17/MS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/MS/train_stats.json`
 - `qwen25_3b_s17/RH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/RH/record.json`
+- `qwen25_3b_s17/RH/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/RH/train_stats.json`
 - `qwen25_3b_s17/RS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/RS/record.json`
+- `qwen25_3b_s17/RS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/RS/train_stats.json`
+- `qwen25_3b_s17/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/by_state.csv`
+- `qwen25_3b_s17/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/by_timing_step.csv`
+- `qwen25_3b_s17/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/calibration.csv`
+- `qwen25_3b_s17/calibration_bins.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/calibration_bins.csv`
+- `qwen25_3b_s17/decomposition.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/decomposition.csv`
+- `qwen25_3b_s17/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/evaluation/record.json`
+- `qwen25_3b_s17/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/failures.csv`
+- `qwen25_3b_s17/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/flip_summary.csv`
+- `qwen25_3b_s17/ood_terrain/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/by_state.csv`
+- `qwen25_3b_s17/ood_terrain/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/by_timing_step.csv`
+- `qwen25_3b_s17/ood_terrain/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/calibration.csv`
+- `qwen25_3b_s17/ood_terrain/calibration_bins.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/calibration_bins.csv`
+- `qwen25_3b_s17/ood_terrain/decomposition.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/decomposition.csv`
+- `qwen25_3b_s17/ood_terrain/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/evaluation/record.json`
+- `qwen25_3b_s17/ood_terrain/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/failures.csv`
+- `qwen25_3b_s17/ood_terrain/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/flip_summary.csv`
+- `qwen25_3b_s17/ood_terrain/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paired.csv`
+- `qwen25_3b_s17/ood_terrain/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/beliefs.pdf`
+- `qwen25_3b_s17/ood_terrain/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/calibration.pdf`
+- `qwen25_3b_s17/ood_terrain/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/decomposition.pdf`
+- `qwen25_3b_s17/ood_terrain/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/effects.pdf`
+- `qwen25_3b_s17/ood_terrain/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/paper.tex`
+- `qwen25_3b_s17/ood_terrain/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/q1_diagnostic.pdf`
+- `qwen25_3b_s17/ood_terrain/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/tables.tex`
+- `qwen25_3b_s17/ood_terrain/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/paper/timing_step.pdf`
+- `qwen25_3b_s17/ood_terrain/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/position_bias.csv`
+- `qwen25_3b_s17/ood_terrain/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/q1_summary.csv`
+- `qwen25_3b_s17/ood_terrain/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/report.html`
+- `qwen25_3b_s17/ood_terrain/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/summary.csv`
+- `qwen25_3b_s17/ood_terrain/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_terrain/updates.csv`
+- `qwen25_3b_s17/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paired.csv`
+- `qwen25_3b_s17/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/beliefs.pdf`
+- `qwen25_3b_s17/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/calibration.pdf`
+- `qwen25_3b_s17/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/decomposition.pdf`
+- `qwen25_3b_s17/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/effects.pdf`
+- `qwen25_3b_s17/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/paper.tex`
+- `qwen25_3b_s17/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/q1_diagnostic.pdf`
+- `qwen25_3b_s17/paper/sensitivity.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/sensitivity.pdf`
+- `qwen25_3b_s17/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/tables.tex`
+- `qwen25_3b_s17/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/paper/timing_step.pdf`
+- `qwen25_3b_s17/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/position_bias.csv`
+- `qwen25_3b_s17/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/q1_summary.csv`
+- `qwen25_3b_s17/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/report.html`
+- `qwen25_3b_s17/sensitivity.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/sensitivity.csv`
+- `qwen25_3b_s17/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/summary.csv`
+- `qwen25_3b_s17/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/updates.csv`
 - `s17/IH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/record.json`
 - `s17/IH/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/train_stats.json`
 - `s17/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IS/record.json`
