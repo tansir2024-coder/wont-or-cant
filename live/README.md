@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 19:33:55 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 19:41:56 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `RUNNING`
-- **Current Stage**: `[train:IS] step 240/245 | loss=0.9766`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 63 %, 14752 MiB, 24564 MiB, 65`
+- **Current Stage**: `[ood] ood_rewrite adapter IS (seed=42)...`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 100 %, 8944 MiB, 24564 MiB, 73`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -754,3 +754,53 @@
 - `scale_400000_s23/sensitivity.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s23/sensitivity.csv`
 - `scale_400000_s23/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s23/summary.csv`
 - `scale_400000_s23/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s23/updates.csv`
+- `scale_400000_s42/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/IS/record.json`
+- `scale_400000_s42/IS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/IS/train_stats.json`
+- `scale_400000_s42/RS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/RS/record.json`
+- `scale_400000_s42/RS/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/RS/train_stats.json`
+- `scale_400000_s42/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/by_state.csv`
+- `scale_400000_s42/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/by_timing_step.csv`
+- `scale_400000_s42/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/calibration.csv`
+- `scale_400000_s42/calibration_bins.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/calibration_bins.csv`
+- `scale_400000_s42/decomposition.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/decomposition.csv`
+- `scale_400000_s42/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/evaluation/record.json`
+- `scale_400000_s42/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/failures.csv`
+- `scale_400000_s42/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/flip_summary.csv`
+- `scale_400000_s42/ood_terrain/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/by_state.csv`
+- `scale_400000_s42/ood_terrain/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/by_timing_step.csv`
+- `scale_400000_s42/ood_terrain/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/calibration.csv`
+- `scale_400000_s42/ood_terrain/calibration_bins.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/calibration_bins.csv`
+- `scale_400000_s42/ood_terrain/decomposition.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/decomposition.csv`
+- `scale_400000_s42/ood_terrain/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/evaluation/record.json`
+- `scale_400000_s42/ood_terrain/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/failures.csv`
+- `scale_400000_s42/ood_terrain/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/flip_summary.csv`
+- `scale_400000_s42/ood_terrain/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paired.csv`
+- `scale_400000_s42/ood_terrain/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/beliefs.pdf`
+- `scale_400000_s42/ood_terrain/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/calibration.pdf`
+- `scale_400000_s42/ood_terrain/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/decomposition.pdf`
+- `scale_400000_s42/ood_terrain/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/effects.pdf`
+- `scale_400000_s42/ood_terrain/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/paper.tex`
+- `scale_400000_s42/ood_terrain/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/q1_diagnostic.pdf`
+- `scale_400000_s42/ood_terrain/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/tables.tex`
+- `scale_400000_s42/ood_terrain/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/paper/timing_step.pdf`
+- `scale_400000_s42/ood_terrain/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/position_bias.csv`
+- `scale_400000_s42/ood_terrain/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/q1_summary.csv`
+- `scale_400000_s42/ood_terrain/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/report.html`
+- `scale_400000_s42/ood_terrain/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/summary.csv`
+- `scale_400000_s42/ood_terrain/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/ood_terrain/updates.csv`
+- `scale_400000_s42/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paired.csv`
+- `scale_400000_s42/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/beliefs.pdf`
+- `scale_400000_s42/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/calibration.pdf`
+- `scale_400000_s42/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/decomposition.pdf`
+- `scale_400000_s42/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/effects.pdf`
+- `scale_400000_s42/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/paper.tex`
+- `scale_400000_s42/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/q1_diagnostic.pdf`
+- `scale_400000_s42/paper/sensitivity.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/sensitivity.pdf`
+- `scale_400000_s42/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/tables.tex`
+- `scale_400000_s42/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/paper/timing_step.pdf`
+- `scale_400000_s42/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/position_bias.csv`
+- `scale_400000_s42/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/q1_summary.csv`
+- `scale_400000_s42/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/report.html`
+- `scale_400000_s42/sensitivity.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/sensitivity.csv`
+- `scale_400000_s42/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/summary.csv`
+- `scale_400000_s42/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/scale_400000_s42/updates.csv`

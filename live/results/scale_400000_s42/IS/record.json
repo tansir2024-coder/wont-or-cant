@@ -1,0 +1,19 @@
+{
+  "exp_id": "IS_tok400000_s42",
+  "group": "IS",
+  "seed": 42,
+  "data_version": "data-v1-prelim",
+  "config_path": "configs/train_base.yaml",
+  "token_budget": 400000,
+  "actual_tokens": 400000,
+  "timestamp_utc": "2026-12-14T11:33:52.018261+00:00",
+  "python_version": "3.12.11",
+  "tracker_url": null,
+  "git_commit": "623adcb877",
+  "git_branch": "main",
+  "git_dirty": false,
+  "metrics": {
+    "final_avg_loss": 0.9729360499811734,
+    "tokens_per_sec": 3672.710291533563
+  }
+}
