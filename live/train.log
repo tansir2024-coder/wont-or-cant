@@ -1,238 +1,3 @@
-[train:RS] step 325/499 | loss=0.9878
-[train:RS] step 330/499 | loss=0.9841
-[train:RS] step 335/499 | loss=0.9796
-[train:RS] step 340/499 | loss=0.9807
-[train:RS] step 345/499 | loss=0.9801
-[train:RS] step 350/499 | loss=0.9793
-[train:RS] step 355/499 | loss=0.9775
-[train:RS] step 360/499 | loss=0.9752
-[train:RS] step 365/499 | loss=0.9721
-[train:RS] step 370/499 | loss=0.9702
-[train:RS] step 375/499 | loss=0.9683
-[train:RS] step 380/499 | loss=0.9669
-[train:RS] step 385/499 | loss=0.9636
-[train:RS] step 390/499 | loss=0.9631
-[train:RS] step 395/499 | loss=0.9625
-[train:RS] step 400/499 | loss=0.9628
-[train:RS] step 405/499 | loss=0.9611
-[train:RS] step 410/499 | loss=0.9599
-[train:RS] step 415/499 | loss=0.9591
-[train:RS] step 420/499 | loss=0.9567
-[train:RS] step 425/499 | loss=0.9567
-[train:RS] step 430/499 | loss=0.9547
-[train:RS] step 435/499 | loss=0.9527
-[train:RS] step 440/499 | loss=0.9520
-[train:RS] step 445/499 | loss=0.9494
-[train:RS] step 450/499 | loss=0.9482
-[train:RS] step 455/499 | loss=0.9458
-[train:RS] step 460/499 | loss=0.9453
-[train:RS] step 465/499 | loss=0.9448
-[train:RS] step 470/499 | loss=0.9442
-[train:RS] step 475/499 | loss=0.9437
-[train:RS] step 480/499 | loss=0.9434
-[train:RS] step 485/499 | loss=0.9412
-[train:RS] step 490/499 | loss=0.9398
-[train:RS] step 495/499 | loss=0.9380
-[train:RS] step 499/499 | loss=0.9376
-[run] Evaluating LoRA group: RS
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 4/398 [00:00<00:10, 37.96it/s]
-Loading weights:   9%|██▏                    | 37/398 [00:00<00:01, 204.85it/s]
-Loading weights:  20%|████▌                  | 80/398 [00:00<00:01, 299.42it/s]
-Loading weights:  29%|██████▎               | 115/398 [00:00<00:00, 315.30it/s]
-Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 349.51it/s]
-Loading weights:  48%|██████████▋           | 193/398 [00:00<00:00, 346.02it/s]
-Loading weights:  58%|████████████▋         | 229/398 [00:00<00:00, 349.14it/s]
-Loading weights:  66%|██████████████▌       | 264/398 [00:00<00:00, 348.89it/s]
-Loading weights:  76%|████████████████▋     | 301/398 [00:00<00:00, 348.88it/s]
-Loading weights:  85%|██████████████████▋   | 339/398 [00:01<00:00, 357.24it/s]
-Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 361.10it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 336.89it/s]
-[run] Training LoRA group: IH
-[train:IH] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 4/398 [00:00<00:09, 39.97it/s]
-Loading weights:  10%|██▏                    | 38/398 [00:00<00:01, 213.08it/s]
-Loading weights:  20%|████▌                  | 80/398 [00:00<00:01, 305.64it/s]
-Loading weights:  29%|██████▎               | 114/398 [00:00<00:00, 314.89it/s]
-Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 351.85it/s]
-Loading weights:  51%|███████████           | 201/398 [00:00<00:00, 374.66it/s]
-Loading weights:  61%|█████████████▍        | 244/398 [00:00<00:00, 389.21it/s]
-Loading weights:  71%|███████████████▋      | 283/398 [00:00<00:00, 379.34it/s]
-Loading weights:  81%|█████████████████▉    | 324/398 [00:00<00:00, 384.49it/s]
-Loading weights:  92%|████████████████████▏ | 366/398 [00:01<00:00, 393.09it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 358.18it/s]
-[train:IH] step 5/489 | loss=1.8218
-[train:IH] step 10/489 | loss=1.7399
-[train:IH] step 15/489 | loss=1.6606
-[train:IH] step 20/489 | loss=1.5873
-[train:IH] step 25/489 | loss=1.5528
-[train:IH] step 30/489 | loss=1.5314
-[train:IH] step 35/489 | loss=1.5108
-[train:IH] step 40/489 | loss=1.4930
-[train:IH] step 45/489 | loss=1.4824
-[train:IH] step 50/489 | loss=1.4759
-[train:IH] step 55/489 | loss=1.4609
-[train:IH] step 60/489 | loss=1.4411
-[train:IH] step 65/489 | loss=1.4180
-[train:IH] step 70/489 | loss=1.4074
-[train:IH] step 75/489 | loss=1.3893
-[train:IH] step 80/489 | loss=1.3692
-[train:IH] step 85/489 | loss=1.3602
-[train:IH] step 90/489 | loss=1.3491
-[train:IH] step 95/489 | loss=1.3261
-[train:IH] step 100/489 | loss=1.3068
-[train:IH] step 105/489 | loss=1.2823
-[train:IH] step 110/489 | loss=1.2755
-[train:IH] step 115/489 | loss=1.2633
-[train:IH] step 120/489 | loss=1.2562
-[train:IH] step 125/489 | loss=1.2467
-[train:IH] step 130/489 | loss=1.2336
-[train:IH] step 135/489 | loss=1.2221
-[train:IH] step 140/489 | loss=1.2104
-[train:IH] step 145/489 | loss=1.2086
-[train:IH] step 150/489 | loss=1.1930
-[train:IH] step 155/489 | loss=1.1793
-[train:IH] step 160/489 | loss=1.1712
-[train:IH] step 165/489 | loss=1.1658
-[train:IH] step 170/489 | loss=1.1520
-[train:IH] step 175/489 | loss=1.1506
-[train:IH] step 180/489 | loss=1.1485
-[train:IH] step 185/489 | loss=1.1419
-[train:IH] step 190/489 | loss=1.1317
-[train:IH] step 195/489 | loss=1.1287
-[train:IH] step 200/489 | loss=1.1340
-[train:IH] step 205/489 | loss=1.1281
-[train:IH] step 210/489 | loss=1.1206
-[train:IH] step 215/489 | loss=1.1133
-[train:IH] step 220/489 | loss=1.1109
-[train:IH] step 225/489 | loss=1.1084
-[train:IH] step 230/489 | loss=1.1004
-[train:IH] step 235/489 | loss=1.1036
-[train:IH] step 240/489 | loss=1.0988
-[train:IH] step 245/489 | loss=1.0965
-[train:IH] step 250/489 | loss=1.0940
-[train:IH] step 255/489 | loss=1.0891
-[train:IH] step 260/489 | loss=1.0832
-[train:IH] step 265/489 | loss=1.0766
-[train:IH] step 270/489 | loss=1.0708
-[train:IH] step 275/489 | loss=1.0686
-[train:IH] step 280/489 | loss=1.0696
-[train:IH] step 285/489 | loss=1.0677
-[train:IH] step 290/489 | loss=1.0672
-[train:IH] step 295/489 | loss=1.0612
-[train:IH] step 300/489 | loss=1.0545
-[train:IH] step 305/489 | loss=1.0506
-[train:IH] step 310/489 | loss=1.0507
-[train:IH] step 315/489 | loss=1.0467
-[train:IH] step 320/489 | loss=1.0443
-[train:IH] step 325/489 | loss=1.0399
-[train:IH] step 330/489 | loss=1.0377
-[train:IH] step 335/489 | loss=1.0359
-[train:IH] step 340/489 | loss=1.0292
-[train:IH] step 345/489 | loss=1.0285
-[train:IH] step 350/489 | loss=1.0268
-[train:IH] step 355/489 | loss=1.0223
-[train:IH] step 360/489 | loss=1.0189
-[train:IH] step 365/489 | loss=1.0143
-[train:IH] step 370/489 | loss=1.0091
-[train:IH] step 375/489 | loss=1.0087
-[train:IH] step 380/489 | loss=1.0105
-[train:IH] step 385/489 | loss=1.0114
-[train:IH] step 390/489 | loss=1.0102
-[train:IH] step 395/489 | loss=1.0090
-[train:IH] step 400/489 | loss=1.0068
-[train:IH] step 405/489 | loss=1.0062
-[train:IH] step 410/489 | loss=1.0008
-[train:IH] step 415/489 | loss=0.9981
-[train:IH] step 420/489 | loss=0.9965
-[train:IH] step 425/489 | loss=0.9925
-[train:IH] step 430/489 | loss=0.9904
-[train:IH] step 435/489 | loss=0.9917
-[train:IH] step 440/489 | loss=0.9898
-[train:IH] step 445/489 | loss=0.9878
-[train:IH] step 450/489 | loss=0.9851
-[train:IH] step 455/489 | loss=0.9837
-[train:IH] step 460/489 | loss=0.9838
-[train:IH] step 465/489 | loss=0.9833
-[train:IH] step 470/489 | loss=0.9810
-[train:IH] step 475/489 | loss=0.9804
-[train:IH] step 480/489 | loss=0.9808
-[train:IH] step 485/489 | loss=0.9793
-[train:IH] step 489/489 | loss=0.9770
-[run] Evaluating LoRA group: IH
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▊                      | 14/398 [00:00<00:02, 136.58it/s]
-Loading weights:  12%|██▊                    | 48/398 [00:00<00:01, 250.96it/s]
-Loading weights:  22%|████▉                  | 86/398 [00:00<00:01, 306.32it/s]
-Loading weights:  31%|██████▋               | 122/398 [00:00<00:00, 325.78it/s]
-Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 333.95it/s]
-Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 345.35it/s]
-Loading weights:  59%|████████████▉         | 234/398 [00:00<00:00, 355.31it/s]
-Loading weights:  68%|██████████████▉       | 270/398 [00:00<00:00, 343.31it/s]
-Loading weights:  77%|█████████████████     | 308/398 [00:00<00:00, 354.32it/s]
-Loading weights:  86%|███████████████████   | 344/398 [00:01<00:00, 355.41it/s]
-Loading weights:  95%|█████████████████████ | 380/398 [00:01<00:00, 353.18it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 339.51it/s]
-[run] Training LoRA group: RH
-[train:RH] Selected 3988/8640 samples | tokens=799944/800000 (gap=56)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 46.68it/s]
-Loading weights:  11%|██▌                    | 45/398 [00:00<00:01, 248.52it/s]
-Loading weights:  20%|████▋                  | 81/398 [00:00<00:01, 293.52it/s]
-Loading weights:  29%|██████▎               | 115/398 [00:00<00:00, 305.35it/s]
-Loading weights:  38%|████████▍             | 152/398 [00:00<00:00, 325.39it/s]
-Loading weights:  48%|██████████▌           | 191/398 [00:00<00:00, 340.11it/s]
-Loading weights:  58%|████████████▋         | 229/398 [00:00<00:00, 349.87it/s]
-Loading weights:  67%|██████████████▋       | 265/398 [00:00<00:00, 338.30it/s]
-Loading weights:  76%|████████████████▋     | 302/398 [00:00<00:00, 347.35it/s]
-Loading weights:  85%|██████████████████▋   | 339/398 [00:01<00:00, 352.27it/s]
-Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 359.23it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 330.56it/s]
-[train:RH] step 5/499 | loss=2.0267
-[train:RH] step 10/499 | loss=1.8608
-[train:RH] step 15/499 | loss=1.7155
-[train:RH] step 20/499 | loss=1.6312
-[train:RH] step 25/499 | loss=1.5903
-[train:RH] step 30/499 | loss=1.5553
-[train:RH] step 35/499 | loss=1.5578
-[train:RH] step 40/499 | loss=1.5516
-[train:RH] step 45/499 | loss=1.5151
-[train:RH] step 50/499 | loss=1.4918
-[train:RH] step 55/499 | loss=1.4595
-[train:RH] step 60/499 | loss=1.4506
-[train:RH] step 65/499 | loss=1.4387
-[train:RH] step 70/499 | loss=1.4234
-[train:RH] step 75/499 | loss=1.3929
-[train:RH] step 80/499 | loss=1.3776
-[train:RH] step 85/499 | loss=1.3620
-[train:RH] step 90/499 | loss=1.3462
-[train:RH] step 95/499 | loss=1.3306
-[train:RH] step 100/499 | loss=1.3224
-[train:RH] step 105/499 | loss=1.3135
-[train:RH] step 110/499 | loss=1.2916
-[train:RH] step 115/499 | loss=1.2770
-[train:RH] step 120/499 | loss=1.2628
-[train:RH] step 125/499 | loss=1.2439
-[train:RH] step 130/499 | loss=1.2341
-[train:RH] step 135/499 | loss=1.2237
-[train:RH] step 140/499 | loss=1.2056
-[train:RH] step 145/499 | loss=1.1942
-[train:RH] step 150/499 | loss=1.1888
-[train:RH] step 155/499 | loss=1.1788
-[train:RH] step 160/499 | loss=1.1938
-[train:RH] step 165/499 | loss=1.1865
-[train:RH] step 170/499 | loss=1.1827
-[train:RH] step 175/499 | loss=1.1737
-[train:RH] step 180/499 | loss=1.1696
-[train:RH] step 185/499 | loss=1.1661
-[train:RH] step 190/499 | loss=1.1592
-[train:RH] step 195/499 | loss=1.1490
-[train:RH] step 200/499 | loss=1.1418
 [train:RH] step 205/499 | loss=1.1411
 [train:RH] step 210/499 | loss=1.1410
 [train:RH] step 215/499 | loss=1.1358
@@ -438,4 +203,235 @@ Loading weights:  76%|████████████████▋     | 
 Loading weights:  87%|███████████████████▏  | 346/398 [00:00<00:00, 418.78it/s]
 Loading weights:  98%|█████████████████████▌| 390/398 [00:01<00:00, 424.96it/s]
 Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 384.28it/s]
+[closed-loop:direct      ] success=0.994 wrong=0.000 net=0.916
+[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
+[closed-loop:IS          ] success=1.000 wrong=0.000 net=0.927
+[closed-loop:RS          ] success=1.000 wrong=0.000 net=0.927
+[closed-loop:IH          ] success=0.985 wrong=0.000 net=0.916
+[closed-loop:RH          ] success=1.000 wrong=0.000 net=0.927
+[closed-loop:MS          ] success=1.000 wrong=0.000 net=0.928
+[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
+[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
+[closed-loop:ask_first   ] success=0.973 wrong=0.000 net=0.907
+[closed-loop:goal_only   ] success=0.973 wrong=0.000 net=0.911
+[done] All episodes saved to /root/runs/final_v1/s23/episodes.csv
+[score] Scoring test (with --paper --sensitivity) for seed=23...
+{
+  "summary_rows": 11,
+  "paired_rows": 68,
+  "failures": 40,
+  "report": "/root/results_final_v1/s23/report.html"
+}
+============================================================
+[SUITE B] Running OOD (ood_terrain + ood_rewrite) seed=23 @ 08:17:49 UTC
+============================================================
+[copy] /root/runs/final_v1/s23/preds_direct_ood_terrain.jsonl <- /root/runs/final_v1/s17
+[copy] /root/runs/final_v1/s23/preds_multi_ood_terrain.jsonl <- /root/runs/final_v1/s17
+[ood] ood_terrain adapter IS (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.12it/s]
+Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 332.77it/s]
+Loading weights:  27%|█████▉                | 108/398 [00:00<00:00, 375.74it/s]
+Loading weights:  37%|████████▏             | 148/398 [00:00<00:00, 384.17it/s]
+Loading weights:  48%|██████████▌           | 191/398 [00:00<00:00, 396.12it/s]
+Loading weights:  58%|████████████▊         | 231/398 [00:00<00:00, 395.53it/s]
+Loading weights:  68%|██████████████▉       | 271/398 [00:00<00:00, 392.10it/s]
+Loading weights:  79%|█████████████████▎    | 313/398 [00:00<00:00, 399.48it/s]
+Loading weights:  90%|███████████████████▋  | 357/398 [00:00<00:00, 407.62it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 394.26it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1293.17it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1873.01it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1287.39it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 29.099109174000205,
+  "samples_per_sec": 74.22907646705353
+}
+[ood] ood_terrain adapter RS (seed=23)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.71it/s]
+Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 306.94it/s]
+Loading weights:  23%|█████▎                 | 93/398 [00:00<00:00, 319.47it/s]
+Loading weights:  33%|███████▎              | 133/398 [00:00<00:00, 350.16it/s]
+Loading weights:  42%|█████████▎            | 169/398 [00:00<00:00, 349.36it/s]
+Loading weights:  54%|███████████▊          | 213/398 [00:00<00:00, 371.08it/s]
+Loading weights:  63%|█████████████▉        | 252/398 [00:00<00:00, 372.75it/s]
+Loading weights:  73%|████████████████      | 290/398 [00:00<00:00, 373.64it/s]
+Loading weights:  82%|██████████████████▏   | 328/398 [00:00<00:00, 375.42it/s]
+Loading weights:  92%|████████████████████▎ | 367/398 [00:01<00:00, 371.84it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 361.99it/s]
+Traceback (most recent call last):
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+    yield
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 246, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 251, in handle_request
+    raise exc from None
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection_pool.py", line 233, in handle_request
+    response = connection.handle_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/connection.py", line 98, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 131, in handle_request
+    raise exc
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 103, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 173, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpcore2/_sync/http11.py", line 218, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore2.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/hf_hub.py", line 132, in _check_trust_remote_code
+    info = _get_hf_api().get_organization_overview(publisher)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/huggingface_hub/hf_api.py", line 12176, in get_organization_overview
+    r = get_session().get(
+        ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1113, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 794, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 977, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1005, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1040, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_client.py", line 1073, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 245, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx2.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/wont-or-cant/scripts/run_infer.py", line 45, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/wont-or-cant/scripts/run_infer.py", line 31, in main
+    preds, stats = run_hf_inference(
+                   ^^^^^^^^^^^^^^^^^
+  File "/root/wont-or-cant/src/woc/modeling/infer.py", line 190, in run_hf_inference
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4496, in from_pretrained
+    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3922, in set_use_kernels
+    kernelize(self, device_map=device_map)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/utils/generic.py", line 341, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 569, in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/kernelize.py", line 273, in kernelize
+    kernelize_layer(
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 690, in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 822, in _get_layer_memoize
+    layer = repo.load()
+            ^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/layer/layer.py", line 148, in load
+    kernel = get_kernel(
+             ^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/load.py", line 194, in get_kernel
+    return get_kernel_with_resolver(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/load.py", line 114, in get_kernel_with_resolver
+    tree = resolve_kernel_tree(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/deps.py", line 115, in resolve_kernel_tree
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel) if resolver else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/resolver.py", line 293, in resolve
+    location = resolver.resolve(api=api, backend=backend, kernel=kernel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/resolver.py", line 310, in resolve
+    _check_trust_remote_code(
+  File "/usr/local/miniconda3/envs/py312/lib/python3.12/site-packages/kernels/_internals/hf_hub.py", line 141, in _check_trust_remote_code
+    raise ValueError(
+ValueError: Kernel repository 'kernels-community/rotary' could not verify publisher trust status. Set trust_remote_code=True or add the repository ID to the trust_remote_code allowlist to allow loading kernels from untrusted sources.
 
