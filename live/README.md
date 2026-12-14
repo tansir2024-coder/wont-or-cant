@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 15:48:05 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 15:56:03 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `RUNNING`
-- **Current Stage**: `[ood] ood_rewrite zero-shot direct...`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 93 %, 8654 MiB, 24564 MiB, 73`
+- **Current Stage**: `[train:IS] step 40/489 | loss=1.4546`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 73 %, 14660 MiB, 24564 MiB, 67`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -30,6 +30,28 @@
 - `s17/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/evaluation/record.json`
 - `s17/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/failures.csv`
 - `s17/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/flip_summary.csv`
+- `s17/ood_rewrite/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/by_state.csv`
+- `s17/ood_rewrite/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/by_timing_step.csv`
+- `s17/ood_rewrite/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/calibration.csv`
+- `s17/ood_rewrite/calibration_bins.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/calibration_bins.csv`
+- `s17/ood_rewrite/decomposition.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/decomposition.csv`
+- `s17/ood_rewrite/evaluation/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/evaluation/record.json`
+- `s17/ood_rewrite/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/failures.csv`
+- `s17/ood_rewrite/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/flip_summary.csv`
+- `s17/ood_rewrite/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paired.csv`
+- `s17/ood_rewrite/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/beliefs.pdf`
+- `s17/ood_rewrite/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/calibration.pdf`
+- `s17/ood_rewrite/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/decomposition.pdf`
+- `s17/ood_rewrite/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/effects.pdf`
+- `s17/ood_rewrite/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/paper.tex`
+- `s17/ood_rewrite/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/q1_diagnostic.pdf`
+- `s17/ood_rewrite/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/tables.tex`
+- `s17/ood_rewrite/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/paper/timing_step.pdf`
+- `s17/ood_rewrite/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/position_bias.csv`
+- `s17/ood_rewrite/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/q1_summary.csv`
+- `s17/ood_rewrite/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/report.html`
+- `s17/ood_rewrite/summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/summary.csv`
+- `s17/ood_rewrite/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_rewrite/updates.csv`
 - `s17/ood_terrain/by_state.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_terrain/by_state.csv`
 - `s17/ood_terrain/by_timing_step.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_terrain/by_timing_step.csv`
 - `s17/ood_terrain/calibration.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/ood_terrain/calibration.csv`

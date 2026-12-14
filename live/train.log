@@ -1,583 +1,3 @@
-[train:MS] step 485/493 | loss=0.8710
-[train:MS] step 490/493 | loss=0.8695
-[train:MS] step 493/493 | loss=0.8687
-[run] Evaluating LoRA group: MS
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▊                      | 15/398 [00:00<00:02, 148.27it/s]
-Loading weights:  12%|██▋                    | 46/398 [00:00<00:01, 238.15it/s]
-Loading weights:  22%|█████                  | 88/398 [00:00<00:00, 318.79it/s]
-Loading weights:  30%|██████▋               | 120/398 [00:00<00:00, 315.62it/s]
-Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 327.34it/s]
-Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 328.76it/s]
-Loading weights:  58%|████████████▋         | 230/398 [00:00<00:00, 344.54it/s]
-Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 351.12it/s]
-Loading weights:  78%|█████████████████▏    | 311/398 [00:00<00:00, 371.20it/s]
-Loading weights:  88%|███████████████████▎  | 349/398 [00:01<00:00, 365.60it/s]
-Loading weights:  98%|█████████████████████▌| 389/398 [00:01<00:00, 367.64it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 343.16it/s]
-[closed-loop:direct      ] success=0.994 wrong=0.000 net=0.916
-[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
-[closed-loop:IS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:RS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:IH          ] success=0.979 wrong=0.000 net=0.916
-[closed-loop:RH          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:MS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
-[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
-[closed-loop:ask_first   ] success=0.973 wrong=0.000 net=0.907
-[closed-loop:goal_only   ] success=0.973 wrong=0.000 net=0.911
-[done] All episodes saved to /root/runs/final_v1/s17/episodes.csv
-[score] Scoring test (with --paper --sensitivity) for seed=17...
-{
-  "summary_rows": 11,
-  "paired_rows": 68,
-  "failures": 43,
-  "report": "/root/results_final_v1/s17/report.html"
-}
-============================================================
-[SUITE B] Running OOD (ood_terrain + ood_rewrite) seed=17 @ 07:42:48 UTC
-============================================================
-[ood] ood_terrain zero-shot direct...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 158.51it/s]
-Loading weights:  15%|███▍                   | 59/398 [00:00<00:01, 314.78it/s]
-Loading weights:  26%|█████▋                | 103/398 [00:00<00:00, 364.78it/s]
-Loading weights:  37%|████████▏             | 147/398 [00:00<00:00, 389.52it/s]
-Loading weights:  48%|██████████▌           | 191/398 [00:00<00:00, 402.43it/s]
-Loading weights:  59%|████████████▉         | 234/398 [00:00<00:00, 410.64it/s]
-Loading weights:  69%|███████████████▎      | 276/398 [00:00<00:00, 396.79it/s]
-Loading weights:  79%|█████████████████▍    | 316/398 [00:00<00:00, 381.16it/s]
-Loading weights:  89%|███████████████████▌  | 355/398 [00:00<00:00, 370.78it/s]
-Loading weights:  99%|█████████████████████▋| 393/398 [00:01<00:00, 363.74it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 371.82it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1470.65it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1455.42it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1159.21it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 26.40910871799997,
-  "samples_per_sec": 81.78996205683319
-}
-[ood] ood_terrain zero-shot multi...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.55it/s]
-Loading weights:  15%|███▍                   | 59/398 [00:00<00:01, 301.59it/s]
-Loading weights:  26%|█████▋                | 102/398 [00:00<00:00, 351.18it/s]
-Loading weights:  34%|███████▌              | 137/398 [00:00<00:00, 347.94it/s]
-Loading weights:  45%|█████████▉            | 179/398 [00:00<00:00, 364.89it/s]
-Loading weights:  55%|████████████          | 218/398 [00:00<00:00, 371.20it/s]
-Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 376.93it/s]
-Loading weights:  75%|████████████████▌     | 300/398 [00:00<00:00, 388.20it/s]
-Loading weights:  86%|██████████████████▊   | 341/398 [00:00<00:00, 392.52it/s]
-Loading weights:  96%|█████████████████████ | 381/398 [00:01<00:00, 382.66it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 370.20it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1213.13it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1668.38it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1522.02it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 31.364146319999918,
-  "samples_per_sec": 68.8684454523998
-}
-[ood] ood_terrain adapter IS (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 151.89it/s]
-Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 304.37it/s]
-Loading weights:  23%|█████▎                 | 92/398 [00:00<00:00, 318.86it/s]
-Loading weights:  34%|███████▍              | 135/398 [00:00<00:00, 356.62it/s]
-Loading weights:  44%|█████████▊            | 177/398 [00:00<00:00, 378.39it/s]
-Loading weights:  55%|████████████          | 218/398 [00:00<00:00, 387.59it/s]
-Loading weights:  65%|██████████████▏       | 257/398 [00:00<00:00, 385.27it/s]
-Loading weights:  75%|████████████████▍     | 297/398 [00:00<00:00, 388.35it/s]
-Loading weights:  85%|██████████████████▋   | 339/398 [00:00<00:00, 396.09it/s]
-Loading weights:  95%|████████████████████▉ | 379/398 [00:01<00:00, 391.37it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 376.78it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1360.59it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1440.30it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1460.41it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.352252349000082,
-  "samples_per_sec": 73.58890126445723
-}
-[ood] ood_terrain adapter RS (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 159.39it/s]
-Loading weights:  15%|███▍                   | 60/398 [00:00<00:01, 316.82it/s]
-Loading weights:  26%|█████▋                | 104/398 [00:00<00:00, 367.63it/s]
-Loading weights:  37%|████████▏             | 148/398 [00:00<00:00, 393.82it/s]
-Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 422.23it/s]
-Loading weights:  60%|█████████████▏        | 239/398 [00:00<00:00, 422.99it/s]
-Loading weights:  71%|███████████████▌      | 282/398 [00:00<00:00, 416.10it/s]
-Loading weights:  81%|█████████████████▉    | 324/398 [00:00<00:00, 411.58it/s]
-Loading weights:  93%|████████████████████▌ | 372/398 [00:00<00:00, 427.51it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 407.60it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1470.21it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1465.03it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1535.74it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.322225720999995,
-  "samples_per_sec": 73.66425797796963
-}
-[ood] ood_terrain adapter IH (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   3%|▋                      | 11/398 [00:00<00:03, 107.45it/s]
-Loading weights:  12%|██▋                    | 47/398 [00:00<00:01, 245.28it/s]
-Loading weights:  20%|████▋                  | 81/398 [00:00<00:01, 283.74it/s]
-Loading weights:  29%|██████▎               | 115/398 [00:00<00:00, 302.06it/s]
-Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 343.04it/s]
-Loading weights:  50%|███████████           | 200/398 [00:00<00:00, 361.00it/s]
-Loading weights:  61%|█████████████▍        | 244/398 [00:00<00:00, 379.50it/s]
-Loading weights:  71%|███████████████▌      | 282/398 [00:00<00:00, 374.81it/s]
-Loading weights:  81%|█████████████████▊    | 323/398 [00:00<00:00, 384.64it/s]
-Loading weights:  92%|████████████████████▏ | 366/398 [00:01<00:00, 395.57it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 356.96it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1284.40it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1506.76it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1391.32it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.43956843800015,
-  "samples_per_sec": 73.37064076020573
-}
-[ood] ood_terrain adapter RH (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 17/398 [00:00<00:02, 169.89it/s]
-Loading weights:  15%|███▍                   | 59/398 [00:00<00:01, 314.01it/s]
-Loading weights:  26%|█████▋                | 102/398 [00:00<00:00, 357.32it/s]
-Loading weights:  37%|████████              | 146/398 [00:00<00:00, 383.76it/s]
-Loading weights:  46%|██████████▏           | 185/398 [00:00<00:00, 378.27it/s]
-Loading weights:  57%|████████████▍         | 225/398 [00:00<00:00, 383.41it/s]
-Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 396.54it/s]
-Loading weights:  78%|█████████████████▏    | 311/398 [00:00<00:00, 402.70it/s]
-Loading weights:  89%|███████████████████▌  | 354/398 [00:00<00:00, 406.94it/s]
-Loading weights:  99%|█████████████████████▊| 395/398 [00:01<00:00, 406.13it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 385.51it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1479.40it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1665.95it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1343.79it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.326810294000097,
-  "samples_per_sec": 73.65274226368591
-}
-[ood] ood_terrain adapter MS (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 4/398 [00:00<00:10, 38.71it/s]
-Loading weights:  10%|██▏                    | 38/398 [00:00<00:01, 205.65it/s]
-Loading weights:  18%|████                   | 71/398 [00:00<00:01, 258.15it/s]
-Loading weights:  27%|█████▉                | 107/398 [00:00<00:00, 292.97it/s]
-Loading weights:  36%|███████▉              | 143/398 [00:00<00:00, 315.85it/s]
-Loading weights:  45%|█████████▉            | 180/398 [00:00<00:00, 327.03it/s]
-Loading weights:  56%|████████████▎         | 223/398 [00:00<00:00, 353.65it/s]
-Loading weights:  66%|██████████████▍       | 262/398 [00:00<00:00, 362.50it/s]
-Loading weights:  76%|████████████████▋     | 301/398 [00:00<00:00, 363.89it/s]
-Loading weights:  85%|██████████████████▋   | 338/398 [00:01<00:00, 350.99it/s]
-Loading weights:  94%|████████████████████▋ | 374/398 [00:01<00:00, 352.30it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 325.56it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1433.32it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1767.51it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1358.86it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 2160.0,
-  "unique_prompts": 1629.0,
-  "elapsed_sec": 29.39462057800006,
-  "samples_per_sec": 73.48283316902611
-}
-[score] Scoring ood_terrain -> /root/results_final_v1/s17/ood_terrain
-{
-  "summary_rows": 7,
-  "paired_rows": 32,
-  "failures": 0,
-  "report": "/root/results_final_v1/s17/ood_terrain/report.html"
-}
-[ood] ood_rewrite zero-shot direct...
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
 
 Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
@@ -650,4 +70,569 @@ Reconstruction complete: |                        |  0.00B /  0.00B
 Download complete:                                         |  0.00B            
 
 Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 49.450143155000205,
+  "samples_per_sec": 87.36071777303194
+}
+[ood] ood_rewrite zero-shot multi...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 46.58it/s]
+Loading weights:  12%|██▊                    | 48/398 [00:00<00:01, 262.14it/s]
+Loading weights:  23%|█████▎                 | 91/398 [00:00<00:00, 327.16it/s]
+Loading weights:  31%|██████▉               | 125/398 [00:00<00:00, 328.35it/s]
+Loading weights:  41%|█████████             | 163/398 [00:00<00:00, 344.33it/s]
+Loading weights:  50%|██████████▉           | 198/398 [00:00<00:00, 339.02it/s]
+Loading weights:  58%|████████████▊         | 232/398 [00:00<00:00, 337.86it/s]
+Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 331.85it/s]
+Loading weights:  77%|████████████████▉     | 306/398 [00:00<00:00, 343.62it/s]
+Loading weights:  86%|██████████████████▊   | 341/398 [00:01<00:00, 344.13it/s]
+Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 344.93it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 331.25it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1250.54it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1487.17it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1304.10it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 59.244276577000164,
+  "samples_per_sec": 72.91843616969933
+}
+[ood] ood_rewrite adapter IS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 158.54it/s]
+Loading weights:  15%|███▍                   | 60/398 [00:00<00:01, 315.99it/s]
+Loading weights:  26%|█████▋                | 104/398 [00:00<00:00, 366.21it/s]
+Loading weights:  37%|████████▏             | 148/398 [00:00<00:00, 389.18it/s]
+Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 402.17it/s]
+Loading weights:  59%|████████████▉         | 235/398 [00:00<00:00, 407.15it/s]
+Loading weights:  70%|███████████████▍      | 279/398 [00:00<00:00, 412.43it/s]
+Loading weights:  81%|█████████████████▋    | 321/398 [00:00<00:00, 411.53it/s]
+Loading weights:  91%|████████████████████  | 363/398 [00:00<00:00, 396.12it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 390.02it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1226.15it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1234.74it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1245.25it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.4458467569998,
+  "samples_per_sec": 79.34489510799281
+}
+[ood] ood_rewrite adapter RS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.59it/s]
+Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 301.81it/s]
+Loading weights:  26%|█████▋                | 102/398 [00:00<00:00, 356.26it/s]
+Loading weights:  35%|███████▊              | 141/398 [00:00<00:00, 366.35it/s]
+Loading weights:  45%|█████████▉            | 180/398 [00:00<00:00, 372.70it/s]
+Loading weights:  56%|████████████▎         | 223/398 [00:00<00:00, 391.27it/s]
+Loading weights:  67%|██████████████▊       | 267/398 [00:00<00:00, 402.32it/s]
+Loading weights:  78%|█████████████████▏    | 310/398 [00:00<00:00, 402.41it/s]
+Loading weights:  89%|███████████████████▋  | 356/398 [00:00<00:00, 412.68it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 390.00it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1440.85it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1411.27it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1547.14it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.35916968399988,
+  "samples_per_sec": 79.47141255307938
+}
+[ood] ood_rewrite adapter IH (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   6%|█▎                     | 22/398 [00:00<00:01, 213.62it/s]
+Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 330.10it/s]
+Loading weights:  27%|█████▉                | 108/398 [00:00<00:00, 379.43it/s]
+Loading weights:  38%|████████▍             | 152/398 [00:00<00:00, 397.14it/s]
+Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 411.71it/s]
+Loading weights:  60%|█████████████▎        | 240/398 [00:00<00:00, 419.24it/s]
+Loading weights:  71%|███████████████▋      | 284/398 [00:00<00:00, 420.23it/s]
+Loading weights:  82%|██████████████████    | 327/398 [00:00<00:00, 419.62it/s]
+Loading weights:  93%|████████████████████▌ | 372/398 [00:00<00:00, 427.67it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 410.02it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1752.42it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1914.17it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1651.63it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.344527150999966,
+  "samples_per_sec": 79.49282524800678
+}
+[ood] ood_rewrite adapter RH (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 48.04it/s]
+Loading weights:  12%|██▋                    | 46/398 [00:00<00:01, 257.15it/s]
+Loading weights:  20%|████▋                  | 81/398 [00:00<00:01, 294.20it/s]
+Loading weights:  31%|██████▊               | 124/398 [00:00<00:00, 340.76it/s]
+Loading weights:  41%|█████████             | 164/398 [00:00<00:00, 349.93it/s]
+Loading weights:  53%|███████████▋          | 212/398 [00:00<00:00, 382.03it/s]
+Loading weights:  64%|██████████████        | 254/398 [00:00<00:00, 392.99it/s]
+Loading weights:  74%|████████████████▎     | 295/398 [00:00<00:00, 392.91it/s]
+Loading weights:  84%|██████████████████▌   | 335/398 [00:00<00:00, 385.22it/s]
+Loading weights:  95%|████████████████████▉ | 378/398 [00:01<00:00, 397.89it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 366.64it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1369.60it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1450.43it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1510.10it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.383446037999875,
+  "samples_per_sec": 79.43593712287824
+}
+[ood] ood_rewrite adapter MS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 15/398 [00:00<00:02, 139.38it/s]
+Loading weights:  14%|███▏                   | 56/398 [00:00<00:01, 292.54it/s]
+Loading weights:  24%|█████▌                 | 97/398 [00:00<00:00, 338.96it/s]
+Loading weights:  35%|███████▊              | 141/398 [00:00<00:00, 376.55it/s]
+Loading weights:  45%|██████████            | 181/398 [00:00<00:00, 381.01it/s]
+Loading weights:  55%|████████████▏         | 220/398 [00:00<00:00, 378.17it/s]
+Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 363.59it/s]
+Loading weights:  75%|████████████████▌     | 300/398 [00:00<00:00, 379.11it/s]
+Loading weights:  85%|██████████████████▋   | 339/398 [00:00<00:00, 378.55it/s]
+Loading weights:  95%|████████████████████▉ | 378/398 [00:01<00:00, 379.63it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 368.27it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1470.58it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1928.80it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1927.97it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.34279096399996,
+  "samples_per_sec": 79.49536494844065
+}
+[score] Scoring ood_rewrite -> /root/results_final_v1/s17/ood_rewrite
+{
+  "summary_rows": 7,
+  "paired_rows": 32,
+  "failures": 0,
+  "report": "/root/results_final_v1/s17/ood_rewrite/report.html"
+}
+[copy] Reused deterministic zero-shot direct test preds for seed 23
+[copy] Reused deterministic zero-shot multi test preds for seed 23
+============================================================
+[SUITE A] Running 5-group test (120 families, 800k tokens) seed=23 @ 07:55:33 UTC
+============================================================
+[skip] /root/runs/final_v1/s23/preds_direct_test.jsonl already exists.
+[skip] /root/runs/final_v1/s23/preds_multi_test.jsonl already exists.
+[run] Training LoRA group: IS
+[train:IS] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 158.80it/s]
+Loading weights:  15%|███▍                   | 59/398 [00:00<00:01, 314.54it/s]
+Loading weights:  25%|█████▌                | 101/398 [00:00<00:00, 353.14it/s]
+Loading weights:  36%|███████▉              | 143/398 [00:00<00:00, 375.12it/s]
+Loading weights:  46%|██████████▏           | 185/398 [00:00<00:00, 386.33it/s]
+Loading weights:  57%|████████████▍         | 225/398 [00:00<00:00, 385.33it/s]
+Loading weights:  68%|██████████████▊       | 269/398 [00:00<00:00, 399.43it/s]
+Loading weights:  79%|█████████████████▎    | 313/398 [00:00<00:00, 410.66it/s]
+Loading weights:  89%|███████████████████▌  | 355/398 [00:00<00:00, 409.06it/s]
+Loading weights:  99%|█████████████████████▉| 396/398 [00:01<00:00, 391.04it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 381.78it/s]
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1137.28it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+
+Downloading bytes:                                         |  0.00B            
+
+
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+
+
+Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Download complete:                                         |  0.00B            
+
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1475.48it/s]
+
+
+
+Download complete:                                         |  0.00B            
+
+
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+
+Downloading bytes:                                         |  0.00B            
+
+Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
+
+
+Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1483.20it/s]
+
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+Download complete:                                         |  0.00B            
+
+Reconstruction complete: |                        |  0.00B /  0.00B            
+[train:IS] step 5/489 | loss=1.8572
+[train:IS] step 10/489 | loss=1.7138
+[train:IS] step 15/489 | loss=1.6148
+[train:IS] step 20/489 | loss=1.5506
+[train:IS] step 25/489 | loss=1.5164
+[train:IS] step 30/489 | loss=1.4942
+[train:IS] step 35/489 | loss=1.4766
+[train:IS] step 40/489 | loss=1.4546
 
