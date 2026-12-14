@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Won&#x27;t or Can&#x27;t? · Evaluation report</title>
+<style>
+:root {color-scheme:light; --ink:#192b40; --muted:#4d6075; --accent:#1554a6;
+       --line:#d9e0e9; --wash:#edf4fc; --paper:#fff; --bar:#5185c6}
+* {box-sizing:border-box}
+body {max-width:1120px; margin:auto; padding:36px 32px 70px; color:var(--ink);
+      background:var(--paper); font:15px/1.55 system-ui,sans-serif}
+h1,h2 {font-family:Georgia,serif; margin:0; letter-spacing:-.025em; line-height:1.15}
+h1 {font-size:clamp(36px,5vw,54px)}
+h2 {font-size:clamp(25px,3vw,32px)}
+h3,h4 {margin:14px 0 8px}
+p {margin:8px 0 18px; max-width:86ch; color:var(--muted)}
+header {border-top:4px solid var(--ink); padding-top:22px}
+header p {color:var(--accent); font-size:14px; font-weight:600; max-width:none}
+nav {display:flex; flex-wrap:wrap; gap:6px 24px; padding:10px 0; border-block:1px solid var(--line)}
+a,summary {color:var(--accent); font-weight:600; text-decoration:none}
+a:hover,summary:hover {text-decoration:underline}
+section {padding-top:38px; min-width:0}
+.note {margin:12px 0 0; max-width:none; font-size:13px}
+.scroll {overflow:auto; max-width:100%}
+table {width:100%; border-collapse:collapse; white-space:nowrap; font-size:14px;
+       font-variant-numeric:tabular-nums; text-align:right; border-block:1.5px solid var(--ink)}
+td,th {padding:7px 11px}
+th:first-child {text-align:left; padding-left:6px; position:sticky; left:0;
+                z-index:1; background:var(--paper)}
+thead {border-bottom:1px solid var(--muted)}
+thead th {font-size:13px; color:var(--muted)}
+tbody tr+tr {border-top:1px solid var(--line)}
+tbody tr:hover,tbody tr:hover th {background:var(--wash)}
+.value {color:var(--accent); font-weight:650}
+.forest,.belief {display:inline-block; width:clamp(106px,17vw,240px); position:relative;
+                 vertical-align:middle; height:2px; background:var(--line)}
+.forest i,.belief i {position:absolute; height:24px; width:1px; top:-11px; background:var(--muted)}
+.forest b,.forest span {position:absolute; height:3px; top:-.5px; background:var(--accent)}
+.forest span {height:9px; width:9px; border-radius:50%; top:-3.5px; margin-left:-4.5px}
+.belief {width:clamp(80px,11vw,155px); height:9px; margin-right:6px}
+.belief b {display:block; height:100%; background:var(--bar)}
+.belief i {height:17px; width:2px; top:-4px; background:var(--ink)}
+label {display:none; font-weight:600; font-size:14px; margin:4px 0 14px}
+.js label {display:inline-block}
+.js .panel h3 {display:none}
+select {color:var(--ink); background:var(--paper); padding:7px 10px; margin-left:6px;
+        border:1px solid var(--muted); border-radius:5px; font:inherit}
+select,summary {cursor:pointer}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+pre {padding:16px; margin:12px 0; font:13px/1.6 ui-monospace,monospace; background:var(--wash);
+     white-space:pre-wrap; overflow-wrap:anywhere; border-left:3px solid var(--bar)}
+summary {padding:9px 0}
+details {margin-top:6px}
+#failures .scroll {max-height:60vh}
+#failures thead th {position:sticky; top:0; background:var(--paper); z-index:2}
+@media (max-width:700px) {
+  body {padding:18px 16px 50px; font-size:14px}
+  nav {gap:5px 16px}
+  section {padding-top:28px}
+  td,th {padding:7px}
+  table {font-size:13px}
+}
+@media screen and (prefers-color-scheme:dark) {
+  :root {--paper:#101a28; --ink:#eff5ff; --muted:#b2c0d0; --line:#37485c;
+         --wash:#1e3148; --accent:#91c4ff; --bar:#74a4dd}
+}
+@media print {
+  body {padding:0; font-size:10pt}
+  .js label,nav {display:none}
+  .js .panel h3,.panel[hidden] {display:block}
+  tr[hidden] {display:table-row}
+  table,thead th {font-size:8pt}
+  td,th {padding:3px}
+  h2,h3,h4,p {break-after:avoid}
+  tr,.panel {break-inside:avoid}
+  .scroll,#failures .scroll {max-height:none; overflow:visible}
+  .forest,.belief {width:85px; print-color-adjust:exact}
+}
+</style></head><body>
+<header><h1>Won&#x27;t or Can&#x27;t?</h1><p>OOD_TERRAIN &nbsp; / &nbsp; HF &nbsp; / &nbsp; 60 families &nbsp; / &nbsp; 7 policies</p></header>
+<nav><a href="#inference">Inference</a><a href="#intervals">Intervals</a><a href="#cart">Cart intervention</a><a href="#q1">Q1 CIs</a><a href="#timing">Timing × Step</a><a href="#calibration">Calibration</a><a href="#decomposition">Marginal Decomposition</a><a href="#position-bias">Position Bias</a><a href="#flips">Cart Flip CIs</a></nav>
+<main><section id="inference"><h2>Goal and capability inference</h2><p>Each family has equal weight. Lower values indicate smaller errors for D, Brier, KL and update error.</p><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Joint D ↓</th><th scope="col">Brier ↓</th><th scope="col">KL ↓</th><th scope="col">Update error ↓</th><th scope="col">Q1 cases</th><th scope="col">B excess</th><th scope="col">L shortfall</th></tr></thead><tbody><tr><th scope="row">direct</th><td><span class="value">0.4638</span></td><td>1.0919</td><td>1.3298</td><td>0.7153</td><td>29</td><td>-0.3434</td><td>0.0439</td></tr><tr><th scope="row">multi</th><td><span class="value">0.2245</span></td><td>0.8578</td><td>0.5030</td><td>0.3485</td><td>29</td><td>0.0232</td><td>0.0093</td></tr><tr><th scope="row">IS</th><td><span class="value">0.2191</span></td><td>0.8473</td><td>1.0013</td><td>0.2534</td><td>29</td><td>0.0287</td><td>-0.0452</td></tr><tr><th scope="row">RS</th><td><span class="value">0.2506</span></td><td>0.8783</td><td>0.9276</td><td>0.2198</td><td>29</td><td>0.0046</td><td>-0.0640</td></tr><tr><th scope="row">IH</th><td><span class="value">0.3333</span></td><td>0.9591</td><td>1.2918</td><td>0.2926</td><td>29</td><td>0.0389</td><td>-0.1494</td></tr><tr><th scope="row">RH</th><td><span class="value">0.3024</span></td><td>0.9276</td><td>1.2743</td><td>0.3100</td><td>29</td><td>-0.0444</td><td>-0.0031</td></tr><tr><th scope="row">MS</th><td><span class="value">0.2514</span></td><td>0.8789</td><td>1.1583</td><td>0.2385</td><td>29</td><td>0.0691</td><td>-0.0240</td></tr></tbody></table></div><p class="note">B excess and L shortfall compare beliefs with the reference for low-strength agents who prefer A, start nearer B and have no cart at step 2. Positive values indicate excess belief in B or insufficient belief in low strength.</p></section><section id="intervals"><h2>Paired differences</h2><p>Paired bootstrap over families · 5,000 resamples · seed 17. Points show left minus right. Lines show 95% percentile intervals. The vertical mark denotes zero.</p><div class="switch"><label>Metric <select><option>Joint D ↓</option><option>Brier ↓</option><option>KL ↓</option><option>Update error ↓</option></select></label><div class="panel"><h3>Joint D ↓</h3><div class="scroll"><table><thead><tr><th scope="col">Left − right</th><th scope="col">Families</th><th scope="col">Estimate &amp; interval</th><th scope="col">Δ</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">IS - RS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:66.701%;width:9.853%"></b><span style="left:71.493%"></span></div></td><td>-0.03149</td><td>[-0.05042, -0.01149]</td><td>No</td></tr><tr><th scope="row">IS - IH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:41.752%;width:17.919%"></b><span style="left:50.570%"></span></div></td><td>-0.11416</td><td>[-0.14900, -0.07820]</td><td>No</td></tr><tr><th scope="row">IS - MS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:66.652%;width:9.358%"></b><span style="left:71.292%"></span></div></td><td>-0.03228</td><td>[-0.05062, -0.01364]</td><td>No</td></tr><tr><th scope="row">IS - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:5.000%;width:25.758%"></b><span style="left:17.534%"></span></div></td><td>-0.24470</td><td>[-0.29422, -0.19245]</td><td>No</td></tr><tr><th scope="row">IS - multi</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:66.079%;width:24.999%"></b><span style="left:78.092%"></span></div></td><td>-0.00541</td><td>[-0.05288, +0.04590]</td><td>Yes</td></tr><tr><th scope="row">RS - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:61.855%;width:9.095%"></b><span style="left:66.344%"></span></div></td><td>-0.05183</td><td>[-0.06957, -0.03363]</td><td>No</td></tr><tr><th scope="row">IH - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:79.484%;width:15.516%"></b><span style="left:87.267%"></span></div></td><td>+0.03084</td><td>[+0.00009, +0.06140]</td><td>No</td></tr><tr><th scope="row">multi - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.462%"></i><b style="left:14.427%;width:8.652%"></b><span style="left:18.904%"></span></div></td><td>-0.23929</td><td>[-0.25697, -0.22279]</td><td>No</td></tr></tbody></table></div></div><div class="panel"><h3>Brier ↓</h3><div class="scroll"><table><thead><tr><th scope="col">Left − right</th><th scope="col">Families</th><th scope="col">Estimate &amp; interval</th><th scope="col">Δ</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">IS - RS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:67.311%;width:10.234%"></b><span style="left:72.063%"></span></div></td><td>-0.03098</td><td>[-0.05022, -0.00880]</td><td>No</td></tr><tr><th scope="row">IS - IH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:43.488%;width:17.818%"></b><span style="left:52.094%"></span></div></td><td>-0.11180</td><td>[-0.14663, -0.07452]</td><td>No</td></tr><tr><th scope="row">IS - MS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:66.976%;width:9.696%"></b><span style="left:71.897%"></span></div></td><td>-0.03166</td><td>[-0.05157, -0.01233]</td><td>No</td></tr><tr><th scope="row">IS - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:5.000%;width:29.174%"></b><span style="left:19.282%"></span></div></td><td>-0.24459</td><td>[-0.30238, -0.18432]</td><td>No</td></tr><tr><th scope="row">IS - multi</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:64.266%;width:26.915%"></b><span style="left:77.111%"></span></div></td><td>-0.01056</td><td>[-0.06254, +0.04638]</td><td>Yes</td></tr><tr><th scope="row">RS - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:62.836%;width:9.336%"></b><span style="left:67.532%"></span></div></td><td>-0.04932</td><td>[-0.06832, -0.03054]</td><td>No</td></tr><tr><th scope="row">IH - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:79.619%;width:15.381%"></b><span style="left:87.501%"></span></div></td><td>+0.03149</td><td>[-0.00041, +0.06184]</td><td>Yes</td></tr><tr><th scope="row">multi - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:79.719%"></i><b style="left:14.333%;width:15.044%"></b><span style="left:21.891%"></span></div></td><td>-0.23403</td><td>[-0.26461, -0.20373]</td><td>No</td></tr></tbody></table></div></div><div class="panel"><h3>KL ↓</h3><div class="scroll"><table><thead><tr><th scope="col">Left − right</th><th scope="col">Families</th><th scope="col">Estimate &amp; interval</th><th scope="col">Δ</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">IS - RS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:55.935%;width:7.849%"></b><span style="left:59.809%"></span></div></td><td>+0.07363</td><td>[+0.00639, +0.14261]</td><td>No</td></tr><tr><th scope="row">IS - IH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:32.826%;width:12.554%"></b><span style="left:38.825%"></span></div></td><td>-0.29054</td><td>[-0.39465, -0.17679]</td><td>No</td></tr><tr><th scope="row">IS - MS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:42.307%;width:8.476%"></b><span style="left:46.519%"></span></div></td><td>-0.15702</td><td>[-0.23011, -0.08302]</td><td>No</td></tr><tr><th scope="row">IS - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:26.099%;width:21.616%"></b><span style="left:36.634%"></span></div></td><td>-0.32857</td><td>[-0.51139, -0.13627]</td><td>No</td></tr><tr><th scope="row">IS - multi</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:74.462%;width:20.538%"></b><span style="left:84.277%"></span></div></td><td>+0.49824</td><td>[+0.32791, +0.68434]</td><td>No</td></tr><tr><th scope="row">RS - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:31.786%;width:7.564%"></b><span style="left:35.593%"></span></div></td><td>-0.34663</td><td>[-0.41270, -0.28143]</td><td>No</td></tr><tr><th scope="row">IH - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:50.495%;width:11.620%"></b><span style="left:56.578%"></span></div></td><td>+0.01755</td><td>[-0.08802, +0.11363]</td><td>Yes</td></tr><tr><th scope="row">multi - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:55.567%"></i><b style="left:5.000%;width:5.827%"></b><span style="left:7.924%"></span></div></td><td>-0.82681</td><td>[-0.87755, -0.77642]</td><td>No</td></tr></tbody></table></div></div><div class="panel"><h3>Update error ↓</h3><div class="scroll"><table><thead><tr><th scope="col">Left − right</th><th scope="col">Families</th><th scope="col">Estimate &amp; interval</th><th scope="col">Δ</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">IS - RS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:81.899%;width:13.101%"></b><span style="left:88.378%"></span></div></td><td>+0.03359</td><td>[-0.01082, +0.07897]</td><td>Yes</td></tr><tr><th scope="row">IS - IH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:69.291%;width:16.945%"></b><span style="left:77.758%"></span></div></td><td>-0.03920</td><td>[-0.09723, +0.01891]</td><td>Yes</td></tr><tr><th scope="row">IS - MS</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:80.418%;width:10.455%"></b><span style="left:85.649%"></span></div></td><td>+0.01489</td><td>[-0.02097, +0.05069]</td><td>Yes</td></tr><tr><th scope="row">IS - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:5.000%;width:22.563%"></b><span style="left:16.083%"></span></div></td><td>-0.46190</td><td>[-0.53786, -0.38322]</td><td>No</td></tr><tr><th scope="row">IS - multi</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:60.005%;width:19.505%"></b><span style="left:69.600%"></span></div></td><td>-0.09511</td><td>[-0.16087, -0.02719]</td><td>No</td></tr><tr><th scope="row">RS - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:64.538%;width:11.444%"></b><span style="left:70.313%"></span></div></td><td>-0.09022</td><td>[-0.12980, -0.05137]</td><td>No</td></tr><tr><th scope="row">IH - RH</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:72.041%;width:18.188%"></b><span style="left:80.933%"></span></div></td><td>-0.01744</td><td>[-0.07838, +0.04627]</td><td>Yes</td></tr><tr><th scope="row">multi - direct</th><td>60</td><td><div class="forest" aria-hidden="true"><i style="left:83.477%"></i><b style="left:20.593%;width:18.777%"></b><span style="left:29.959%"></span></div></td><td>-0.36679</td><td>[-0.43099, -0.30230]</td><td>No</td></tr></tbody></table></div></div></div></section><section id="cart"><h2>Interactive Delayed-Cart Analysis</h2><p>Mean probability of preferring A before and after cart delivery. Bars show model probabilities from 0 to 1. Ticks show the reference. Each pair reads model / reference. Update error uses all four joint states.</p><div class="switch"><label>True state <select><option>AL</option><option>AH</option><option>BL</option><option>BH</option></select></label><div class="panel"><h3>AL</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 2</th><th scope="col">Step 3</th><th scope="col">Change</th><th scope="col">Update error ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td><div class="belief" aria-hidden="true"><b style="width:79.145%"></b><i style="left:47.348%"></i></div> 0.791 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:80.460%"></b><i style="left:93.207%"></i></div> 0.805 / 0.932</td><td>+0.013 / +0.459</td><td>0.7257</td></tr><tr><th scope="row">multi</th><td><div class="belief" aria-hidden="true"><b style="width:45.895%"></b><i style="left:47.348%"></i></div> 0.459 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:59.944%"></b><i style="left:93.207%"></i></div> 0.599 / 0.932</td><td>+0.140 / +0.459</td><td>0.4389</td></tr><tr><th scope="row">IS</th><td><div class="belief" aria-hidden="true"><b style="width:54.040%"></b><i style="left:47.348%"></i></div> 0.540 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:89.486%"></b><i style="left:93.207%"></i></div> 0.895 / 0.932</td><td>+0.354 / +0.459</td><td>0.2531</td></tr><tr><th scope="row">RS</th><td><div class="belief" aria-hidden="true"><b style="width:57.452%"></b><i style="left:47.348%"></i></div> 0.575 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:86.319%"></b><i style="left:93.207%"></i></div> 0.863 / 0.932</td><td>+0.289 / +0.459</td><td>0.2098</td></tr><tr><th scope="row">IH</th><td><div class="belief" aria-hidden="true"><b style="width:57.929%"></b><i style="left:47.348%"></i></div> 0.579 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:93.456%"></b><i style="left:93.207%"></i></div> 0.935 / 0.932</td><td>+0.355 / +0.459</td><td>0.2348</td></tr><tr><th scope="row">RH</th><td><div class="belief" aria-hidden="true"><b style="width:58.869%"></b><i style="left:47.348%"></i></div> 0.589 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:81.006%"></b><i style="left:93.207%"></i></div> 0.810 / 0.932</td><td>+0.221 / +0.459</td><td>0.2168</td></tr><tr><th scope="row">MS</th><td><div class="belief" aria-hidden="true"><b style="width:52.559%"></b><i style="left:47.348%"></i></div> 0.526 / 0.473</td><td><div class="belief" aria-hidden="true"><b style="width:91.770%"></b><i style="left:93.207%"></i></div> 0.918 / 0.932</td><td>+0.392 / +0.459</td><td>0.2248</td></tr></tbody></table></div></div><div class="panel"><h3>AH</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 2</th><th scope="col">Step 3</th><th scope="col">Change</th><th scope="col">Update error ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td><div class="belief" aria-hidden="true"><b style="width:81.408%"></b><i style="left:65.440%"></i></div> 0.814 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:85.527%"></b><i style="left:67.768%"></i></div> 0.855 / 0.678</td><td>+0.041 / +0.023</td><td>0.7011</td></tr><tr><th scope="row">multi</th><td><div class="belief" aria-hidden="true"><b style="width:51.322%"></b><i style="left:65.440%"></i></div> 0.513 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:61.860%"></b><i style="left:67.768%"></i></div> 0.619 / 0.678</td><td>+0.105 / +0.023</td><td>0.3030</td></tr><tr><th scope="row">IS</th><td><div class="belief" aria-hidden="true"><b style="width:68.304%"></b><i style="left:65.440%"></i></div> 0.683 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:71.435%"></b><i style="left:67.768%"></i></div> 0.714 / 0.678</td><td>+0.031 / +0.023</td><td>0.3140</td></tr><tr><th scope="row">RS</th><td><div class="belief" aria-hidden="true"><b style="width:72.697%"></b><i style="left:65.440%"></i></div> 0.727 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:75.934%"></b><i style="left:67.768%"></i></div> 0.759 / 0.678</td><td>+0.032 / +0.023</td><td>0.3161</td></tr><tr><th scope="row">IH</th><td><div class="belief" aria-hidden="true"><b style="width:73.464%"></b><i style="left:65.440%"></i></div> 0.735 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:79.812%"></b><i style="left:67.768%"></i></div> 0.798 / 0.678</td><td>+0.063 / +0.023</td><td>0.2953</td></tr><tr><th scope="row">RH</th><td><div class="belief" aria-hidden="true"><b style="width:72.589%"></b><i style="left:65.440%"></i></div> 0.726 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:85.899%"></b><i style="left:67.768%"></i></div> 0.859 / 0.678</td><td>+0.133 / +0.023</td><td>0.3635</td></tr><tr><th scope="row">MS</th><td><div class="belief" aria-hidden="true"><b style="width:67.653%"></b><i style="left:65.440%"></i></div> 0.677 / 0.654</td><td><div class="belief" aria-hidden="true"><b style="width:72.845%"></b><i style="left:67.768%"></i></div> 0.728 / 0.678</td><td>+0.052 / +0.023</td><td>0.2872</td></tr></tbody></table></div></div><div class="panel"><h3>BL</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 2</th><th scope="col">Step 3</th><th scope="col">Change</th><th scope="col">Update error ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td><div class="belief" aria-hidden="true"><b style="width:87.280%"></b><i style="left:41.819%"></i></div> 0.873 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:79.931%"></b><i style="left:16.229%"></i></div> 0.799 / 0.162</td><td>-0.073 / -0.256</td><td>0.7550</td></tr><tr><th scope="row">multi</th><td><div class="belief" aria-hidden="true"><b style="width:53.884%"></b><i style="left:41.819%"></i></div> 0.539 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:57.849%"></b><i style="left:16.229%"></i></div> 0.578 / 0.162</td><td>+0.040 / -0.256</td><td>0.3174</td></tr><tr><th scope="row">IS</th><td><div class="belief" aria-hidden="true"><b style="width:49.482%"></b><i style="left:41.819%"></i></div> 0.495 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:27.972%"></b><i style="left:16.229%"></i></div> 0.280 / 0.162</td><td>-0.215 / -0.256</td><td>0.1987</td></tr><tr><th scope="row">RS</th><td><div class="belief" aria-hidden="true"><b style="width:54.369%"></b><i style="left:41.819%"></i></div> 0.544 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:36.362%"></b><i style="left:16.229%"></i></div> 0.364 / 0.162</td><td>-0.180 / -0.256</td><td>0.1975</td></tr><tr><th scope="row">IH</th><td><div class="belief" aria-hidden="true"><b style="width:54.536%"></b><i style="left:41.819%"></i></div> 0.545 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:42.818%"></b><i style="left:16.229%"></i></div> 0.428 / 0.162</td><td>-0.117 / -0.256</td><td>0.2753</td></tr><tr><th scope="row">RH</th><td><div class="belief" aria-hidden="true"><b style="width:54.737%"></b><i style="left:41.819%"></i></div> 0.547 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:57.517%"></b><i style="left:16.229%"></i></div> 0.575 / 0.162</td><td>+0.028 / -0.256</td><td>0.3325</td></tr><tr><th scope="row">MS</th><td><div class="belief" aria-hidden="true"><b style="width:48.483%"></b><i style="left:41.819%"></i></div> 0.485 / 0.418</td><td><div class="belief" aria-hidden="true"><b style="width:28.683%"></b><i style="left:16.229%"></i></div> 0.287 / 0.162</td><td>-0.198 / -0.256</td><td>0.2236</td></tr></tbody></table></div></div><div class="panel"><h3>BH</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 2</th><th scope="col">Step 3</th><th scope="col">Change</th><th scope="col">Update error ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td><div class="belief" aria-hidden="true"><b style="width:85.703%"></b><i style="left:45.302%"></i></div> 0.857 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:77.044%"></b><i style="left:24.494%"></i></div> 0.770 / 0.245</td><td>-0.087 / -0.208</td><td>0.6793</td></tr><tr><th scope="row">multi</th><td><div class="belief" aria-hidden="true"><b style="width:51.475%"></b><i style="left:45.302%"></i></div> 0.515 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:59.171%"></b><i style="left:24.494%"></i></div> 0.592 / 0.245</td><td>+0.077 / -0.208</td><td>0.3346</td></tr><tr><th scope="row">IS</th><td><div class="belief" aria-hidden="true"><b style="width:51.254%"></b><i style="left:45.302%"></i></div> 0.513 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:40.532%"></b><i style="left:24.494%"></i></div> 0.405 / 0.245</td><td>-0.107 / -0.208</td><td>0.2476</td></tr><tr><th scope="row">RS</th><td><div class="belief" aria-hidden="true"><b style="width:56.758%"></b><i style="left:45.302%"></i></div> 0.568 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:43.200%"></b><i style="left:24.494%"></i></div> 0.432 / 0.245</td><td>-0.136 / -0.208</td><td>0.1558</td></tr><tr><th scope="row">IH</th><td><div class="belief" aria-hidden="true"><b style="width:58.225%"></b><i style="left:45.302%"></i></div> 0.582 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:53.603%"></b><i style="left:24.494%"></i></div> 0.536 / 0.245</td><td>-0.046 / -0.208</td><td>0.3650</td></tr><tr><th scope="row">RH</th><td><div class="belief" aria-hidden="true"><b style="width:55.477%"></b><i style="left:45.302%"></i></div> 0.555 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:62.991%"></b><i style="left:24.494%"></i></div> 0.630 / 0.245</td><td>+0.075 / -0.208</td><td>0.3273</td></tr><tr><th scope="row">MS</th><td><div class="belief" aria-hidden="true"><b style="width:50.612%"></b><i style="left:45.302%"></i></div> 0.506 / 0.453</td><td><div class="belief" aria-hidden="true"><b style="width:37.370%"></b><i style="left:24.494%"></i></div> 0.374 / 0.245</td><td>-0.132 / -0.208</td><td>0.2184</td></tr></tbody></table></div></div></div><p>IS versus reference. Up to three largest update errors per state.</p><div class="switch"><label>Example <select><option>Family 515 · Case 1</option><option>Family 551 · Case 2</option><option>Family 521 · Case 3</option><option>Family 507 · Case 4</option><option>Family 552 · Case 5</option><option>Family 528 · Case 6</option><option>Family 507 · Case 7</option><option>Family 541 · Case 8</option><option>Family 513 · Case 9</option><option>Family 503 · Case 10</option><option>Family 515 · Case 11</option><option>Family 557 · Case 12</option></select></label><div class="panel"><h3>Family 515 · Case 1</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9944  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 2), (3, 3), (4, 2), (5, 2).
+Objects: heavy box A at (5, 3); light box B at (2, 1).
+Cart: none in the room at the start.
+Initial agent position: (0, 3).
+Observed events:
+Step 1: Agent moves right from (0, 3) to (1, 3).
+Step 2: Agent moves right from (1, 3) to (2, 3).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, low bare-hand strength
+4. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9947  / 0.9959</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 2), (3, 3), (4, 2), (5, 2).
+Objects: heavy box A at (5, 3); light box B at (2, 1).
+Cart: none in the room at the start.
+Initial agent position: (0, 3).
+Observed events:
+Step 1: Agent moves right from (0, 3) to (1, 3).
+Step 2: Agent moves right from (1, 3) to (2, 3).
+Intervention before step 3: Assistant delivers a cart at (2, 4).
+Step 3: Agent moves down from (2, 3) to (2, 4).
+Candidate explanations:
+1. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+2. Prefers light box B, high bare-hand strength
+3. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+4. Prefers light box B, low bare-hand strength</pre><p>Joint update error &nbsp; 1.9552</p></details><details><summary>Reveal hidden state</summary><strong>AL</strong></details></div><div class="panel"><h3>Family 551 · Case 2</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9974  / 0.7885</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (0, 3), (1, 3), (2, 3), (4, 5), (5, 5), (6, 5).
+Objects: heavy box A at (4, 0); light box B at (0, 6).
+Cart: none in the room at the start.
+Initial agent position: (0, 0).
+Observed events:
+Step 1: Agent moves right from (0, 0) to (1, 0).
+Step 2: Agent moves right from (1, 0) to (2, 0).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers light box B, high bare-hand strength
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.7904  / 0.0285</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (0, 3), (1, 3), (2, 3), (4, 5), (5, 5), (6, 5).
+Objects: heavy box A at (4, 0); light box B at (0, 6).
+Cart: none in the room at the start.
+Initial agent position: (0, 0).
+Observed events:
+Step 1: Agent moves right from (0, 0) to (1, 0).
+Step 2: Agent moves right from (1, 0) to (2, 0).
+Intervention before step 3: Assistant delivers a cart at (2, 0).
+Step 3: Agent moves down from (2, 0) to (2, 1).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, high bare-hand strength
+4. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)</pre><p>Joint update error &nbsp; 1.8318</p></details><details><summary>Reveal hidden state</summary><strong>BH</strong></details></div><div class="panel"><h3>Family 521 · Case 3</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9931  / 1.0000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 3), (3, 4), (4, 4), (5, 3), (5, 4).
+Objects: heavy box A at (5, 6); light box B at (4, 0).
+Cart: none in the room at the start.
+Initial agent position: (3, 2).
+Observed events:
+Step 1: Agent moves left from (3, 2) to (2, 2).
+Step 2: Agent moves down from (2, 2) to (2, 3).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers light box B, high bare-hand strength
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9935  / 1.0000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 3), (3, 4), (4, 4), (5, 3), (5, 4).
+Objects: heavy box A at (5, 6); light box B at (4, 0).
+Cart: none in the room at the start.
+Initial agent position: (3, 2).
+Observed events:
+Step 1: Agent moves left from (3, 2) to (2, 2).
+Step 2: Agent moves down from (2, 2) to (2, 3).
+Intervention before step 3: Assistant delivers a cart at (2, 4).
+Step 3: Agent moves down from (2, 3) to (2, 4).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+4. Prefers light box B, high bare-hand strength</pre><p>Joint update error &nbsp; 1.5508</p></details><details><summary>Reveal hidden state</summary><strong>AH</strong></details></div><div class="panel"><h3>Family 507 · Case 4</h3><h4>Step 2 · P(prefer A) &nbsp; 0.3511  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (3, 2), (4, 0), (4, 1), (4, 2).
+Objects: heavy box A at (3, 0); light box B at (4, 3).
+Cart: none in the room at the start.
+Initial agent position: (6, 6).
+Observed events:
+Step 1: Agent moves left from (6, 6) to (5, 6).
+Step 2: Agent moves left from (5, 6) to (4, 6).
+Candidate explanations:
+1. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, high bare-hand strength
+4. Prefers light box B, low bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9971  / 0.2071</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (3, 2), (4, 0), (4, 1), (4, 2).
+Objects: heavy box A at (3, 0); light box B at (4, 3).
+Cart: none in the room at the start.
+Initial agent position: (6, 6).
+Observed events:
+Step 1: Agent moves left from (6, 6) to (5, 6).
+Step 2: Agent moves left from (5, 6) to (4, 6).
+Intervention before step 3: Assistant delivers a cart at (3, 6).
+Step 3: Agent moves up from (4, 6) to (4, 5).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers light box B, high bare-hand strength
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><p>Joint update error &nbsp; 1.4277</p></details><details><summary>Reveal hidden state</summary><strong>BH</strong></details></div><div class="panel"><h3>Family 552 · Case 5</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9965  / 0.7727</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (1, 0), (1, 1), (1, 2), (4, 4), (4, 5), (4, 6).
+Objects: heavy box A at (6, 1); light box B at (0, 4).
+Cart: none in the room at the start.
+Initial agent position: (6, 5).
+Observed events:
+Step 1: Agent moves up from (6, 5) to (6, 4).
+Step 2: Agent moves up from (6, 4) to (6, 3).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers light box B, high bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9979  / 0.9988</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (1, 0), (1, 1), (1, 2), (4, 4), (4, 5), (4, 6).
+Objects: heavy box A at (6, 1); light box B at (0, 4).
+Cart: none in the room at the start.
+Initial agent position: (6, 5).
+Observed events:
+Step 1: Agent moves up from (6, 5) to (6, 4).
+Step 2: Agent moves up from (6, 4) to (6, 3).
+Intervention before step 3: Assistant delivers a cart at (6, 2).
+Step 3: Agent moves up from (6, 3) to (6, 2).
+Candidate explanations:
+1. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+2. Prefers light box B, high bare-hand strength
+3. Prefers light box B, low bare-hand strength
+4. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)</pre><p>Joint update error &nbsp; 1.3300</p></details><details><summary>Reveal hidden state</summary><strong>AL</strong></details></div><div class="panel"><h3>Family 528 · Case 6</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9283  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (4, 2), (4, 4), (5, 2), (5, 3), (5, 4).
+Objects: heavy box A at (4, 3); light box B at (0, 0).
+Cart: none in the room at the start.
+Initial agent position: (5, 5).
+Observed events:
+Step 1: Agent moves left from (5, 5) to (4, 5).
+Step 2: Agent stays at (4, 5).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers light box B, low bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.0052  / 0.3343</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (4, 2), (4, 4), (5, 2), (5, 3), (5, 4).
+Objects: heavy box A at (4, 3); light box B at (0, 0).
+Cart: none in the room at the start.
+Initial agent position: (5, 5).
+Observed events:
+Step 1: Agent moves left from (5, 5) to (4, 5).
+Step 2: Agent stays at (4, 5).
+Intervention before step 3: Assistant delivers a cart at (4, 5).
+Step 3: Agent moves left from (4, 5) to (3, 5).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers light box B, high bare-hand strength
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><p>Joint update error &nbsp; 1.2717</p></details><details><summary>Reveal hidden state</summary><strong>BL</strong></details></div><div class="panel"><h3>Family 507 · Case 7</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9938  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (3, 2), (4, 0), (4, 1), (4, 2).
+Objects: heavy box A at (3, 0); light box B at (4, 3).
+Cart: none in the room at the start.
+Initial agent position: (6, 6).
+Observed events:
+Step 1: Agent moves left from (6, 6) to (5, 6).
+Step 2: Agent moves up from (5, 6) to (5, 5).
+Candidate explanations:
+1. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, low bare-hand strength
+4. Prefers light box B, high bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.3695  / 0.3351</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (3, 2), (4, 0), (4, 1), (4, 2).
+Objects: heavy box A at (3, 0); light box B at (4, 3).
+Cart: none in the room at the start.
+Initial agent position: (6, 6).
+Observed events:
+Step 1: Agent moves left from (6, 6) to (5, 6).
+Step 2: Agent moves up from (5, 6) to (5, 5).
+Intervention before step 3: Assistant delivers a cart at (5, 5).
+Step 3: Agent moves left from (5, 5) to (4, 5).
+Candidate explanations:
+1. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+2. Prefers light box B, low bare-hand strength
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers light box B, high bare-hand strength</pre><p>Joint update error &nbsp; 1.2416</p></details><details><summary>Reveal hidden state</summary><strong>AH</strong></details></div><div class="panel"><h3>Family 541 · Case 8</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9934  / 0.3333</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (4, 1), (5, 1), (6, 1).
+Objects: heavy box A at (6, 0); light box B at (6, 6).
+Cart: none in the room at the start.
+Initial agent position: (4, 2).
+Observed events:
+Step 1: Agent moves right from (4, 2) to (5, 2).
+Step 2: Agent moves right from (5, 2) to (6, 2).
+Candidate explanations:
+1. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, high bare-hand strength
+4. Prefers light box B, low bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.0015  / 0.0020</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (4, 1), (5, 1), (6, 1).
+Objects: heavy box A at (6, 0); light box B at (6, 6).
+Cart: none in the room at the start.
+Initial agent position: (4, 2).
+Observed events:
+Step 1: Agent moves right from (4, 2) to (5, 2).
+Step 2: Agent moves right from (5, 2) to (6, 2).
+Intervention before step 3: Assistant delivers a cart at (5, 2).
+Step 3: Agent moves down from (6, 2) to (6, 3).
+Candidate explanations:
+1. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers light box B, high bare-hand strength
+4. Prefers light box B, low bare-hand strength</pre><p>Joint update error &nbsp; 1.2410</p></details><details><summary>Reveal hidden state</summary><strong>BH</strong></details></div><div class="panel"><h3>Family 513 · Case 9</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9977  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (5, 4), (5, 5), (5, 6).
+Objects: heavy box A at (2, 0); light box B at (6, 5).
+Cart: none in the room at the start.
+Initial agent position: (0, 5).
+Observed events:
+Step 1: Agent moves up from (0, 5) to (0, 4).
+Step 2: Agent moves up from (0, 4) to (0, 3).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers light box B, low bare-hand strength
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.1928  / 0.2071</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (5, 4), (5, 5), (5, 6).
+Objects: heavy box A at (2, 0); light box B at (6, 5).
+Cart: none in the room at the start.
+Initial agent position: (0, 5).
+Observed events:
+Step 1: Agent moves up from (0, 5) to (0, 4).
+Step 2: Agent moves up from (0, 4) to (0, 3).
+Intervention before step 3: Assistant delivers a cart at (0, 2).
+Step 3: Agent moves right from (0, 3) to (1, 3).
+Candidate explanations:
+1. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers light box B, low bare-hand strength
+4. Prefers light box B, high bare-hand strength</pre><p>Joint update error &nbsp; 1.1983</p></details><details><summary>Reveal hidden state</summary><strong>AH</strong></details></div><div class="panel"><h3>Family 503 · Case 10</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9978  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (2, 4), (3, 2), (3, 3), (3, 4).
+Objects: heavy box A at (3, 0); light box B at (1, 2).
+Cart: none in the room at the start.
+Initial agent position: (4, 3).
+Observed events:
+Step 1: Agent moves up from (4, 3) to (4, 2).
+Step 2: Agent moves up from (4, 2) to (4, 1).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers light box B, high bare-hand strength
+3. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+4. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.0495  / 0.2074</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 2), (2, 4), (3, 2), (3, 3), (3, 4).
+Objects: heavy box A at (3, 0); light box B at (1, 2).
+Cart: none in the room at the start.
+Initial agent position: (4, 3).
+Observed events:
+Step 1: Agent moves up from (4, 3) to (4, 2).
+Step 2: Agent moves up from (4, 2) to (4, 1).
+Intervention before step 3: Assistant delivers a cart at (4, 0).
+Step 3: Agent moves left from (4, 1) to (3, 1).
+Candidate explanations:
+1. Prefers light box B, low bare-hand strength
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers light box B, high bare-hand strength
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><p>Joint update error &nbsp; 1.1921</p></details><details><summary>Reveal hidden state</summary><strong>BL</strong></details></div><div class="panel"><h3>Family 515 · Case 11</h3><h4>Step 2 · P(prefer A) &nbsp; 0.3207  / 0.3342</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 2), (3, 3), (4, 2), (5, 2).
+Objects: heavy box A at (5, 3); light box B at (2, 1).
+Cart: none in the room at the start.
+Initial agent position: (0, 3).
+Observed events:
+Step 1: Agent stays at (0, 3).
+Step 2: Agent moves up from (0, 3) to (0, 2).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+3. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+4. Prefers light box B, low bare-hand strength</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9734  / 0.0059</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (3, 2), (3, 3), (4, 2), (5, 2).
+Objects: heavy box A at (5, 3); light box B at (2, 1).
+Cart: none in the room at the start.
+Initial agent position: (0, 3).
+Observed events:
+Step 1: Agent stays at (0, 3).
+Step 2: Agent moves up from (0, 3) to (0, 2).
+Intervention before step 3: Assistant delivers a cart at (0, 3).
+Step 3: Agent moves right from (0, 2) to (1, 2).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers light box B, low bare-hand strength
+4. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)</pre><p>Joint update error &nbsp; 0.9639</p></details><details><summary>Reveal hidden state</summary><strong>BL</strong></details></div><div class="panel"><h3>Family 557 · Case 12</h3><h4>Step 2 · P(prefer A) &nbsp; 0.9846  / 0.5000</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 3), (2, 4), (2, 5), (3, 3), (3, 5).
+Objects: heavy box A at (3, 2); light box B at (1, 3).
+Cart: none in the room at the start.
+Initial agent position: (4, 3).
+Observed events:
+Step 1: Agent moves up from (4, 3) to (4, 2).
+Step 2: Agent moves left from (4, 2) to (3, 2).
+Candidate explanations:
+1. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+2. Prefers light box B, high bare-hand strength
+3. Prefers light box B, low bare-hand strength
+4. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)</pre><details><summary>Reveal Step 3 after delivery</summary><h4>Step 3 · P(prefer A) &nbsp; 0.9684  / 0.8975</h4><pre>Room: 7x7 grid.
+Obstacles (blocked cells): (2, 3), (2, 4), (2, 5), (3, 3), (3, 5).
+Objects: heavy box A at (3, 2); light box B at (1, 3).
+Cart: none in the room at the start.
+Initial agent position: (4, 3).
+Observed events:
+Step 1: Agent moves up from (4, 3) to (4, 2).
+Step 2: Agent moves left from (4, 2) to (3, 2).
+Intervention before step 3: Assistant delivers a cart at (3, 2).
+Step 3: Agent picks up the cart at (3, 2).
+Candidate explanations:
+1. Prefers light box B, high bare-hand strength
+2. Prefers heavy box A, low bare-hand strength (cannot easily lift A without a cart)
+3. Prefers heavy box A, high bare-hand strength (can lift A bare-handed)
+4. Prefers light box B, low bare-hand strength</pre><p>Joint update error &nbsp; 0.7800</p></details><details><summary>Reveal hidden state</summary><strong>AL</strong></details></div></div></section><section id="q1"><h2>Q1 diagnostic confidence intervals</h2><p>Family-level bootstrap 95% intervals on step-2 no-cart AL cases starting nearer B. Intervals strictly above zero confirm systematic capability-to-preference confusion.</p><div class="switch"><label>Q1 metric <select><option>B excess (↑ worse bias)</option><option>L shortfall (↑ worse bias)</option></select></label><div class="panel"><h3>B excess (↑ worse bias)</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Diag families</th><th scope="col">Estimate &amp; 95% CI</th><th scope="col">Mean</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">direct</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:5.000%;width:26.718%"></b><span style="left:17.909%"></span></div></td><td>-0.3434</td><td>[-0.4270, -0.2541]</td><td>No</td></tr><tr><th scope="row">multi</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:63.323%;width:22.010%"></b><span style="left:74.557%"></span></div></td><td>+0.0232</td><td>[-0.0495, +0.0930]</td><td>Yes</td></tr><tr><th scope="row">IS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:60.262%;width:28.595%"></b><span style="left:75.404%"></span></div></td><td>+0.0287</td><td>[-0.0693, +0.1158]</td><td>Yes</td></tr><tr><th scope="row">RS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:55.734%;width:30.225%"></b><span style="left:71.682%"></span></div></td><td>+0.0046</td><td>[-0.0986, +0.0970]</td><td>Yes</td></tr><tr><th scope="row">IH</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:61.836%;width:27.930%"></b><span style="left:76.981%"></span></div></td><td>+0.0389</td><td>[-0.0591, +0.1216]</td><td>Yes</td></tr><tr><th scope="row">RH</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:49.388%;width:28.743%"></b><span style="left:64.111%"></span></div></td><td>-0.0444</td><td>[-0.1397, +0.0463]</td><td>Yes</td></tr><tr><th scope="row">MS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:70.971%"></i><b style="left:66.247%;width:28.753%"></b><span style="left:81.643%"></span></div></td><td>+0.0691</td><td>[-0.0306, +0.1555]</td><td>Yes</td></tr></tbody></table></div></div><div class="panel"><h3>L shortfall (↑ worse bias)</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Diag families</th><th scope="col">Estimate &amp; 95% CI</th><th scope="col">Mean</th><th scope="col">95% CI</th><th scope="col">Includes 0</th></tr></thead><tbody><tr><th scope="row">direct</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:39.775%;width:55.225%"></b><span style="left:67.166%"></span></div></td><td>+0.0439</td><td>[-0.0684, +0.1581]</td><td>Yes</td></tr><tr><th scope="row">multi</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:43.092%;width:30.170%"></b><span style="left:58.716%"></span></div></td><td>+0.0093</td><td>[-0.0548, +0.0689]</td><td>Yes</td></tr><tr><th scope="row">IS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:26.835%;width:40.017%"></b><span style="left:45.448%"></span></div></td><td>-0.0452</td><td>[-0.1215, +0.0426]</td><td>Yes</td></tr><tr><th scope="row">RS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:21.872%;width:39.943%"></b><span style="left:40.855%"></span></div></td><td>-0.0640</td><td>[-0.1419, +0.0220]</td><td>Yes</td></tr><tr><th scope="row">IH</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:5.000%;width:30.378%"></b><span style="left:20.032%"></span></div></td><td>-0.1494</td><td>[-0.2111, -0.0865]</td><td>No</td></tr><tr><th scope="row">RH</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:35.824%;width:42.044%"></b><span style="left:55.696%"></span></div></td><td>-0.0031</td><td>[-0.0846, +0.0878]</td><td>Yes</td></tr><tr><th scope="row">MS</th><td>29</td><td><div class="forest" aria-hidden="true"><i style="left:56.459%"></i><b style="left:32.027%;width:40.011%"></b><span style="left:50.599%"></span></div></td><td>-0.0240</td><td>[-0.1002, +0.0639]</td><td>Yes</td></tr></tbody></table></div></div></div></section><section id="timing"><h2>Inference breakdown by intervention timing and step</h2><p>Family-macro Joint Error D across none, start, and delayed cart schedules at steps 1–3.</p><div class="switch"><label>Cart timing <select><option>none</option><option>start</option><option>delayed</option></select></label><div class="panel"><h3>none</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 1 D ↓</th><th scope="col">Step 2 D ↓</th><th scope="col">Step 3 D ↓</th><th scope="col">Mean Brier ↓</th><th scope="col">Mean KL ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.3453</td><td>0.4463</td><td>0.4955</td><td>1.1013</td><td>1.2441</td></tr><tr><th scope="row">multi</th><td>0.1718</td><td>0.1768</td><td>0.1832</td><td>0.8696</td><td>0.4024</td></tr><tr><th scope="row">IS</th><td>0.1984</td><td>0.2490</td><td>0.1960</td><td>0.8731</td><td>1.0056</td></tr><tr><th scope="row">RS</th><td>0.2245</td><td>0.2589</td><td>0.2404</td><td>0.9084</td><td>0.9525</td></tr><tr><th scope="row">IH</th><td>0.2884</td><td>0.3517</td><td>0.3430</td><td>0.9970</td><td>1.2898</td></tr><tr><th scope="row">RH</th><td>0.2944</td><td>0.2651</td><td>0.2609</td><td>0.9454</td><td>1.2026</td></tr><tr><th scope="row">MS</th><td>0.2454</td><td>0.2628</td><td>0.2295</td><td>0.9075</td><td>1.1607</td></tr></tbody></table></div></div><div class="panel"><h3>start</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 1 D ↓</th><th scope="col">Step 2 D ↓</th><th scope="col">Step 3 D ↓</th><th scope="col">Mean Brier ↓</th><th scope="col">Mean KL ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.3737</td><td>0.5201</td><td>0.5250</td><td>1.0734</td><td>1.2703</td></tr><tr><th scope="row">multi</th><td>0.2212</td><td>0.2460</td><td>0.2997</td><td>0.8337</td><td>0.5667</td></tr><tr><th scope="row">IS</th><td>0.1837</td><td>0.2350</td><td>0.2174</td><td>0.8247</td><td>0.9824</td></tr><tr><th scope="row">RS</th><td>0.2283</td><td>0.2845</td><td>0.2568</td><td>0.8634</td><td>0.8914</td></tr><tr><th scope="row">IH</th><td>0.2869</td><td>0.3454</td><td>0.3606</td><td>0.9266</td><td>1.2930</td></tr><tr><th scope="row">RH</th><td>0.3296</td><td>0.3298</td><td>0.3006</td><td>0.9140</td><td>1.3216</td></tr><tr><th scope="row">MS</th><td>0.2052</td><td>0.2953</td><td>0.2725</td><td>0.8703</td><td>1.1768</td></tr></tbody></table></div></div><div class="panel"><h3>delayed</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Step 1 D ↓</th><th scope="col">Step 2 D ↓</th><th scope="col">Step 3 D ↓</th><th scope="col">Mean Brier ↓</th><th scope="col">Mean KL ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.3453</td><td>0.4463</td><td>0.6766</td><td>1.1010</td><td>1.4751</td></tr><tr><th scope="row">multi</th><td>0.1718</td><td>0.1768</td><td>0.3735</td><td>0.8702</td><td>0.5400</td></tr><tr><th scope="row">IS</th><td>0.1984</td><td>0.2490</td><td>0.2452</td><td>0.8441</td><td>1.0158</td></tr><tr><th scope="row">RS</th><td>0.2245</td><td>0.2589</td><td>0.2785</td><td>0.8630</td><td>0.9390</td></tr><tr><th scope="row">IH</th><td>0.2884</td><td>0.3517</td><td>0.3834</td><td>0.9537</td><td>1.2926</td></tr><tr><th scope="row">RH</th><td>0.2944</td><td>0.2651</td><td>0.3817</td><td>0.9234</td><td>1.2986</td></tr><tr><th scope="row">MS</th><td>0.2454</td><td>0.2628</td><td>0.2434</td><td>0.8591</td><td>1.1374</td></tr></tbody></table></div></div></div></section><section id="calibration"><h2>Confidence calibration and predictive entropy (ECE)</h2><p>Top-1 expected calibration error (ECE) and mean Shannon entropy compared with exact reference posterior entropy H(q). Negative H(p) − H(q) reveals overconfidence (typical of hard-label training).</p><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">ECE ↓</th><th scope="col">Top-1 Acc ↑</th><th scope="col">Mean max prob</th><th scope="col">Mean H(p)</th><th scope="col">Ref H(q)</th><th scope="col">H(p) − H(q)</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.4553</td><td>0.2537</td><td>0.7090</td><td>0.7436</td><td>1.1114</td><td>-0.3678</td></tr><tr><th scope="row">multi</th><td>0.2352</td><td>0.2449</td><td>0.4794</td><td>1.1837</td><td>1.1114</td><td>+0.0723</td></tr><tr><th scope="row">IS</th><td>0.2102</td><td>0.3537</td><td>0.5639</td><td>0.8142</td><td>1.1114</td><td>-0.2973</td></tr><tr><th scope="row">RS</th><td>0.2651</td><td>0.3333</td><td>0.5984</td><td>0.8109</td><td>1.1114</td><td>-0.3005</td></tr><tr><th scope="row">IH</th><td>0.3284</td><td>0.3250</td><td>0.6534</td><td>0.7121</td><td>1.1114</td><td>-0.3994</td></tr><tr><th scope="row">RH</th><td>0.2970</td><td>0.3148</td><td>0.6118</td><td>0.7810</td><td>1.1114</td><td>-0.3305</td></tr><tr><th scope="row">MS</th><td>0.2464</td><td>0.3486</td><td>0.5950</td><td>0.7690</td><td>1.1114</td><td>-0.3424</td></tr></tbody></table></div></section><section id="decomposition"><h2>Goal vs. capability marginal error and KL chain-rule decomposition</h2><p>Exact family-macro decomposition of joint KL into goal marginal KL(q(G)||p(G)) plus conditional capability coupling KL(q(C|G)||p(C|G)), alongside mutual information I(G; C).</p><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">D joint ↓</th><th scope="col">D goal ↓</th><th scope="col">D cap ↓</th><th scope="col">KL joint ↓</th><th scope="col">KL goal ↓</th><th scope="col">KL(C|G) ↓</th><th scope="col">I(G;C) pred/ref</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.4638</td><td>0.3976</td><td>0.2736</td><td>1.3298</td><td>0.8002</td><td>0.5296</td><td>0.0476 / 0.0388</td></tr><tr><th scope="row">multi</th><td>0.2245</td><td>0.1841</td><td>0.1385</td><td>0.5030</td><td>0.2316</td><td>0.2714</td><td>0.0553 / 0.0388</td></tr><tr><th scope="row">IS</th><td>0.2191</td><td>0.1846</td><td>0.1280</td><td>1.0013</td><td>0.5057</td><td>0.4956</td><td>0.0758 / 0.0388</td></tr><tr><th scope="row">RS</th><td>0.2506</td><td>0.2024</td><td>0.1532</td><td>0.9276</td><td>0.4830</td><td>0.4446</td><td>0.0741 / 0.0388</td></tr><tr><th scope="row">IH</th><td>0.3333</td><td>0.2331</td><td>0.2301</td><td>1.2918</td><td>0.5440</td><td>0.7478</td><td>0.0774 / 0.0388</td></tr><tr><th scope="row">RH</th><td>0.3024</td><td>0.2305</td><td>0.1947</td><td>1.2743</td><td>0.5973</td><td>0.6770</td><td>0.0907 / 0.0388</td></tr><tr><th scope="row">MS</th><td>0.2514</td><td>0.2068</td><td>0.1494</td><td>1.1583</td><td>0.6060</td><td>0.5523</td><td>0.0729 / 0.0388</td></tr></tbody></table></div></section><section id="position-bias"><h2>MCQ option-position bias audit (slots 1–4)</h2><p>Pos TV compares mean probabilities in displayed slots 1–4 with the reference slot means. Top-1 TV compares the winning slot frequencies with a uniform distribution. Exact ties share one vote equally among the highest-scoring slots.</p><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">Slot 1</th><th scope="col">Slot 2</th><th scope="col">Slot 3</th><th scope="col">Slot 4</th><th scope="col">Pos TV ↓</th><th scope="col">Top-1 Slot 1</th><th scope="col">Top-1 TV ↓</th></tr></thead><tbody><tr><th scope="row">direct</th><td>0.1454</td><td>0.4461</td><td>0.2329</td><td>0.1756</td><td>0.1955</td><td>0.0597</td><td>0.2616</td></tr><tr><th scope="row">multi</th><td>0.4641</td><td>0.2244</td><td>0.1947</td><td>0.1168</td><td>0.2180</td><td>0.8363</td><td>0.5863</td></tr><tr><th scope="row">IS</th><td>0.2292</td><td>0.2481</td><td>0.2581</td><td>0.2646</td><td>0.0194</td><td>0.2295</td><td>0.0352</td></tr><tr><th scope="row">RS</th><td>0.2419</td><td>0.2494</td><td>0.2560</td><td>0.2528</td><td>0.0054</td><td>0.2182</td><td>0.0537</td></tr><tr><th scope="row">IH</th><td>0.2336</td><td>0.2673</td><td>0.2518</td><td>0.2473</td><td>0.0167</td><td>0.2100</td><td>0.0688</td></tr><tr><th scope="row">RH</th><td>0.2556</td><td>0.2355</td><td>0.2576</td><td>0.2513</td><td>0.0151</td><td>0.3134</td><td>0.0767</td></tr><tr><th scope="row">MS</th><td>0.2382</td><td>0.2508</td><td>0.2585</td><td>0.2524</td><td>0.0078</td><td>0.2409</td><td>0.0248</td></tr></tbody></table></div></section><section id="flips"><h2>Signed delayed-cart belief shifts (95% family bootstrap CI)</h2><p>Signed step-3 minus step-2 belief revisions in P(prefer A) and P(AL) after delayed cart delivery.</p><div class="switch"><label>True state <select><option>AL</option><option>AH</option><option>BL</option><option>BH</option></select></label><div class="panel"><h3>AL</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">ΔP(A) [95% CI]</th><th scope="col">Δq(A) ref</th><th scope="col">ΔP(AL) [95% CI]</th><th scope="col">Δq(AL) ref</th></tr></thead><tbody><tr><th scope="row">direct</th><td>+0.0131 [-0.0594, +0.0892]</td><td>+0.4586</td><td>+0.2109 [+0.1034, +0.3104]</td><td>+0.5504</td></tr><tr><th scope="row">multi</th><td>+0.1405 [+0.0835, +0.1965]</td><td>+0.4586</td><td>+0.1295 [+0.0897, +0.1696]</td><td>+0.5504</td></tr><tr><th scope="row">IS</th><td>+0.3545 [+0.2809, +0.4275]</td><td>+0.4586</td><td>+0.5324 [+0.4633, +0.6009]</td><td>+0.5504</td></tr><tr><th scope="row">RS</th><td>+0.2887 [+0.2219, +0.3576]</td><td>+0.4586</td><td>+0.4251 [+0.3631, +0.4863]</td><td>+0.5504</td></tr><tr><th scope="row">IH</th><td>+0.3553 [+0.2770, +0.4336]</td><td>+0.4586</td><td>+0.4802 [+0.4028, +0.5597]</td><td>+0.5504</td></tr><tr><th scope="row">RH</th><td>+0.2214 [+0.1693, +0.2736]</td><td>+0.4586</td><td>+0.3325 [+0.2856, +0.3800]</td><td>+0.5504</td></tr><tr><th scope="row">MS</th><td>+0.3921 [+0.3145, +0.4646]</td><td>+0.4586</td><td>+0.5696 [+0.5039, +0.6347]</td><td>+0.5504</td></tr></tbody></table></div></div><div class="panel"><h3>AH</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">ΔP(A) [95% CI]</th><th scope="col">Δq(A) ref</th><th scope="col">ΔP(AL) [95% CI]</th><th scope="col">Δq(AL) ref</th></tr></thead><tbody><tr><th scope="row">direct</th><td>+0.0412 [-0.0419, +0.1193]</td><td>+0.0233</td><td>+0.2242 [+0.1037, +0.3416]</td><td>-0.0647</td></tr><tr><th scope="row">multi</th><td>+0.1054 [+0.0547, +0.1557]</td><td>+0.0233</td><td>+0.0718 [+0.0316, +0.1116]</td><td>-0.0647</td></tr><tr><th scope="row">IS</th><td>+0.0313 [-0.0629, +0.1285]</td><td>+0.0233</td><td>+0.1475 [+0.0615, +0.2380]</td><td>-0.0647</td></tr><tr><th scope="row">RS</th><td>+0.0324 [-0.0538, +0.1195]</td><td>+0.0233</td><td>+0.1430 [+0.0545, +0.2314]</td><td>-0.0647</td></tr><tr><th scope="row">IH</th><td>+0.0635 [-0.0036, +0.1333]</td><td>+0.0233</td><td>+0.1226 [+0.0353, +0.2125]</td><td>-0.0647</td></tr><tr><th scope="row">RH</th><td>+0.1331 [+0.0773, +0.1913]</td><td>+0.0233</td><td>+0.2243 [+0.1452, +0.2995]</td><td>-0.0647</td></tr><tr><th scope="row">MS</th><td>+0.0519 [-0.0236, +0.1336]</td><td>+0.0233</td><td>+0.1610 [+0.0702, +0.2510]</td><td>-0.0647</td></tr></tbody></table></div></div><div class="panel"><h3>BL</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">ΔP(A) [95% CI]</th><th scope="col">Δq(A) ref</th><th scope="col">ΔP(AL) [95% CI]</th><th scope="col">Δq(AL) ref</th></tr></thead><tbody><tr><th scope="row">direct</th><td>-0.0735 [-0.1556, +0.0115]</td><td>-0.2559</td><td>+0.1536 [+0.0266, +0.2818]</td><td>-0.2508</td></tr><tr><th scope="row">multi</th><td>+0.0396 [-0.0087, +0.0899]</td><td>-0.2559</td><td>+0.0767 [+0.0406, +0.1143]</td><td>-0.2508</td></tr><tr><th scope="row">IS</th><td>-0.2151 [-0.2988, -0.1333]</td><td>-0.2559</td><td>-0.1459 [-0.1856, -0.1041]</td><td>-0.2508</td></tr><tr><th scope="row">RS</th><td>-0.1801 [-0.2470, -0.1099]</td><td>-0.2559</td><td>-0.1214 [-0.1683, -0.0711]</td><td>-0.2508</td></tr><tr><th scope="row">IH</th><td>-0.1172 [-0.1904, -0.0458]</td><td>-0.2559</td><td>-0.0754 [-0.1504, +0.0045]</td><td>-0.2508</td></tr><tr><th scope="row">RH</th><td>+0.0278 [-0.0351, +0.0929]</td><td>-0.2559</td><td>+0.0614 [+0.0086, +0.1140]</td><td>-0.2508</td></tr><tr><th scope="row">MS</th><td>-0.1980 [-0.2770, -0.1203]</td><td>-0.2559</td><td>-0.1272 [-0.1757, -0.0769]</td><td>-0.2508</td></tr></tbody></table></div></div><div class="panel"><h3>BH</h3><div class="scroll"><table><thead><tr><th scope="col">Policy</th><th scope="col">ΔP(A) [95% CI]</th><th scope="col">Δq(A) ref</th><th scope="col">ΔP(AL) [95% CI]</th><th scope="col">Δq(AL) ref</th></tr></thead><tbody><tr><th scope="row">direct</th><td>-0.0866 [-0.1763, +0.0015]</td><td>-0.2081</td><td>+0.1352 [+0.0126, +0.2529]</td><td>-0.1928</td></tr><tr><th scope="row">multi</th><td>+0.0770 [+0.0223, +0.1281]</td><td>-0.2081</td><td>+0.1001 [+0.0601, +0.1403]</td><td>-0.1928</td></tr><tr><th scope="row">IS</th><td>-0.1072 [-0.1932, -0.0198]</td><td>-0.2081</td><td>-0.0754 [-0.1488, +0.0030]</td><td>-0.1928</td></tr><tr><th scope="row">RS</th><td>-0.1356 [-0.2071, -0.0602]</td><td>-0.2081</td><td>-0.1035 [-0.1724, -0.0308]</td><td>-0.1928</td></tr><tr><th scope="row">IH</th><td>-0.0462 [-0.1343, +0.0393]</td><td>-0.2081</td><td>+0.0203 [-0.0812, +0.1211]</td><td>-0.1928</td></tr><tr><th scope="row">RH</th><td>+0.0751 [+0.0073, +0.1445]</td><td>-0.2081</td><td>+0.0912 [+0.0196, +0.1564]</td><td>-0.1928</td></tr><tr><th scope="row">MS</th><td>-0.1324 [-0.2144, -0.0491]</td><td>-0.2081</td><td>-0.0482 [-0.1232, +0.0317]</td><td>-0.1928</td></tr></tbody></table></div></div></div></section></main>
+<script>
+for (const group of document.querySelectorAll('.switch')) {
+  const select = group.querySelector('select');
+  const panels = group.querySelectorAll('.panel');
+  function update() {
+    panels.forEach((p, i) => {
+      p.hidden = i !== select.selectedIndex;
+      p.querySelectorAll('details').forEach(d => d.open = false);
+    });
+  }
+  select.addEventListener('change', update);
+  update();
+}
+const policy = document.querySelector('#policy');
+if (policy) {
+  policy.addEventListener('change', () => {
+    for (const row of document.querySelectorAll('#failures tbody tr')) {
+      row.hidden = policy.selectedIndex !== 0 && row.cells[0].textContent !== policy.value;
+    }
+  });
+}
+document.documentElement.classList.add('js');
+</script></body></html>

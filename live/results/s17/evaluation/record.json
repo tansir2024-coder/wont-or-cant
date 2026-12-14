@@ -1,0 +1,35 @@
+{
+  "exp_id": "s17_test",
+  "group": "eval",
+  "seed": 17,
+  "data_version": "data-v1-prelim",
+  "config_path": "manifest.json",
+  "token_budget": null,
+  "actual_tokens": null,
+  "timestamp_utc": "2026-12-14T07:42:46.131652+00:00",
+  "python_version": "3.12.11",
+  "tracker_url": null,
+  "git_commit": "623adcb877",
+  "git_branch": "main",
+  "git_dirty": false,
+  "metrics": {
+    "policies": 11,
+    "prefixes": 4320,
+    "episodes": 5280
+  },
+  "extra": {
+    "split": "test",
+    "backend": "hf",
+    "resamples": 5000,
+    "models": [
+      "direct",
+      "multi",
+      "IS",
+      "RS",
+      "IH",
+      "RH",
+      "MS"
+    ],
+    "run_seed": 17
+  }
+}

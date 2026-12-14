@@ -1,12 +1,12 @@
 {
-  "updated_at_beijing": "2026-12-14 15:40:06 +08:00",
-  "updated_at_utc": "2026-12-14T07:40:06Z",
+  "updated_at_beijing": "2026-12-14 15:48:05 +08:00",
+  "updated_at_utc": "2026-12-14T07:48:05Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
   "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[train:MS] step 485/493 | loss=0.8710",
-  "gpu": "NVIDIA GeForce RTX 4090, 89 %, 14738 MiB, 24564 MiB, 74",
+  "current_stage": "[ood] ood_rewrite zero-shot direct...",
+  "gpu": "NVIDIA GeForce RTX 4090, 93 %, 8654 MiB, 24564 MiB, 73",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
@@ -15,9 +15,252 @@
   },
   "completed_result_files": [
     "live/results/s17/IH/record.json",
+    "live/results/s17/IH/train_stats.json",
     "live/results/s17/IS/record.json",
+    "live/results/s17/IS/train_stats.json",
+    "live/results/s17/MS/record.json",
+    "live/results/s17/MS/train_stats.json",
     "live/results/s17/RH/record.json",
-    "live/results/s17/RS/record.json"
+    "live/results/s17/RH/train_stats.json",
+    "live/results/s17/RS/record.json",
+    "live/results/s17/RS/train_stats.json",
+    "live/results/s17/by_state.csv",
+    "live/results/s17/by_timing_step.csv",
+    "live/results/s17/calibration.csv",
+    "live/results/s17/calibration_bins.csv",
+    "live/results/s17/decomposition.csv",
+    "live/results/s17/evaluation/record.json",
+    "live/results/s17/failures.csv",
+    "live/results/s17/flip_summary.csv",
+    "live/results/s17/ood_terrain/by_state.csv",
+    "live/results/s17/ood_terrain/by_timing_step.csv",
+    "live/results/s17/ood_terrain/calibration.csv",
+    "live/results/s17/ood_terrain/calibration_bins.csv",
+    "live/results/s17/ood_terrain/decomposition.csv",
+    "live/results/s17/ood_terrain/evaluation/record.json",
+    "live/results/s17/ood_terrain/failures.csv",
+    "live/results/s17/ood_terrain/flip_summary.csv",
+    "live/results/s17/ood_terrain/paired.csv",
+    "live/results/s17/ood_terrain/paper/beliefs.pdf",
+    "live/results/s17/ood_terrain/paper/calibration.pdf",
+    "live/results/s17/ood_terrain/paper/decomposition.pdf",
+    "live/results/s17/ood_terrain/paper/effects.pdf",
+    "live/results/s17/ood_terrain/paper/paper.tex",
+    "live/results/s17/ood_terrain/paper/q1_diagnostic.pdf",
+    "live/results/s17/ood_terrain/paper/tables.tex",
+    "live/results/s17/ood_terrain/paper/timing_step.pdf",
+    "live/results/s17/ood_terrain/position_bias.csv",
+    "live/results/s17/ood_terrain/q1_summary.csv",
+    "live/results/s17/ood_terrain/report.html",
+    "live/results/s17/ood_terrain/summary.csv",
+    "live/results/s17/ood_terrain/updates.csv",
+    "live/results/s17/paired.csv",
+    "live/results/s17/paper/beliefs.pdf",
+    "live/results/s17/paper/calibration.pdf",
+    "live/results/s17/paper/decomposition.pdf",
+    "live/results/s17/paper/effects.pdf",
+    "live/results/s17/paper/paper.tex",
+    "live/results/s17/paper/q1_diagnostic.pdf",
+    "live/results/s17/paper/sensitivity.pdf",
+    "live/results/s17/paper/tables.tex",
+    "live/results/s17/paper/timing_step.pdf",
+    "live/results/s17/position_bias.csv",
+    "live/results/s17/q1_summary.csv",
+    "live/results/s17/report.html",
+    "live/results/s17/sensitivity.csv",
+    "live/results/s17/summary.csv",
+    "live/results/s17/updates.csv"
   ],
-  "headline_metrics": {}
+  "headline_metrics": {
+    "s17/ood_terrain": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.4637978896229162",
+          "kl": "1.3298274456348793",
+          "brier": "1.0918772364096816",
+          "update_err": "0.7152851851362002",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "multi",
+          "D": "0.22451275823559194",
+          "kl": "0.5030168281087198",
+          "brier": "0.857847875882315",
+          "update_err": "0.34849088062513706",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IS",
+          "D": "0.2190996612090995",
+          "kl": "1.0012604463839174",
+          "brier": "0.847291157883779",
+          "update_err": "0.25338281869462387",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RS",
+          "D": "0.25058865093306876",
+          "kl": "0.9276314204977416",
+          "brier": "0.8782759147086524",
+          "update_err": "0.21979304008855738",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IH",
+          "D": "0.33326203062878007",
+          "kl": "1.2918037738505492",
+          "brier": "0.9590880602264271",
+          "update_err": "0.29257845728317416",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RH",
+          "D": "0.3024213013127656",
+          "kl": "1.2742579658355586",
+          "brier": "0.9275978996444213",
+          "update_err": "0.31001710120913406",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "MS",
+          "D": "0.251383761057624",
+          "kl": "1.1582797137608594",
+          "brier": "0.8789464823343456",
+          "update_err": "0.2384972419947675",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        }
+      ],
+      "paired_IS": []
+    },
+    "s17": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.5734658153956288",
+          "kl": "1.5046005683551902",
+          "brier": "1.0147241442279413",
+          "update_err": "0.6857658055208252",
+          "cl_success": "0.99375",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162916666666666"
+        },
+        {
+          "policy": "multi",
+          "D": "0.3761930837869935",
+          "kl": "0.8168206111691635",
+          "brier": "0.8236054818089911",
+          "update_err": "0.3532096044367877",
+          "cl_success": "0.9916666666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162083333333334"
+        },
+        {
+          "policy": "IS",
+          "D": "0.01898920516909158",
+          "kl": "0.05256659976938791",
+          "brier": "0.47500024762624427",
+          "update_err": "0.02633345162818252",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9269166666666667"
+        },
+        {
+          "policy": "RS",
+          "D": "0.021405831174737457",
+          "kl": "0.05716166573193789",
+          "brier": "0.47649736128532055",
+          "update_err": "0.01996735589525371",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9269166666666667"
+        },
+        {
+          "policy": "IH",
+          "D": "0.04899288832497518",
+          "kl": "0.1439530889417167",
+          "brier": "0.5047181984996835",
+          "update_err": "0.05456196929515107",
+          "cl_success": "0.9791666666666666",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9161666666666667"
+        },
+        {
+          "policy": "RH",
+          "D": "0.0759266435030736",
+          "kl": "0.20971783902183525",
+          "brier": "0.5365229827132842",
+          "update_err": "0.11125243973724243",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9269166666666667"
+        },
+        {
+          "policy": "MS",
+          "D": "0.01983898676708886",
+          "kl": "0.05461245788460081",
+          "brier": "0.4738578201410106",
+          "update_err": "0.04479599730488214",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9274166666666667"
+        },
+        {
+          "policy": "oracle_ref",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.928125"
+        },
+        {
+          "policy": "always_offer",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9"
+        },
+        {
+          "policy": "ask_first",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9729166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9072916666666667"
+        },
+        {
+          "policy": "goal_only",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9729166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9109166666666666"
+        }
+      ],
+      "paired_IS": []
+    }
+  }
 }
