@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs}
+\setlength{\floatsep}{10pt}
+\begin{document}
+\noindent{\LARGE\bfseries Won't or Can't?}\par\medskip
+\noindent TEST / HF / 120 families\par
+\noindent{\small Data version data-v1-prelim\quad Scoring revision \texttt{623adcb877}}
+\input{tables.tex}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{beliefs.pdf}
+\caption{Mean probability of preferring A before and after cart delivery. A and B denote the preferred box. L and H denote low and high strength.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{effects.pdf}
+\caption{Left minus right, paired by family. Points show mean differences. Lines show 95\% percentile intervals from 5,000 bootstrap draws (seed 17).}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{q1_diagnostic.pdf}
+\caption{Family-level 95\% bootstrap intervals for signed excess preference for B ($B_{\mathrm{ex}}$) and low-strength shortfall ($L_{\mathrm{sf}}$) on step-2 no-cart AL prefixes starting nearer B.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{timing_step.pdf}
+\caption{Family-macro joint squared error $D$ across none, start, and delayed cart timing schedules from step 1 to step 3.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{calibration.pdf}
+\caption{Left: top-1 reliability diagram with ECE. Right: mean predictive entropy compared against exact reference posterior entropy $H(q_{\mathrm{ref}})$.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{sensitivity.pdf}
+\caption{Closed-loop net utility across swept offer-cart and ask costs evaluating robustness of joint-inference gains.}
+\end{figure}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{decomposition.pdf}
+\caption{Left: exact decomposition of joint KL into goal marginal error plus conditional capability coupling error. Right: predicted goal-capability mutual information $I_p(G;C)$ against exact reference $I_q(G;C)$.}
+\end{figure}
+\end{document}
