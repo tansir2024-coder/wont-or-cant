@@ -1,0 +1,38 @@
+============================================================
+[START] Locked Final Experiment Suite @ 2026-12-14 07:18:28 UTC
+Git HEAD: 623adcb (release-v1-final)
+NVIDIA GeForce RTX 4090, 24564 MiB
+============================================================
+[STEP 0] Dataset already built at /root/wont-or-cant/data/data-v1-prelim
+============================================================
+[SUITE A] Running 5-group test (120 families, 800k tokens) seed=17 @ 07:18:28 UT
+C
+============================================================
+[run] Zero-shot inference: direct (hf)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights: 100%|███████████████████████| 398/398 [00:22<00:00, 17.75it/s]
+Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1233.05it/s]
+Reconstruction complete: |                        |  0.00B /  0.00B
+Download complete:                                         |  0.00B
+Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1416.24it/s]
+Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1338.38it/s]
+Download complete:                                         |  0.00B
+Reconstruction complete: |                        |  0.00B /  0.00B
+Download complete:                                         |  0.00B
+Reconstruction complete: |                        |  0.00B /  0.00B
+
+
+[run] Zero-shot inference: multi (hf)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   5%|█▏                     | 20/398 [00:00<00:01, 199.62it/s]
+Loading weights:  16%|███▋                   | 64/398 [00:00<00:00, 338.98it/s]
+Loading weights:  27%|██████                | 109/398 [00:00<00:00, 385.86it/s]
+Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 415.30it/s]
+Loading weights:  50%|███████████           | 200/398 [00:00<00:00, 415.28it/s]
+Loading weights:  62%|█████████████▌        | 246/398 [00:00<00:00, 423.42it/s]
+Loading weights:  73%|████████████████      | 290/398 [00:00<00:00, 416.75it/s]
+Loading weights:  84%|██████████████████▌   | 335/398 [00:00<00:00, 424.99it/s]
+Loading weights:  95%|████████████████████▉ | 379/398 [00:00<00:00, 429.34it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 415.57it/s]
+
