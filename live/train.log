@@ -1,395 +1,583 @@
-[train:IS] step 315/978 | loss=0.9458
-[train:IS] step 320/978 | loss=0.9435
-[train:IS] step 325/978 | loss=0.9418
-[train:IS] step 330/978 | loss=0.9403
-[train:IS] step 335/978 | loss=0.9382
-[train:IS] step 340/978 | loss=0.9334
-[train:IS] step 345/978 | loss=0.9333
-[train:IS] step 350/978 | loss=0.9320
-[train:IS] step 355/978 | loss=0.9292
-[train:IS] step 360/978 | loss=0.9266
-[train:IS] step 365/978 | loss=0.9231
-[train:IS] step 370/978 | loss=0.9208
-[train:IS] step 375/978 | loss=0.9190
-[train:IS] step 380/978 | loss=0.9187
-[train:IS] step 385/978 | loss=0.9169
-[train:IS] step 390/978 | loss=0.9154
-[train:IS] step 395/978 | loss=0.9139
-[train:IS] step 400/978 | loss=0.9134
-[train:IS] step 405/978 | loss=0.9125
-[train:IS] step 410/978 | loss=0.9096
-[train:IS] step 415/978 | loss=0.9082
-[train:IS] step 420/978 | loss=0.9055
-[train:IS] step 425/978 | loss=0.9026
-[train:IS] step 430/978 | loss=0.9015
-[train:IS] step 435/978 | loss=0.9014
-[train:IS] step 440/978 | loss=0.9007
-[train:IS] step 445/978 | loss=0.8996
-[train:IS] step 450/978 | loss=0.8978
-[train:IS] step 455/978 | loss=0.8959
-[train:IS] step 460/978 | loss=0.8958
-[train:IS] step 465/978 | loss=0.8939
-[train:IS] step 470/978 | loss=0.8920
-[train:IS] step 475/978 | loss=0.8909
-[train:IS] step 480/978 | loss=0.8909
-[train:IS] step 485/978 | loss=0.8900
-[train:IS] step 490/978 | loss=0.8890
-[train:IS] step 495/978 | loss=0.8869
-[train:IS] step 500/978 | loss=0.8863
-[train:IS] step 505/978 | loss=0.8852
-[train:IS] step 510/978 | loss=0.8835
-[train:IS] step 515/978 | loss=0.8806
-[train:IS] step 520/978 | loss=0.8790
-[train:IS] step 525/978 | loss=0.8768
-[train:IS] step 530/978 | loss=0.8753
-[train:IS] step 535/978 | loss=0.8739
-[train:IS] step 540/978 | loss=0.8733
-[train:IS] step 545/978 | loss=0.8725
-[train:IS] step 550/978 | loss=0.8711
-[train:IS] step 555/978 | loss=0.8687
-[train:IS] step 560/978 | loss=0.8683
-[train:IS] step 565/978 | loss=0.8668
-[train:IS] step 570/978 | loss=0.8668
-[train:IS] step 575/978 | loss=0.8652
-[train:IS] step 580/978 | loss=0.8641
-[train:IS] step 585/978 | loss=0.8640
-[train:IS] step 590/978 | loss=0.8626
-[train:IS] step 595/978 | loss=0.8614
-[train:IS] step 600/978 | loss=0.8595
-[train:IS] step 605/978 | loss=0.8587
-[train:IS] step 610/978 | loss=0.8566
-[train:IS] step 615/978 | loss=0.8554
-[train:IS] step 620/978 | loss=0.8544
-[train:IS] step 625/978 | loss=0.8538
-[train:IS] step 630/978 | loss=0.8529
-[train:IS] step 635/978 | loss=0.8524
-[train:IS] step 640/978 | loss=0.8526
-[train:IS] step 645/978 | loss=0.8516
-[train:IS] step 650/978 | loss=0.8518
-[train:IS] step 655/978 | loss=0.8515
-[train:IS] step 660/978 | loss=0.8507
-[train:IS] step 665/978 | loss=0.8496
-[train:IS] step 670/978 | loss=0.8486
-[train:IS] step 675/978 | loss=0.8476
-[train:IS] step 680/978 | loss=0.8466
-[train:IS] step 685/978 | loss=0.8458
-[train:IS] step 690/978 | loss=0.8456
-[train:IS] step 695/978 | loss=0.8450
-[train:IS] step 700/978 | loss=0.8438
-[train:IS] step 705/978 | loss=0.8428
-[train:IS] step 710/978 | loss=0.8425
-[train:IS] step 715/978 | loss=0.8425
-[train:IS] step 720/978 | loss=0.8408
-[train:IS] step 725/978 | loss=0.8408
-[train:IS] step 730/978 | loss=0.8403
-[train:IS] step 735/978 | loss=0.8398
-[train:IS] step 740/978 | loss=0.8393
-[train:IS] step 745/978 | loss=0.8390
-[train:IS] step 750/978 | loss=0.8386
-[train:IS] step 755/978 | loss=0.8378
-[train:IS] step 760/978 | loss=0.8379
-[train:IS] step 765/978 | loss=0.8379
-[train:IS] step 770/978 | loss=0.8372
-[train:IS] step 775/978 | loss=0.8369
-[train:IS] step 780/978 | loss=0.8364
-[train:IS] step 785/978 | loss=0.8361
-[train:IS] step 790/978 | loss=0.8362
-[train:IS] step 795/978 | loss=0.8357
-[train:IS] step 800/978 | loss=0.8355
-[train:IS] step 805/978 | loss=0.8350
-[train:IS] step 810/978 | loss=0.8347
-[train:IS] step 815/978 | loss=0.8335
-[train:IS] step 820/978 | loss=0.8333
-[train:IS] step 825/978 | loss=0.8334
-[train:IS] step 830/978 | loss=0.8332
-[train:IS] step 835/978 | loss=0.8321
-[train:IS] step 840/978 | loss=0.8319
-[train:IS] step 845/978 | loss=0.8318
-[train:IS] step 850/978 | loss=0.8311
-[train:IS] step 855/978 | loss=0.8311
-[train:IS] step 860/978 | loss=0.8305
-[train:IS] step 865/978 | loss=0.8302
-[train:IS] step 870/978 | loss=0.8301
-[train:IS] step 875/978 | loss=0.8297
-[train:IS] step 880/978 | loss=0.8295
-[train:IS] step 885/978 | loss=0.8289
-[train:IS] step 890/978 | loss=0.8281
-[train:IS] step 895/978 | loss=0.8280
-[train:IS] step 900/978 | loss=0.8275
-[train:IS] step 905/978 | loss=0.8274
-[train:IS] step 910/978 | loss=0.8268
-[train:IS] step 915/978 | loss=0.8263
-[train:IS] step 920/978 | loss=0.8256
-[train:IS] step 925/978 | loss=0.8246
-[train:IS] step 930/978 | loss=0.8245
-[train:IS] step 935/978 | loss=0.8240
-[train:IS] step 940/978 | loss=0.8237
-[train:IS] step 945/978 | loss=0.8234
-[train:IS] step 950/978 | loss=0.8227
-[train:IS] step 955/978 | loss=0.8223
-[train:IS] step 960/978 | loss=0.8213
-[train:IS] step 965/978 | loss=0.8211
-[train:IS] step 970/978 | loss=0.8211
-[train:IS] step 975/978 | loss=0.8207
-[train:IS] step 978/978 | loss=0.8200
-[run] Evaluating LoRA group: IS
 
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 48.34it/s]
-Loading weights:   9%|██                     | 36/398 [00:00<00:01, 195.25it/s]
-Loading weights:  15%|███▍                   | 60/398 [00:00<00:01, 212.08it/s]
-Loading weights:  23%|█████▏                 | 90/398 [00:00<00:01, 245.12it/s]
-Loading weights:  31%|██████▊               | 123/398 [00:00<00:01, 270.65it/s]
-Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 289.67it/s]
-Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 297.99it/s]
-Loading weights:  58%|████████████▋         | 229/398 [00:00<00:00, 314.64it/s]
-Loading weights:  67%|██████████████▊       | 267/398 [00:00<00:00, 314.01it/s]
-Loading weights:  77%|████████████████▉     | 306/398 [00:01<00:00, 334.14it/s]
-Loading weights:  85%|██████████████████▊   | 340/398 [00:01<00:00, 324.12it/s]
-Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 333.48it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 298.05it/s]
-[run] Training LoRA group: RS
-[train:RS] Selected 7962/8640 samples | tokens=1599924/1600000 (gap=76)
 
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   2%|▌                        | 9/398 [00:00<00:04, 89.57it/s]
-Loading weights:  11%|██▍                    | 42/398 [00:00<00:01, 230.39it/s]
-Loading weights:  18%|████▏                  | 73/398 [00:00<00:01, 265.93it/s]
-Loading weights:  26%|█████▋                | 104/398 [00:00<00:01, 276.58it/s]
-Loading weights:  34%|███████▌              | 136/398 [00:00<00:00, 286.50it/s]
-Loading weights:  42%|█████████▎            | 168/398 [00:00<00:00, 290.66it/s]
-Loading weights:  50%|██████████▉           | 198/398 [00:00<00:00, 293.41it/s]
-Loading weights:  57%|████████████▌         | 228/398 [00:00<00:00, 290.45it/s]
-Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 280.97it/s]
-Loading weights:  72%|███████████████▉      | 288/398 [00:01<00:00, 280.66it/s]
-Loading weights:  80%|█████████████████▋    | 319/398 [00:01<00:00, 287.04it/s]
-Loading weights:  87%|███████████████████▏  | 348/398 [00:01<00:00, 282.97it/s]
-Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 283.01it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 277.70it/s]
-[train:RS] step 5/996 | loss=2.0600
-[train:RS] step 10/996 | loss=1.9397
-[train:RS] step 15/996 | loss=1.7760
-[train:RS] step 20/996 | loss=1.6818
-[train:RS] step 25/996 | loss=1.6208
-[train:RS] step 30/996 | loss=1.5815
-[train:RS] step 35/996 | loss=1.5511
-[train:RS] step 40/996 | loss=1.5277
-[train:RS] step 45/996 | loss=1.4928
-[train:RS] step 50/996 | loss=1.4718
-[train:RS] step 55/996 | loss=1.4361
-[train:RS] step 60/996 | loss=1.4447
-[train:RS] step 65/996 | loss=1.4366
-[train:RS] step 70/996 | loss=1.4146
-[train:RS] step 75/996 | loss=1.3993
-[train:RS] step 80/996 | loss=1.3687
-[train:RS] step 85/996 | loss=1.3472
-[train:RS] step 90/996 | loss=1.3280
-[train:RS] step 95/996 | loss=1.3084
-[train:RS] step 100/996 | loss=1.2932
-[train:RS] step 105/996 | loss=1.2777
-[train:RS] step 110/996 | loss=1.2556
-[train:RS] step 115/996 | loss=1.2398
-[train:RS] step 120/996 | loss=1.2253
-[train:RS] step 125/996 | loss=1.2104
-[train:RS] step 130/996 | loss=1.2001
-[train:RS] step 135/996 | loss=1.1883
-[train:RS] step 140/996 | loss=1.1772
-[train:RS] step 145/996 | loss=1.1678
-[train:RS] step 150/996 | loss=1.1629
-[train:RS] step 155/996 | loss=1.1525
-[train:RS] step 160/996 | loss=1.1504
-[train:RS] step 165/996 | loss=1.1450
-[train:RS] step 170/996 | loss=1.1415
-[train:RS] step 175/996 | loss=1.1351
-[train:RS] step 180/996 | loss=1.1296
-[train:RS] step 185/996 | loss=1.1239
-[train:RS] step 190/996 | loss=1.1172
-[train:RS] step 195/996 | loss=1.1100
-[train:RS] step 200/996 | loss=1.1041
-[train:RS] step 205/996 | loss=1.1023
-[train:RS] step 210/996 | loss=1.0987
-[train:RS] step 215/996 | loss=1.0965
-[train:RS] step 220/996 | loss=1.0895
-[train:RS] step 225/996 | loss=1.0823
-[train:RS] step 230/996 | loss=1.0774
-[train:RS] step 235/996 | loss=1.0716
-[train:RS] step 240/996 | loss=1.0687
-[train:RS] step 245/996 | loss=1.0628
-[train:RS] step 250/996 | loss=1.0597
-[train:RS] step 255/996 | loss=1.0568
-[train:RS] step 260/996 | loss=1.0560
-[train:RS] step 265/996 | loss=1.0507
-[train:RS] step 270/996 | loss=1.0469
-[train:RS] step 275/996 | loss=1.0416
-[train:RS] step 280/996 | loss=1.0369
-[train:RS] step 285/996 | loss=1.0371
-[train:RS] step 290/996 | loss=1.0346
-[train:RS] step 295/996 | loss=1.0309
-[train:RS] step 300/996 | loss=1.0293
-[train:RS] step 305/996 | loss=1.0286
-[train:RS] step 310/996 | loss=1.0280
-[train:RS] step 315/996 | loss=1.0249
-[train:RS] step 320/996 | loss=1.0226
-[train:RS] step 325/996 | loss=1.0194
-[train:RS] step 330/996 | loss=1.0157
-[train:RS] step 335/996 | loss=1.0111
-[train:RS] step 340/996 | loss=1.0117
-[train:RS] step 345/996 | loss=1.0105
-[train:RS] step 350/996 | loss=1.0091
-[train:RS] step 355/996 | loss=1.0069
-[train:RS] step 360/996 | loss=1.0045
-[train:RS] step 365/996 | loss=1.0013
-[train:RS] step 370/996 | loss=0.9991
-[train:RS] step 375/996 | loss=0.9968
-[train:RS] step 380/996 | loss=0.9955
-[train:RS] step 385/996 | loss=0.9919
-[train:RS] step 390/996 | loss=0.9916
-[train:RS] step 395/996 | loss=0.9908
-[train:RS] step 400/996 | loss=0.9907
-[train:RS] step 405/996 | loss=0.9888
-[train:RS] step 410/996 | loss=0.9872
-[train:RS] step 415/996 | loss=0.9864
-[train:RS] step 420/996 | loss=0.9834
-[train:RS] step 425/996 | loss=0.9830
-[train:RS] step 430/996 | loss=0.9807
-[train:RS] step 435/996 | loss=0.9785
-[train:RS] step 440/996 | loss=0.9776
-[train:RS] step 445/996 | loss=0.9749
-[train:RS] step 450/996 | loss=0.9736
-[train:RS] step 455/996 | loss=0.9710
-[train:RS] step 460/996 | loss=0.9704
-[train:RS] step 465/996 | loss=0.9697
-[train:RS] step 470/996 | loss=0.9689
-[train:RS] step 475/996 | loss=0.9694
-[train:RS] step 480/996 | loss=0.9689
-[train:RS] step 485/996 | loss=0.9665
-[train:RS] step 490/996 | loss=0.9646
-[train:RS] step 495/996 | loss=0.9625
-[train:RS] step 500/996 | loss=0.9620
-[train:RS] step 505/996 | loss=0.9602
-[train:RS] step 510/996 | loss=0.9594
-[train:RS] step 515/996 | loss=0.9573
-[train:RS] step 520/996 | loss=0.9568
-[train:RS] step 525/996 | loss=0.9557
-[train:RS] step 530/996 | loss=0.9552
-[train:RS] step 535/996 | loss=0.9542
-[train:RS] step 540/996 | loss=0.9539
-[train:RS] step 545/996 | loss=0.9538
-[train:RS] step 550/996 | loss=0.9530
-[train:RS] step 555/996 | loss=0.9513
-[train:RS] step 560/996 | loss=0.9501
-[train:RS] step 565/996 | loss=0.9492
-[train:RS] step 570/996 | loss=0.9486
-[train:RS] step 575/996 | loss=0.9482
-[train:RS] step 580/996 | loss=0.9463
-[train:RS] step 585/996 | loss=0.9450
-[train:RS] step 590/996 | loss=0.9437
-[train:RS] step 595/996 | loss=0.9435
-[train:RS] step 600/996 | loss=0.9415
-[train:RS] step 605/996 | loss=0.9401
-[train:RS] step 610/996 | loss=0.9399
-[train:RS] step 615/996 | loss=0.9389
-[train:RS] step 620/996 | loss=0.9381
-[train:RS] step 625/996 | loss=0.9369
-[train:RS] step 630/996 | loss=0.9372
-[train:RS] step 635/996 | loss=0.9357
-[train:RS] step 640/996 | loss=0.9347
-[train:RS] step 645/996 | loss=0.9339
-[train:RS] step 650/996 | loss=0.9319
-[train:RS] step 655/996 | loss=0.9303
-[train:RS] step 660/996 | loss=0.9291
-[train:RS] step 665/996 | loss=0.9283
-[train:RS] step 670/996 | loss=0.9273
-[train:RS] step 675/996 | loss=0.9268
-[train:RS] step 680/996 | loss=0.9262
-[train:RS] step 685/996 | loss=0.9260
-[train:RS] step 690/996 | loss=0.9259
-[train:RS] step 695/996 | loss=0.9251
-[train:RS] step 700/996 | loss=0.9236
-[train:RS] step 705/996 | loss=0.9225
-[train:RS] step 710/996 | loss=0.9223
-[train:RS] step 715/996 | loss=0.9206
-[train:RS] step 720/996 | loss=0.9196
-[train:RS] step 725/996 | loss=0.9196
-[train:RS] step 730/996 | loss=0.9191
-[train:RS] step 735/996 | loss=0.9186
-[train:RS] step 740/996 | loss=0.9175
-[train:RS] step 745/996 | loss=0.9166
-[train:RS] step 750/996 | loss=0.9156
-[train:RS] step 755/996 | loss=0.9153
-[train:RS] step 760/996 | loss=0.9145
-[train:RS] step 765/996 | loss=0.9141
-[train:RS] step 770/996 | loss=0.9139
-[train:RS] step 775/996 | loss=0.9137
-[train:RS] step 780/996 | loss=0.9124
-[train:RS] step 785/996 | loss=0.9113
-[train:RS] step 790/996 | loss=0.9104
-[train:RS] step 795/996 | loss=0.9105
-[train:RS] step 800/996 | loss=0.9095
-[train:RS] step 805/996 | loss=0.9096
-[train:RS] step 810/996 | loss=0.9093
-[train:RS] step 815/996 | loss=0.9093
-[train:RS] step 820/996 | loss=0.9089
-[train:RS] step 825/996 | loss=0.9081
-[train:RS] step 830/996 | loss=0.9075
-[train:RS] step 835/996 | loss=0.9070
-[train:RS] step 840/996 | loss=0.9060
-[train:RS] step 845/996 | loss=0.9054
-[train:RS] step 850/996 | loss=0.9053
-[train:RS] step 855/996 | loss=0.9048
-[train:RS] step 860/996 | loss=0.9039
-[train:RS] step 865/996 | loss=0.9031
-[train:RS] step 870/996 | loss=0.9031
-[train:RS] step 875/996 | loss=0.9031
-[train:RS] step 880/996 | loss=0.9025
-[train:RS] step 885/996 | loss=0.9024
-[train:RS] step 890/996 | loss=0.9022
-[train:RS] step 895/996 | loss=0.9018
-[train:RS] step 900/996 | loss=0.9013
-[train:RS] step 905/996 | loss=0.9009
-[train:RS] step 910/996 | loss=0.9005
-[train:RS] step 915/996 | loss=0.8998
-[train:RS] step 920/996 | loss=0.8989
-[train:RS] step 925/996 | loss=0.8985
-[train:RS] step 930/996 | loss=0.8975
-[train:RS] step 935/996 | loss=0.8973
-[train:RS] step 940/996 | loss=0.8969
-[train:RS] step 945/996 | loss=0.8957
-[train:RS] step 950/996 | loss=0.8958
-[train:RS] step 955/996 | loss=0.8952
-[train:RS] step 960/996 | loss=0.8949
-[train:RS] step 965/996 | loss=0.8943
-[train:RS] step 970/996 | loss=0.8943
-[train:RS] step 975/996 | loss=0.8940
-[train:RS] step 980/996 | loss=0.8940
-[train:RS] step 985/996 | loss=0.8938
-[train:RS] step 990/996 | loss=0.8935
-[train:RS] step 995/996 | loss=0.8932
-[train:RS] step 996/996 | loss=0.8930
-[run] Evaluating LoRA group: RS
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:46<05:20, 2.42MB/s]
 
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   2%|▌                        | 8/398 [00:00<00:04, 79.84it/s]
-Loading weights:   9%|██▏                    | 37/398 [00:00<00:01, 200.77it/s]
-Loading weights:  17%|███▉                   | 69/398 [00:00<00:01, 249.16it/s]
-Loading weights:  25%|█████▋                 | 99/398 [00:00<00:01, 265.12it/s]
-Loading weights:  33%|███████▎              | 132/398 [00:00<00:00, 286.11it/s]
-Loading weights:  40%|████████▉             | 161/398 [00:00<00:00, 286.96it/s]
-Loading weights:  48%|██████████▌           | 191/398 [00:00<00:00, 281.88it/s]
-Loading weights:  56%|████████████▍         | 224/398 [00:00<00:00, 292.95it/s]
-Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 306.18it/s]
-Loading weights:  73%|████████████████      | 291/398 [00:01<00:00, 311.57it/s]
-Loading weights:  81%|█████████████████▉    | 324/398 [00:01<00:00, 313.93it/s]
-Loading weights:  90%|███████████████████▋  | 357/398 [00:01<00:00, 313.63it/s]
-Loading weights:  99%|█████████████████████▉| 396/398 [00:01<00:00, 332.04it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 296.07it/s]
-[closed-loop:direct      ] success=0.994 wrong=0.000 net=0.916
-[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
-[closed-loop:IS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:RS          ] success=1.000 wrong=0.000 net=0.927
-[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
-[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
-[closed-loop:ask_first   ] success=0.973 wrong=0.000 net=0.907
-[closed-loop:goal_only   ] success=0.973 wrong=0.000 net=0.911
-[done] All episodes saved to /root/runs/final_v1/scale_1600000_s42/episodes.csv
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:46<03:35, 7.92MB/s]
 
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:46<05:19, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:46<03:39, 7.78MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:46<05:19, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:47<03:41, 7.70MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:46<05:28, 2.36MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:47<03:33, 7.97MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:24, 2.39MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:47<03:41, 7.71MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:15, 2.45MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:17, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:47<03:40, 7.72MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:19, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.26G/3.97G [03:47<03:40, 7.73MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:16, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:47<03:32, 8.02MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:18, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:47<03:38, 7.77MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:18, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:47<03:33, 7.95MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:17, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:47<03:38, 7.79MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:17, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:47<03:39, 7.74MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:47<05:26, 2.36MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:39, 7.73MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:16, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:38, 7.76MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:18, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:36, 7.83MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:31, 8.03MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:35, 7.87MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:37, 7.80MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:18, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.27G/3.97G [03:48<03:40, 7.67MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:48<03:38, 7.74MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:48<03:37, 7.79MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:48<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:29, 8.06MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:49<05:18, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:36, 7.79MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.43G/2.20G [03:49<05:18, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:37, 7.77MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:16, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:31, 7.99MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:16, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:37, 7.76MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  57%|█▋ | 2.28G/3.97G [03:49<03:38, 7.73MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:17, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.28G/3.97G [03:49<03:36, 7.77MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:20, 2.39MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.28G/3.97G [03:49<03:38, 7.71MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:19, 2.40MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.28G/3.97G [03:49<03:31, 7.98MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:16, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.28G/3.97G [03:49<03:30, 7.98MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:49<05:15, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:30, 7.99MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:16, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:33, 7.89MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:16, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:32, 7.90MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:17, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:33, 7.89MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:15, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:33, 7.86MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:15, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:34, 7.84MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:22, 2.37MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:35, 7.80MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:13, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:33, 7.84MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:14, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:50<03:34, 7.83MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:15, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:51<03:34, 7.81MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:50<05:21, 2.37MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:51<03:34, 7.82MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:13, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.29G/3.97G [03:51<03:32, 7.88MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:13, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:38, 7.67MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:14, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:33, 7.85MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:24, 2.35MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:32, 7.87MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:12, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:38, 7.65MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:12, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:38, 7.64MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:13, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:35, 7.73MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:14, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:51<03:35, 7.75MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:51<05:23, 2.36MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:52<03:34, 7.77MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:52<05:11, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:52<03:33, 7.80MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:52<05:11, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:52<03:27, 8.04MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:52<05:12, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:52<03:34, 7.75MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:52<05:13, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.30G/3.97G [03:52<03:29, 7.94MB/s]
+
+
+model-00002-of-00002.safetensors:  65%|█▉ | 1.44G/2.20G [03:52<05:16, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:52<03:30, 7.92MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:52<05:13, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:52<03:30, 7.91MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:52<05:23, 2.35MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:52<03:29, 7.94MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:52<05:12, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:52<03:31, 7.86MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:52<05:16, 2.40MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:52<03:33, 7.79MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:52<05:09, 2.45MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:34, 7.73MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:53<05:12, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:34, 7.72MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:53<05:17, 2.39MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:30, 7.89MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.44G/2.20G [03:53<05:19, 2.37MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:29, 7.93MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:09, 2.45MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:35, 7.67MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:10, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:28, 7.94MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:09, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:29, 7.90MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:19, 2.37MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▋ | 2.31G/3.97G [03:53<03:32, 7.77MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:10, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:53<03:37, 7.60MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:53<05:13, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:34, 7.70MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:11, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:26, 7.99MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:10, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:34, 7.71MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:10, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:28, 7.91MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:13, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:29, 7.87MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:12, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:28, 7.92MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:15, 2.39MB/s]
+
+model-00001-of-00002.safetensors:  58%|█▊ | 2.32G/3.97G [03:54<03:28, 7.90MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:10, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.32G/3.97G [03:54<03:32, 7.76MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:21, 2.35MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.32G/3.97G [03:54<03:27, 7.92MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:07, 2.45MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.32G/3.97G [03:54<03:30, 7.81MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:54<05:09, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.32G/3.97G [03:55<03:30, 7.82MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:17, 2.38MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:29, 7.84MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:13, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:28, 7.88MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:08, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:29, 7.83MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:16, 2.38MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:29, 7.84MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:07, 2.45MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:29, 7.84MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:26, 2.30MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:30, 7.80MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:12, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:30, 7.79MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:02, 2.48MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:28, 7.85MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:55<03:28, 7.85MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:55<05:05, 2.46MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:56<03:28, 7.86MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:06, 2.46MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:56<03:34, 7.62MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:07, 2.44MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.33G/3.97G [03:56<03:28, 7.85MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:07, 2.44MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:09, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:32, 7.69MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:25, 7.93MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:10, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:27, 7.86MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:11, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:26, 7.89MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:14, 2.38MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:27, 7.85MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:09, 2.42MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:09, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:56<03:34, 7.59MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:56<05:08, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:26, 7.87MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:57<05:08, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:26, 7.90MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:57<05:08, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:32, 7.64MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:57<05:09, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:25, 7.93MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.45G/2.20G [03:57<05:08, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:24, 7.94MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:09, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:28, 7.80MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:09, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.34G/3.97G [03:57<03:34, 7.57MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:09, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:57<03:25, 7.92MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:09, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:57<03:23, 7.95MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:08, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:57<03:32, 7.64MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:57<05:09, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:31, 7.67MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:08, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:23, 7.97MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:08, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:26, 7.86MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:09, 2.41MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:23, 7.95MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:08, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:25, 7.88MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:13, 2.38MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:26, 7.82MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:07, 2.42MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:26, 7.82MB/s]
+
+
+model-00002-of-00002.safetensors:  66%|█▉ | 1.46G/2.20G [03:58<05:06, 2.43MB/s]
+
+model-00001-of-00002.safetensors:  59%|█▊ | 2.35G/3.97G [03:58<03:31, 7.63MB/s]

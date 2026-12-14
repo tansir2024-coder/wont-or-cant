@@ -1,0 +1,16 @@
+{
+  "group": "RS",
+  "seed": 42,
+  "token_budget": 1600000,
+  "actual_tokens": 1599924,
+  "budget_gap": 76,
+  "num_samples": 7962,
+  "trainable_params": 23592960,
+  "total_params": 4046061056,
+  "final_avg_loss": 0.8930426178674576,
+  "elapsed_sec": 438.8470705190002,
+  "tokens_per_sec": 3645.7438307788134,
+  "tail_avg_snapshots": 299,
+  "lora_plus_lr_ratio": 4.0,
+  "tracker_url": null
+}

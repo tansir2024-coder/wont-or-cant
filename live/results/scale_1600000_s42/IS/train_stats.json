@@ -1,0 +1,16 @@
+{
+  "group": "IS",
+  "seed": 42,
+  "token_budget": 1600000,
+  "actual_tokens": 1599962,
+  "budget_gap": 38,
+  "num_samples": 7823,
+  "trainable_params": 23592960,
+  "total_params": 4046061056,
+  "final_avg_loss": 0.8200072657979314,
+  "elapsed_sec": 427.5052059720001,
+  "tokens_per_sec": 3742.555593825426,
+  "tail_avg_snapshots": 294,
+  "lora_plus_lr_ratio": 4.0,
+  "tracker_url": null
+}
