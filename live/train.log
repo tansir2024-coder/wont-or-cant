@@ -1,244 +1,3 @@
-============================================================
-[START] Locked Final Experiment Suite @ 2026-12-14 07:18:28 UTC
-Git HEAD: 623adcb (release-v1-final)
-NVIDIA GeForce RTX 4090, 24564 MiB
-============================================================
-[STEP 0] Dataset already built at /root/wont-or-cant/data/data-v1-prelim
-============================================================
-[SUITE A] Running 5-group test (120 families, 800k tokens) seed=17 @ 07:18:28 UT
-C
-============================================================
-[run] Zero-shot inference: direct (hf)
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights: 100%|███████████████████████| 398/398 [00:22<00:00, 17.75it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1233.05it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B
-Download complete:                                         |  0.00B
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1416.24it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1338.38it/s]
-Download complete:                                         |  0.00B
-Reconstruction complete: |                        |  0.00B /  0.00B
-Download complete:                                         |  0.00B
-Reconstruction complete: |                        |  0.00B /  0.00B
-
-
-[run] Zero-shot inference: multi (hf)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   5%|█▏                     | 20/398 [00:00<00:01, 199.62it/s]
-Loading weights:  16%|███▋                   | 64/398 [00:00<00:00, 338.98it/s]
-Loading weights:  27%|██████                | 109/398 [00:00<00:00, 385.86it/s]
-Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 415.30it/s]
-Loading weights:  50%|███████████           | 200/398 [00:00<00:00, 415.28it/s]
-Loading weights:  62%|█████████████▌        | 246/398 [00:00<00:00, 423.42it/s]
-Loading weights:  73%|████████████████      | 290/398 [00:00<00:00, 416.75it/s]
-Loading weights:  84%|██████████████████▌   | 335/398 [00:00<00:00, 424.99it/s]
-Loading weights:  95%|████████████████████▉ | 379/398 [00:00<00:00, 429.34it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 415.57it/s]
-[run] Training LoRA group: IS
-[train:IS] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▊                      | 15/398 [00:00<00:02, 144.04it/s]
-Loading weights:  13%|███                    | 53/398 [00:00<00:01, 280.18it/s]
-Loading weights:  21%|████▋                  | 82/398 [00:00<00:01, 263.95it/s]
-Loading weights:  32%|██████▉               | 126/398 [00:00<00:00, 324.89it/s]
-Loading weights:  43%|█████████▌            | 172/398 [00:00<00:00, 371.22it/s]
-Loading weights:  55%|███████████▉          | 217/398 [00:00<00:00, 383.14it/s]
-Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 415.40it/s]
-Loading weights:  78%|█████████████████▏    | 312/398 [00:00<00:00, 422.76it/s]
-Loading weights:  89%|███████████████████▋  | 356/398 [00:00<00:00, 423.90it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 380.44it/s]
-[train:IS] step 5/489 | loss=1.8506
-[train:IS] step 10/489 | loss=1.7161
-[train:IS] step 15/489 | loss=1.6171
-[train:IS] step 20/489 | loss=1.5517
-[train:IS] step 25/489 | loss=1.5173
-[train:IS] step 30/489 | loss=1.4961
-[train:IS] step 35/489 | loss=1.4784
-[train:IS] step 40/489 | loss=1.4600
-[train:IS] step 45/489 | loss=1.4327
-[train:IS] step 50/489 | loss=1.4121
-[train:IS] step 55/489 | loss=1.3946
-[train:IS] step 60/489 | loss=1.3714
-[train:IS] step 65/489 | loss=1.3513
-[train:IS] step 70/489 | loss=1.3260
-[train:IS] step 75/489 | loss=1.3063
-[train:IS] step 80/489 | loss=1.2867
-[train:IS] step 85/489 | loss=1.2645
-[train:IS] step 90/489 | loss=1.2519
-[train:IS] step 95/489 | loss=1.2326
-[train:IS] step 100/489 | loss=1.2109
-[train:IS] step 105/489 | loss=1.1980
-[train:IS] step 110/489 | loss=1.1880
-[train:IS] step 115/489 | loss=1.1787
-[train:IS] step 120/489 | loss=1.1743
-[train:IS] step 125/489 | loss=1.1626
-[train:IS] step 130/489 | loss=1.1500
-[train:IS] step 135/489 | loss=1.1319
-[train:IS] step 140/489 | loss=1.1259
-[train:IS] step 145/489 | loss=1.1160
-[train:IS] step 150/489 | loss=1.1037
-[train:IS] step 155/489 | loss=1.0932
-[train:IS] step 160/489 | loss=1.0826
-[train:IS] step 165/489 | loss=1.0761
-[train:IS] step 170/489 | loss=1.0648
-[train:IS] step 175/489 | loss=1.0540
-[train:IS] step 180/489 | loss=1.0500
-[train:IS] step 185/489 | loss=1.0457
-[train:IS] step 190/489 | loss=1.0353
-[train:IS] step 195/489 | loss=1.0314
-[train:IS] step 200/489 | loss=1.0328
-[train:IS] step 205/489 | loss=1.0265
-[train:IS] step 210/489 | loss=1.0212
-[train:IS] step 215/489 | loss=1.0149
-[train:IS] step 220/489 | loss=1.0095
-[train:IS] step 225/489 | loss=1.0028
-[train:IS] step 230/489 | loss=1.0007
-[train:IS] step 235/489 | loss=0.9982
-[train:IS] step 240/489 | loss=0.9932
-[train:IS] step 245/489 | loss=0.9879
-[train:IS] step 250/489 | loss=0.9849
-[train:IS] step 255/489 | loss=0.9794
-[train:IS] step 260/489 | loss=0.9748
-[train:IS] step 265/489 | loss=0.9714
-[train:IS] step 270/489 | loss=0.9674
-[train:IS] step 275/489 | loss=0.9636
-[train:IS] step 280/489 | loss=0.9631
-[train:IS] step 285/489 | loss=0.9592
-[train:IS] step 290/489 | loss=0.9604
-[train:IS] step 295/489 | loss=0.9560
-[train:IS] step 300/489 | loss=0.9508
-[train:IS] step 305/489 | loss=0.9483
-[train:IS] step 310/489 | loss=0.9463
-[train:IS] step 315/489 | loss=0.9437
-[train:IS] step 320/489 | loss=0.9399
-[train:IS] step 325/489 | loss=0.9381
-[train:IS] step 330/489 | loss=0.9366
-[train:IS] step 335/489 | loss=0.9347
-[train:IS] step 340/489 | loss=0.9304
-[train:IS] step 345/489 | loss=0.9307
-[train:IS] step 350/489 | loss=0.9286
-[train:IS] step 355/489 | loss=0.9260
-[train:IS] step 360/489 | loss=0.9234
-[train:IS] step 365/489 | loss=0.9201
-[train:IS] step 370/489 | loss=0.9168
-[train:IS] step 375/489 | loss=0.9148
-[train:IS] step 380/489 | loss=0.9137
-[train:IS] step 385/489 | loss=0.9121
-[train:IS] step 390/489 | loss=0.9103
-[train:IS] step 395/489 | loss=0.9086
-[train:IS] step 400/489 | loss=0.9077
-[train:IS] step 405/489 | loss=0.9067
-[train:IS] step 410/489 | loss=0.9035
-[train:IS] step 415/489 | loss=0.9020
-[train:IS] step 420/489 | loss=0.8994
-[train:IS] step 425/489 | loss=0.8966
-[train:IS] step 430/489 | loss=0.8954
-[train:IS] step 435/489 | loss=0.8952
-[train:IS] step 440/489 | loss=0.8939
-[train:IS] step 445/489 | loss=0.8930
-[train:IS] step 450/489 | loss=0.8911
-[train:IS] step 455/489 | loss=0.8891
-[train:IS] step 460/489 | loss=0.8885
-[train:IS] step 465/489 | loss=0.8864
-[train:IS] step 470/489 | loss=0.8842
-[train:IS] step 475/489 | loss=0.8832
-[train:IS] step 480/489 | loss=0.8832
-[train:IS] step 485/489 | loss=0.8821
-[train:IS] step 489/489 | loss=0.8806
-[run] Evaluating LoRA group: IS
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 4/398 [00:00<00:11, 35.30it/s]
-Loading weights:  11%|██▌                    | 44/398 [00:00<00:01, 234.31it/s]
-Loading weights:  18%|████                   | 70/398 [00:00<00:01, 234.65it/s]
-Loading weights:  25%|█████▌                | 101/398 [00:00<00:01, 262.39it/s]
-Loading weights:  33%|███████▎              | 133/398 [00:00<00:00, 281.98it/s]
-Loading weights:  41%|████████▉             | 162/398 [00:00<00:00, 276.13it/s]
-Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 282.98it/s]
-Loading weights:  59%|████████████▉         | 234/398 [00:00<00:00, 324.23it/s]
-Loading weights:  68%|██████████████▊       | 269/398 [00:00<00:00, 324.57it/s]
-Loading weights:  78%|█████████████████▏    | 312/398 [00:01<00:00, 354.85it/s]
-Loading weights:  89%|███████████████████▋  | 356/398 [00:01<00:00, 374.53it/s]
-Loading weights:  99%|█████████████████████▊| 394/398 [00:01<00:00, 371.30it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 315.43it/s]
-[run] Training LoRA group: RS
-[train:RS] Selected 3988/8640 samples | tokens=799944/800000 (gap=56)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 47.06it/s]
-Loading weights:   9%|██▏                    | 37/398 [00:00<00:01, 196.95it/s]
-Loading weights:  18%|████                   | 70/398 [00:00<00:01, 251.07it/s]
-Loading weights:  26%|█████▋                | 104/398 [00:00<00:01, 276.19it/s]
-Loading weights:  36%|███████▉              | 143/398 [00:00<00:00, 314.54it/s]
-Loading weights:  45%|█████████▉            | 179/398 [00:00<00:00, 323.90it/s]
-Loading weights:  55%|████████████▏         | 220/398 [00:00<00:00, 348.83it/s]
-Loading weights:  64%|██████████████▏       | 256/398 [00:00<00:00, 349.58it/s]
-Loading weights:  73%|████████████████▏     | 292/398 [00:00<00:00, 347.65it/s]
-Loading weights:  84%|██████████████████▍   | 333/398 [00:01<00:00, 358.81it/s]
-Loading weights:  93%|████████████████████▍ | 369/398 [00:01<00:00, 345.56it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 310.63it/s]
-[train:RS] step 5/499 | loss=2.0284
-[train:RS] step 10/499 | loss=1.8045
-[train:RS] step 15/499 | loss=1.6758
-[train:RS] step 20/499 | loss=1.6036
-[train:RS] step 25/499 | loss=1.5596
-[train:RS] step 30/499 | loss=1.5310
-[train:RS] step 35/499 | loss=1.5089
-[train:RS] step 40/499 | loss=1.4870
-[train:RS] step 45/499 | loss=1.4543
-[train:RS] step 50/499 | loss=1.4279
-[train:RS] step 55/499 | loss=1.3948
-[train:RS] step 60/499 | loss=1.3906
-[train:RS] step 65/499 | loss=1.3824
-[train:RS] step 70/499 | loss=1.3622
-[train:RS] step 75/499 | loss=1.3359
-[train:RS] step 80/499 | loss=1.3112
-[train:RS] step 85/499 | loss=1.2907
-[train:RS] step 90/499 | loss=1.2735
-[train:RS] step 95/499 | loss=1.2584
-[train:RS] step 100/499 | loss=1.2448
-[train:RS] step 105/499 | loss=1.2293
-[train:RS] step 110/499 | loss=1.2109
-[train:RS] step 115/499 | loss=1.1952
-[train:RS] step 120/499 | loss=1.1821
-[train:RS] step 125/499 | loss=1.1667
-[train:RS] step 130/499 | loss=1.1594
-[train:RS] step 135/499 | loss=1.1481
-[train:RS] step 140/499 | loss=1.1350
-[train:RS] step 145/499 | loss=1.1269
-[train:RS] step 150/499 | loss=1.1196
-[train:RS] step 155/499 | loss=1.1111
-[train:RS] step 160/499 | loss=1.1103
-[train:RS] step 165/499 | loss=1.1060
-[train:RS] step 170/499 | loss=1.1035
-[train:RS] step 175/499 | loss=1.0968
-[train:RS] step 180/499 | loss=1.0920
-[train:RS] step 185/499 | loss=1.0873
-[train:RS] step 190/499 | loss=1.0813
-[train:RS] step 195/499 | loss=1.0746
-[train:RS] step 200/499 | loss=1.0695
-[train:RS] step 205/499 | loss=1.0662
-[train:RS] step 210/499 | loss=1.0632
-[train:RS] step 215/499 | loss=1.0602
-[train:RS] step 220/499 | loss=1.0523
-[train:RS] step 225/499 | loss=1.0453
-[train:RS] step 230/499 | loss=1.0405
-[train:RS] step 235/499 | loss=1.0363
-[train:RS] step 240/499 | loss=1.0338
-[train:RS] step 245/499 | loss=1.0288
-[train:RS] step 250/499 | loss=1.0278
-[train:RS] step 255/499 | loss=1.0250
-[train:RS] step 260/499 | loss=1.0251
-[train:RS] step 265/499 | loss=1.0206
-[train:RS] step 270/499 | loss=1.0173
-[train:RS] step 275/499 | loss=1.0120
-[train:RS] step 280/499 | loss=1.0077
-[train:RS] step 285/499 | loss=1.0058
-[train:RS] step 290/499 | loss=1.0036
-[train:RS] step 295/499 | loss=1.0005
-[train:RS] step 300/499 | loss=0.9993
 [train:RS] step 305/499 | loss=0.9986
 [train:RS] step 310/499 | loss=0.9979
 [train:RS] step 315/499 | loss=0.9951
@@ -407,4 +166,260 @@ Loading weights: 100%|███████████████████�
 [train:IH] step 475/489 | loss=0.9787
 [train:IH] step 480/489 | loss=0.9805
 [train:IH] step 485/489 | loss=0.9788
+[train:IH] step 489/489 | loss=0.9761
+[run] Evaluating LoRA group: IH
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 154.08it/s]
+Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 333.42it/s]
+Loading weights:  28%|██████▏               | 113/398 [00:00<00:00, 374.04it/s]
+Loading weights:  41%|█████████             | 163/398 [00:00<00:00, 419.76it/s]
+Loading weights:  53%|███████████▌          | 209/398 [00:00<00:00, 432.89it/s]
+Loading weights:  64%|██████████████▏       | 256/398 [00:00<00:00, 437.65it/s]
+Loading weights:  75%|████████████████▌     | 300/398 [00:00<00:00, 438.34it/s]
+Loading weights:  87%|███████████████████   | 345/398 [00:00<00:00, 434.43it/s]
+Loading weights:  98%|█████████████████████▌| 390/398 [00:00<00:00, 432.38it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 418.33it/s]
+[run] Training LoRA group: RH
+[train:RH] Selected 3988/8640 samples | tokens=799944/800000 (gap=56)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▏                        | 3/398 [00:00<00:13, 29.87it/s]
+Loading weights:  10%|██▏                    | 38/398 [00:00<00:01, 208.77it/s]
+Loading weights:  20%|████▌                  | 80/398 [00:00<00:01, 295.34it/s]
+Loading weights:  30%|██████▌               | 118/398 [00:00<00:00, 327.34it/s]
+Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 339.20it/s]
+Loading weights:  49%|██████████▊           | 195/398 [00:00<00:00, 352.14it/s]
+Loading weights:  58%|████████████▊         | 231/398 [00:00<00:00, 350.92it/s]
+Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 351.90it/s]
+Loading weights:  76%|████████████████▊     | 304/398 [00:00<00:00, 349.74it/s]
+Loading weights:  85%|██████████████████▋   | 339/398 [00:01<00:00, 349.46it/s]
+Loading weights:  94%|████████████████████▋ | 374/398 [00:01<00:00, 349.14it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 332.17it/s]
+[train:RH] step 5/499 | loss=2.0147
+[train:RH] step 10/499 | loss=1.8563
+[train:RH] step 15/499 | loss=1.7050
+[train:RH] step 20/499 | loss=1.6239
+[train:RH] step 25/499 | loss=1.5804
+[train:RH] step 30/499 | loss=1.5460
+[train:RH] step 35/499 | loss=1.5460
+[train:RH] step 40/499 | loss=1.5350
+[train:RH] step 45/499 | loss=1.5097
+[train:RH] step 50/499 | loss=1.4892
+[train:RH] step 55/499 | loss=1.4631
+[train:RH] step 60/499 | loss=1.4653
+[train:RH] step 65/499 | loss=1.4527
+[train:RH] step 70/499 | loss=1.4405
+[train:RH] step 75/499 | loss=1.4145
+[train:RH] step 80/499 | loss=1.4083
+[train:RH] step 85/499 | loss=1.3864
+[train:RH] step 90/499 | loss=1.3787
+[train:RH] step 95/499 | loss=1.3626
+[train:RH] step 100/499 | loss=1.3510
+[train:RH] step 105/499 | loss=1.3347
+[train:RH] step 110/499 | loss=1.3102
+[train:RH] step 115/499 | loss=1.2986
+[train:RH] step 120/499 | loss=1.2861
+[train:RH] step 125/499 | loss=1.2688
+[train:RH] step 130/499 | loss=1.2588
+[train:RH] step 135/499 | loss=1.2470
+[train:RH] step 140/499 | loss=1.2292
+[train:RH] step 145/499 | loss=1.2227
+[train:RH] step 150/499 | loss=1.2123
+[train:RH] step 155/499 | loss=1.2051
+[train:RH] step 160/499 | loss=1.2088
+[train:RH] step 165/499 | loss=1.2045
+[train:RH] step 170/499 | loss=1.1973
+[train:RH] step 175/499 | loss=1.1896
+[train:RH] step 180/499 | loss=1.1851
+[train:RH] step 185/499 | loss=1.1812
+[train:RH] step 190/499 | loss=1.1775
+[train:RH] step 195/499 | loss=1.1677
+[train:RH] step 200/499 | loss=1.1600
+[train:RH] step 205/499 | loss=1.1562
+[train:RH] step 210/499 | loss=1.1511
+[train:RH] step 215/499 | loss=1.1449
+[train:RH] step 220/499 | loss=1.1375
+[train:RH] step 225/499 | loss=1.1375
+[train:RH] step 230/499 | loss=1.1377
+[train:RH] step 235/499 | loss=1.1300
+[train:RH] step 240/499 | loss=1.1265
+[train:RH] step 245/499 | loss=1.1228
+[train:RH] step 250/499 | loss=1.1179
+[train:RH] step 255/499 | loss=1.1153
+[train:RH] step 260/499 | loss=1.1133
+[train:RH] step 265/499 | loss=1.1069
+[train:RH] step 270/499 | loss=1.1014
+[train:RH] step 275/499 | loss=1.0950
+[train:RH] step 280/499 | loss=1.0918
+[train:RH] step 285/499 | loss=1.0881
+[train:RH] step 290/499 | loss=1.0843
+[train:RH] step 295/499 | loss=1.0807
+[train:RH] step 300/499 | loss=1.0798
+[train:RH] step 305/499 | loss=1.0806
+[train:RH] step 310/499 | loss=1.0814
+[train:RH] step 315/499 | loss=1.0816
+[train:RH] step 320/499 | loss=1.0798
+[train:RH] step 325/499 | loss=1.0761
+[train:RH] step 330/499 | loss=1.0716
+[train:RH] step 335/499 | loss=1.0664
+[train:RH] step 340/499 | loss=1.0684
+[train:RH] step 345/499 | loss=1.0676
+[train:RH] step 350/499 | loss=1.0649
+[train:RH] step 355/499 | loss=1.0607
+[train:RH] step 360/499 | loss=1.0573
+[train:RH] step 365/499 | loss=1.0530
+[train:RH] step 370/499 | loss=1.0497
+[train:RH] step 375/499 | loss=1.0456
+[train:RH] step 380/499 | loss=1.0463
+[train:RH] step 385/499 | loss=1.0422
+[train:RH] step 390/499 | loss=1.0417
+[train:RH] step 395/499 | loss=1.0406
+[train:RH] step 400/499 | loss=1.0402
+[train:RH] step 405/499 | loss=1.0374
+[train:RH] step 410/499 | loss=1.0347
+[train:RH] step 415/499 | loss=1.0347
+[train:RH] step 420/499 | loss=1.0306
+[train:RH] step 425/499 | loss=1.0301
+[train:RH] step 430/499 | loss=1.0286
+[train:RH] step 435/499 | loss=1.0270
+[train:RH] step 440/499 | loss=1.0282
+[train:RH] step 445/499 | loss=1.0247
+[train:RH] step 450/499 | loss=1.0261
+[train:RH] step 455/499 | loss=1.0275
+[train:RH] step 460/499 | loss=1.0262
+[train:RH] step 465/499 | loss=1.0248
+[train:RH] step 470/499 | loss=1.0233
+[train:RH] step 475/499 | loss=1.0223
+[train:RH] step 480/499 | loss=1.0219
+[train:RH] step 485/499 | loss=1.0187
+[train:RH] step 490/499 | loss=1.0158
+[train:RH] step 495/499 | loss=1.0154
+[train:RH] step 499/499 | loss=1.0149
+[run] Evaluating LoRA group: RH
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   5%|█▏                     | 21/398 [00:00<00:02, 187.17it/s]
+Loading weights:  17%|███▉                   | 69/398 [00:00<00:00, 337.18it/s]
+Loading weights:  26%|█████▋                | 104/398 [00:00<00:00, 340.56it/s]
+Loading weights:  37%|████████▏             | 147/398 [00:00<00:00, 369.59it/s]
+Loading weights:  48%|██████████▌           | 190/398 [00:00<00:00, 385.65it/s]
+Loading weights:  58%|████████████▊         | 231/398 [00:00<00:00, 392.25it/s]
+Loading weights:  68%|██████████████▉       | 271/398 [00:00<00:00, 380.97it/s]
+Loading weights:  78%|█████████████████▏    | 311/398 [00:00<00:00, 386.35it/s]
+Loading weights:  89%|███████████████████▌  | 355/398 [00:00<00:00, 396.72it/s]
+Loading weights:  99%|█████████████████████▊| 395/398 [00:01<00:00, 382.93it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 375.57it/s]
+[run] Training LoRA group: MS
+[train:MS] Selected 3938/8640 samples | tokens=799978/800000 (gap=22)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   0%|                         | 1/398 [00:00<00:41,  9.45it/s]
+Loading weights:  11%|██▌                    | 44/398 [00:00<00:01, 249.57it/s]
+Loading weights:  20%|████▋                  | 81/398 [00:00<00:01, 299.38it/s]
+Loading weights:  31%|██████▊               | 124/398 [00:00<00:00, 337.03it/s]
+Loading weights:  42%|█████████▎            | 168/398 [00:00<00:00, 365.93it/s]
+Loading weights:  52%|███████████▎          | 205/398 [00:00<00:00, 365.75it/s]
+Loading weights:  62%|█████████████▌        | 245/398 [00:00<00:00, 368.57it/s]
+Loading weights:  71%|███████████████▌      | 282/398 [00:00<00:00, 361.51it/s]
+Loading weights:  80%|█████████████████▋    | 319/398 [00:00<00:00, 357.71it/s]
+Loading weights:  91%|███████████████████▉  | 361/398 [00:01<00:00, 375.03it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 349.87it/s]
+[train:MS] step 5/493 | loss=2.0224
+[train:MS] step 10/493 | loss=1.8133
+[train:MS] step 15/493 | loss=1.6802
+[train:MS] step 20/493 | loss=1.6050
+[train:MS] step 25/493 | loss=1.5567
+[train:MS] step 30/493 | loss=1.5214
+[train:MS] step 35/493 | loss=1.4985
+[train:MS] step 40/493 | loss=1.4710
+[train:MS] step 45/493 | loss=1.4207
+[train:MS] step 50/493 | loss=1.4007
+[train:MS] step 55/493 | loss=1.3868
+[train:MS] step 60/493 | loss=1.3683
+[train:MS] step 65/493 | loss=1.3414
+[train:MS] step 70/493 | loss=1.3121
+[train:MS] step 75/493 | loss=1.2918
+[train:MS] step 80/493 | loss=1.2758
+[train:MS] step 85/493 | loss=1.2578
+[train:MS] step 90/493 | loss=1.2364
+[train:MS] step 95/493 | loss=1.2216
+[train:MS] step 100/493 | loss=1.2031
+[train:MS] step 105/493 | loss=1.1866
+[train:MS] step 110/493 | loss=1.1716
+[train:MS] step 115/493 | loss=1.1587
+[train:MS] step 120/493 | loss=1.1500
+[train:MS] step 125/493 | loss=1.1404
+[train:MS] step 130/493 | loss=1.1277
+[train:MS] step 135/493 | loss=1.1087
+[train:MS] step 140/493 | loss=1.0984
+[train:MS] step 145/493 | loss=1.0897
+[train:MS] step 150/493 | loss=1.0785
+[train:MS] step 155/493 | loss=1.0668
+[train:MS] step 160/493 | loss=1.0592
+[train:MS] step 165/493 | loss=1.0544
+[train:MS] step 170/493 | loss=1.0450
+[train:MS] step 175/493 | loss=1.0361
+[train:MS] step 180/493 | loss=1.0331
+[train:MS] step 185/493 | loss=1.0300
+[train:MS] step 190/493 | loss=1.0205
+[train:MS] step 195/493 | loss=1.0162
+[train:MS] step 200/493 | loss=1.0163
+[train:MS] step 205/493 | loss=1.0099
+[train:MS] step 210/493 | loss=1.0035
+[train:MS] step 215/493 | loss=0.9977
+[train:MS] step 220/493 | loss=0.9929
+[train:MS] step 225/493 | loss=0.9862
+[train:MS] step 230/493 | loss=0.9832
+[train:MS] step 235/493 | loss=0.9807
+[train:MS] step 240/493 | loss=0.9748
+[train:MS] step 245/493 | loss=0.9706
+[train:MS] step 250/493 | loss=0.9673
+[train:MS] step 255/493 | loss=0.9618
+[train:MS] step 260/493 | loss=0.9581
+[train:MS] step 265/493 | loss=0.9540
+[train:MS] step 270/493 | loss=0.9501
+[train:MS] step 275/493 | loss=0.9473
+[train:MS] step 280/493 | loss=0.9470
+[train:MS] step 285/493 | loss=0.9423
+[train:MS] step 290/493 | loss=0.9416
+[train:MS] step 295/493 | loss=0.9375
+[train:MS] step 300/493 | loss=0.9330
+[train:MS] step 305/493 | loss=0.9304
+[train:MS] step 310/493 | loss=0.9286
+[train:MS] step 315/493 | loss=0.9261
+[train:MS] step 320/493 | loss=0.9230
+[train:MS] step 325/493 | loss=0.9214
+[train:MS] step 330/493 | loss=0.9199
+[train:MS] step 335/493 | loss=0.9189
+[train:MS] step 340/493 | loss=0.9149
+[train:MS] step 345/493 | loss=0.9150
+[train:MS] step 350/493 | loss=0.9129
+[train:MS] step 355/493 | loss=0.9103
+[train:MS] step 360/493 | loss=0.9080
+[train:MS] step 365/493 | loss=0.9050
+[train:MS] step 370/493 | loss=0.9018
+[train:MS] step 375/493 | loss=0.9004
+[train:MS] step 380/493 | loss=0.8994
+[train:MS] step 385/493 | loss=0.8975
+[train:MS] step 390/493 | loss=0.8964
+[train:MS] step 395/493 | loss=0.8944
+[train:MS] step 400/493 | loss=0.8939
+[train:MS] step 405/493 | loss=0.8931
+[train:MS] step 410/493 | loss=0.8899
+[train:MS] step 415/493 | loss=0.8888
+[train:MS] step 420/493 | loss=0.8865
+[train:MS] step 425/493 | loss=0.8837
+[train:MS] step 430/493 | loss=0.8848
+[train:MS] step 435/493 | loss=0.8852
+[train:MS] step 440/493 | loss=0.8838
+[train:MS] step 445/493 | loss=0.8830
+[train:MS] step 450/493 | loss=0.8807
+[train:MS] step 455/493 | loss=0.8788
+[train:MS] step 460/493 | loss=0.8786
+[train:MS] step 465/493 | loss=0.8764
+[train:MS] step 470/493 | loss=0.8741
+[train:MS] step 475/493 | loss=0.8733
+[train:MS] step 480/493 | loss=0.8723
+[train:MS] step 485/493 | loss=0.8710
 
