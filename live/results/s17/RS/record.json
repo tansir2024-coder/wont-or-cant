@@ -1,0 +1,19 @@
+{
+  "exp_id": "RS_tok800000_s17",
+  "group": "RS",
+  "seed": 17,
+  "data_version": "data-v1-prelim",
+  "config_path": "configs/train_base.yaml",
+  "token_budget": 800000,
+  "actual_tokens": 799944,
+  "timestamp_utc": "2026-12-14T07:28:02.100193+00:00",
+  "python_version": "3.12.11",
+  "tracker_url": null,
+  "git_commit": "623adcb877",
+  "git_branch": "main",
+  "git_dirty": false,
+  "metrics": {
+    "final_avg_loss": 0.9391427517325852,
+    "tokens_per_sec": 4213.317138332116
+  }
+}
