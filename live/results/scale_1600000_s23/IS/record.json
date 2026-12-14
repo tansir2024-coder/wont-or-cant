@@ -1,0 +1,19 @@
+{
+  "exp_id": "IS_tok1600000_s23",
+  "group": "IS",
+  "seed": 23,
+  "data_version": "data-v1-prelim",
+  "config_path": "configs/train_base.yaml",
+  "token_budget": 1600000,
+  "actual_tokens": 1599962,
+  "timestamp_utc": "2026-12-14T11:07:00.059678+00:00",
+  "python_version": "3.12.11",
+  "tracker_url": null,
+  "git_commit": "623adcb877",
+  "git_branch": "main",
+  "git_dirty": false,
+  "metrics": {
+    "final_avg_loss": 0.8209095054821455,
+    "tokens_per_sec": 3732.345982620983
+  }
+}
