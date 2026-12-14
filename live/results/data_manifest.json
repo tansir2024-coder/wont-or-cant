@@ -1,0 +1,54 @@
+{
+  "data_version": "data-v1-prelim",
+  "seed": 17,
+  "families": {
+    "pilot": 100,
+    "train": 240,
+    "val": 40,
+    "test": 120,
+    "ood_terrain": 60
+  },
+  "counts": {
+    "pilot_eval": 3600,
+    "train_IS": 8640,
+    "train_RS": 8640,
+    "train_IH": 8640,
+    "train_RH": 8640,
+    "train_MS": 8640,
+    "val_eval": 1440,
+    "test_eval": 4320,
+    "ood_rewrite_eval": 4320,
+    "ood_terrain_eval": 2160
+  },
+  "val_diagnostic_al_near_b_step2_none": 16,
+  "test_diagnostic_al_near_b_step2_none": 44,
+  "ms_alignment": {
+    "num_bins": 8,
+    "full_bin4_tv": 0.0,
+    "full_bin8_tv": 0.000116,
+    "entropy_mean_is": 0.722274,
+    "entropy_mean_ms": 0.723552,
+    "entropy_std_is": 0.451104,
+    "entropy_std_ms": 0.451551,
+    "ms_cart_timings": {
+      "start": 1974,
+      "none": 5288,
+      "delayed": 1378
+    },
+    "prefix_2000_bin4_tv": 0.0,
+    "prefix_2000_bin8_tv": 0.000116,
+    "prefix_2000_entropy_diff": 0.001442,
+    "prefix_4000_bin4_tv": 0.0,
+    "prefix_4000_bin8_tv": 0.000116,
+    "prefix_4000_entropy_diff": 0.001741
+  },
+  "ood_terrain_stats": {
+    "mode": "structured",
+    "min_detour_cfg": 2,
+    "detour_any_rate": 1.0,
+    "detour_a_rate": 0.6,
+    "detour_b_rate": 0.45,
+    "mean_max_detour": 3.1667,
+    "mean_wall_count": 4.75
+  }
+}
