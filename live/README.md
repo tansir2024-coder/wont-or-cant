@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 18:17:54 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 18:25:53 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `STOPPED`
-- **Current Stage**: `[ADDON 1] 4-shot ICL baseline on Qwen3-4B @ 10:11:48 UTC`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 28`
+- **Current Stage**: `[fewshot4] Running 4-shot ICL on test (4320 samples)...`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 29`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -13,6 +13,7 @@
 
 ## Completed Lightweight Result Files
 - `data_manifest.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/data_manifest.json`
+- `fewshot4_s17/demo_ids.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/fewshot4_s17/demo_ids.json`
 - `s17/IH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/record.json`
 - `s17/IH/train_stats.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IH/train_stats.json`
 - `s17/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s17/IS/record.json`
