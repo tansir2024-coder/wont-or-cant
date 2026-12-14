@@ -1,152 +1,3 @@
-[train:RH] step 250/499 | loss=1.1083
-[train:RH] step 255/499 | loss=1.1064
-[train:RH] step 260/499 | loss=1.1060
-[train:RH] step 265/499 | loss=1.0998
-[train:RH] step 270/499 | loss=1.0943
-[train:RH] step 275/499 | loss=1.0887
-[train:RH] step 280/499 | loss=1.0858
-[train:RH] step 285/499 | loss=1.0832
-[train:RH] step 290/499 | loss=1.0790
-[train:RH] step 295/499 | loss=1.0755
-[train:RH] step 300/499 | loss=1.0759
-[train:RH] step 305/499 | loss=1.0748
-[train:RH] step 310/499 | loss=1.0754
-[train:RH] step 315/499 | loss=1.0741
-[train:RH] step 320/499 | loss=1.0730
-[train:RH] step 325/499 | loss=1.0692
-[train:RH] step 330/499 | loss=1.0655
-[train:RH] step 335/499 | loss=1.0600
-[train:RH] step 340/499 | loss=1.0608
-[train:RH] step 345/499 | loss=1.0602
-[train:RH] step 350/499 | loss=1.0576
-[train:RH] step 355/499 | loss=1.0539
-[train:RH] step 360/499 | loss=1.0524
-[train:RH] step 365/499 | loss=1.0487
-[train:RH] step 370/499 | loss=1.0467
-[train:RH] step 375/499 | loss=1.0429
-[train:RH] step 380/499 | loss=1.0411
-[train:RH] step 385/499 | loss=1.0369
-[train:RH] step 390/499 | loss=1.0365
-[train:RH] step 395/499 | loss=1.0357
-[train:RH] step 400/499 | loss=1.0352
-[train:RH] step 405/499 | loss=1.0323
-[train:RH] step 410/499 | loss=1.0301
-[train:RH] step 415/499 | loss=1.0305
-[train:RH] step 420/499 | loss=1.0268
-[train:RH] step 425/499 | loss=1.0263
-[train:RH] step 430/499 | loss=1.0246
-[train:RH] step 435/499 | loss=1.0231
-[train:RH] step 440/499 | loss=1.0228
-[train:RH] step 445/499 | loss=1.0195
-[train:RH] step 450/499 | loss=1.0206
-[train:RH] step 455/499 | loss=1.0225
-[train:RH] step 460/499 | loss=1.0217
-[train:RH] step 465/499 | loss=1.0209
-[train:RH] step 470/499 | loss=1.0195
-[train:RH] step 475/499 | loss=1.0182
-[train:RH] step 480/499 | loss=1.0184
-[train:RH] step 485/499 | loss=1.0152
-[train:RH] step 490/499 | loss=1.0124
-[train:RH] step 495/499 | loss=1.0122
-[train:RH] step 499/499 | loss=1.0114
-[run] Evaluating LoRA group: RH
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   2%|▌                        | 9/398 [00:00<00:04, 84.51it/s]
-Loading weights:  13%|███                    | 53/398 [00:00<00:01, 284.47it/s]
-Loading weights:  23%|█████▎                 | 92/398 [00:00<00:00, 320.59it/s]
-Loading weights:  34%|███████▍              | 135/398 [00:00<00:00, 360.11it/s]
-Loading weights:  43%|█████████▌            | 172/398 [00:00<00:00, 360.34it/s]
-Loading weights:  53%|███████████▋          | 211/398 [00:00<00:00, 363.34it/s]
-Loading weights:  62%|█████████████▋        | 248/398 [00:00<00:00, 354.25it/s]
-Loading weights:  71%|███████████████▋      | 284/398 [00:00<00:00, 353.08it/s]
-Loading weights:  80%|█████████████████▋    | 320/398 [00:00<00:00, 350.38it/s]
-Loading weights:  89%|███████████████████▋  | 356/398 [00:01<00:00, 352.25it/s]
-Loading weights:  99%|█████████████████████▉| 396/398 [00:01<00:00, 365.94it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 347.49it/s]
-[run] Training LoRA group: MS
-[train:MS] Selected 3938/8640 samples | tokens=799978/800000 (gap=22)
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   2%|▌                        | 9/398 [00:00<00:04, 87.71it/s]
-Loading weights:  12%|██▊                    | 49/398 [00:00<00:01, 268.91it/s]
-Loading weights:  23%|█████▎                 | 91/398 [00:00<00:00, 334.38it/s]
-Loading weights:  32%|██████▉               | 126/398 [00:00<00:00, 336.84it/s]
-Loading weights:  42%|█████████▎            | 168/398 [00:00<00:00, 361.93it/s]
-Loading weights:  52%|███████████▎          | 205/398 [00:00<00:00, 362.64it/s]
-Loading weights:  62%|█████████████▌        | 245/398 [00:00<00:00, 374.40it/s]
-Loading weights:  71%|███████████████▋      | 284/398 [00:00<00:00, 376.02it/s]
-Loading weights:  81%|█████████████████▊    | 323/398 [00:00<00:00, 379.58it/s]
-Loading weights:  92%|████████████████████▏ | 365/398 [00:01<00:00, 369.96it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 361.74it/s]
-[train:MS] step 5/493 | loss=2.0401
-[train:MS] step 10/493 | loss=1.8285
-[train:MS] step 15/493 | loss=1.6917
-[train:MS] step 20/493 | loss=1.6138
-[train:MS] step 25/493 | loss=1.5637
-[train:MS] step 30/493 | loss=1.5269
-[train:MS] step 35/493 | loss=1.5046
-[train:MS] step 40/493 | loss=1.4806
-[train:MS] step 45/493 | loss=1.4347
-[train:MS] step 50/493 | loss=1.4161
-[train:MS] step 55/493 | loss=1.4004
-[train:MS] step 60/493 | loss=1.3842
-[train:MS] step 65/493 | loss=1.3545
-[train:MS] step 70/493 | loss=1.3294
-[train:MS] step 75/493 | loss=1.3069
-[train:MS] step 80/493 | loss=1.2916
-[train:MS] step 85/493 | loss=1.2729
-[train:MS] step 90/493 | loss=1.2506
-[train:MS] step 95/493 | loss=1.2287
-[train:MS] step 100/493 | loss=1.2091
-[train:MS] step 105/493 | loss=1.1948
-[train:MS] step 110/493 | loss=1.1833
-[train:MS] step 115/493 | loss=1.1691
-[train:MS] step 120/493 | loss=1.1593
-[train:MS] step 125/493 | loss=1.1508
-[train:MS] step 130/493 | loss=1.1393
-[train:MS] step 135/493 | loss=1.1208
-[train:MS] step 140/493 | loss=1.1143
-[train:MS] step 145/493 | loss=1.1120
-[train:MS] step 150/493 | loss=1.0992
-[train:MS] step 155/493 | loss=1.0882
-[train:MS] step 160/493 | loss=1.0772
-[train:MS] step 165/493 | loss=1.0719
-[train:MS] step 170/493 | loss=1.0613
-[train:MS] step 175/493 | loss=1.0519
-[train:MS] step 180/493 | loss=1.0471
-[train:MS] step 185/493 | loss=1.0440
-[train:MS] step 190/493 | loss=1.0341
-[train:MS] step 195/493 | loss=1.0296
-[train:MS] step 200/493 | loss=1.0271
-[train:MS] step 205/493 | loss=1.0211
-[train:MS] step 210/493 | loss=1.0139
-[train:MS] step 215/493 | loss=1.0073
-[train:MS] step 220/493 | loss=1.0026
-[train:MS] step 225/493 | loss=0.9958
-[train:MS] step 230/493 | loss=0.9915
-[train:MS] step 235/493 | loss=0.9884
-[train:MS] step 240/493 | loss=0.9827
-[train:MS] step 245/493 | loss=0.9785
-[train:MS] step 250/493 | loss=0.9749
-[train:MS] step 255/493 | loss=0.9701
-[train:MS] step 260/493 | loss=0.9661
-[train:MS] step 265/493 | loss=0.9627
-[train:MS] step 270/493 | loss=0.9583
-[train:MS] step 275/493 | loss=0.9553
-[train:MS] step 280/493 | loss=0.9537
-[train:MS] step 285/493 | loss=0.9491
-[train:MS] step 290/493 | loss=0.9483
-[train:MS] step 295/493 | loss=0.9443
-[train:MS] step 300/493 | loss=0.9396
-[train:MS] step 305/493 | loss=0.9368
-[train:MS] step 310/493 | loss=0.9353
-[train:MS] step 315/493 | loss=0.9326
-[train:MS] step 320/493 | loss=0.9297
-[train:MS] step 325/493 | loss=0.9283
-[train:MS] step 330/493 | loss=0.9268
-[train:MS] step 335/493 | loss=0.9259
-[train:MS] step 340/493 | loss=0.9218
 [train:MS] step 345/493 | loss=0.9219
 [train:MS] step 350/493 | loss=0.9197
 [train:MS] step 355/493 | loss=0.9170
@@ -523,4 +374,213 @@ WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-co
 [train:IS] step 95/122 | loss=1.1943
 [train:IS] step 100/122 | loss=1.1773
 [train:IS] step 105/122 | loss=1.1674
+[train:IS] step 110/122 | loss=1.1655
+[train:IS] step 115/122 | loss=1.1547
+[train:IS] step 120/122 | loss=1.1465
+[train:IS] step 122/122 | loss=1.1421
+[run] Evaluating LoRA group: IS
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   3%|▋                      | 12/398 [00:00<00:03, 116.35it/s]
+Loading weights:  13%|███                    | 53/398 [00:00<00:01, 282.62it/s]
+Loading weights:  23%|█████▎                 | 93/398 [00:00<00:00, 333.67it/s]
+Loading weights:  34%|███████▍              | 135/398 [00:00<00:00, 361.88it/s]
+Loading weights:  43%|█████████▌            | 172/398 [00:00<00:00, 361.99it/s]
+Loading weights:  54%|███████████▊          | 213/398 [00:00<00:00, 371.11it/s]
+Loading weights:  64%|██████████████        | 254/398 [00:00<00:00, 383.33it/s]
+Loading weights:  74%|████████████████▏     | 293/398 [00:00<00:00, 369.86it/s]
+Loading weights:  84%|██████████████████▍   | 333/398 [00:00<00:00, 372.98it/s]
+Loading weights:  93%|████████████████████▌ | 372/398 [00:01<00:00, 376.86it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 363.25it/s]
+[run] Training LoRA group: RS
+[train:RS] Selected 999/8640 samples | tokens=199970/200000 (gap=30)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 158.94it/s]
+Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 309.53it/s]
+Loading weights:  25%|█████▋                 | 99/398 [00:00<00:00, 352.40it/s]
+Loading weights:  34%|███████▌              | 137/398 [00:00<00:00, 354.71it/s]
+Loading weights:  44%|█████████▊            | 177/398 [00:00<00:00, 358.27it/s]
+Loading weights:  55%|████████████          | 219/398 [00:00<00:00, 378.26it/s]
+Loading weights:  65%|██████████████▏       | 257/398 [00:00<00:00, 362.03it/s]
+Loading weights:  74%|████████████████▎     | 294/398 [00:00<00:00, 362.22it/s]
+Loading weights:  83%|██████████████████▎   | 331/398 [00:00<00:00, 364.24it/s]
+Loading weights:  92%|████████████████████▎ | 368/398 [00:01<00:00, 354.94it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 357.20it/s]
+[train:RS] step 5/125 | loss=1.8479
+[train:RS] step 10/125 | loss=1.6461
+[train:RS] step 15/125 | loss=1.5592
+[train:RS] step 20/125 | loss=1.5155
+[train:RS] step 25/125 | loss=1.4896
+[train:RS] step 30/125 | loss=1.4737
+[train:RS] step 35/125 | loss=1.4629
+[train:RS] step 40/125 | loss=1.4530
+[train:RS] step 45/125 | loss=1.4452
+[train:RS] step 50/125 | loss=1.4400
+[train:RS] step 55/125 | loss=1.4356
+[train:RS] step 60/125 | loss=1.4295
+[train:RS] step 65/125 | loss=1.4255
+[train:RS] step 70/125 | loss=1.4185
+[train:RS] step 75/125 | loss=1.4079
+[train:RS] step 80/125 | loss=1.3860
+[train:RS] step 85/125 | loss=1.3756
+[train:RS] step 90/125 | loss=1.3648
+[train:RS] step 95/125 | loss=1.3486
+[train:RS] step 100/125 | loss=1.3379
+[train:RS] step 105/125 | loss=1.3288
+[train:RS] step 110/125 | loss=1.3100
+[train:RS] step 115/125 | loss=1.2956
+[train:RS] step 120/125 | loss=1.2851
+[train:RS] step 125/125 | loss=1.2740
+[run] Evaluating LoRA group: RS
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 4/398 [00:00<00:09, 39.83it/s]
+Loading weights:  11%|██▍                    | 43/398 [00:00<00:01, 241.94it/s]
+Loading weights:  20%|████▌                  | 78/398 [00:00<00:01, 290.26it/s]
+Loading weights:  28%|██████▏               | 113/398 [00:00<00:00, 310.49it/s]
+Loading weights:  36%|███████▉              | 144/398 [00:00<00:00, 305.16it/s]
+Loading weights:  46%|██████████▏           | 184/398 [00:00<00:00, 336.66it/s]
+Loading weights:  56%|████████████▎         | 223/398 [00:00<00:00, 346.29it/s]
+Loading weights:  65%|██████████████▎       | 258/398 [00:00<00:00, 332.39it/s]
+Loading weights:  75%|████████████████▌     | 299/398 [00:00<00:00, 353.84it/s]
+Loading weights:  84%|██████████████████▌   | 335/398 [00:01<00:00, 348.35it/s]
+Loading weights:  93%|████████████████████▌ | 372/398 [00:01<00:00, 353.31it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 324.54it/s]
+[closed-loop:direct      ] success=0.994 wrong=0.000 net=0.916
+[closed-loop:multi       ] success=0.992 wrong=0.000 net=0.916
+[closed-loop:IS          ] success=0.996 wrong=0.000 net=0.924
+[closed-loop:RS          ] success=0.990 wrong=0.000 net=0.920
+[closed-loop:oracle_ref  ] success=1.000 wrong=0.000 net=0.928
+[closed-loop:always_offer] success=1.000 wrong=0.000 net=0.900
+[closed-loop:ask_first   ] success=0.971 wrong=0.000 net=0.905
+[closed-loop:goal_only   ] success=0.971 wrong=0.000 net=0.909
+[done] All episodes saved to /root/runs/final_v1/scale_200000_s17/episodes.csv
+{
+  "summary_rows": 8,
+  "paired_rows": 40,
+  "failures": 42,
+  "report": "/root/results_final_v1/scale_200000_s17/report.html"
+}
+[copy] /root/runs/final_v1/scale_200000_s17/preds_direct_ood_terrain.jsonl <- /root/runs/final_v1/s17
+[copy] /root/runs/final_v1/scale_200000_s17/preds_multi_ood_terrain.jsonl <- /root/runs/final_v1/s17
+[ood] ood_terrain adapter IS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   6%|█▎                     | 23/398 [00:00<00:01, 227.74it/s]
+Loading weights:  17%|███▊                   | 66/398 [00:00<00:00, 344.76it/s]
+Loading weights:  28%|██████▏               | 111/398 [00:00<00:00, 391.49it/s]
+Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 416.82it/s]
+Loading weights:  51%|███████████           | 201/398 [00:00<00:00, 420.07it/s]
+Loading weights:  62%|█████████████▌        | 245/398 [00:00<00:00, 419.77it/s]
+Loading weights:  72%|███████████████▉      | 288/398 [00:00<00:00, 412.60it/s]
+Loading weights:  83%|██████████████████▏   | 330/398 [00:00<00:00, 394.72it/s]
+Loading weights:  93%|████████████████████▍ | 370/398 [00:00<00:00, 395.50it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 399.33it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 29.128760317999877,
+  "samples_per_sec": 74.15351619564963
+}
+[ood] ood_terrain adapter RS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   6%|█▍                     | 24/398 [00:00<00:01, 231.12it/s]
+Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 320.20it/s]
+Loading weights:  28%|██████                | 110/398 [00:00<00:00, 379.64it/s]
+Loading weights:  39%|████████▋             | 157/398 [00:00<00:00, 408.58it/s]
+Loading weights:  50%|██████████▉           | 198/398 [00:00<00:00, 397.06it/s]
+Loading weights:  62%|█████████████▌        | 246/398 [00:00<00:00, 417.60it/s]
+Loading weights:  75%|████████████████▍     | 297/398 [00:00<00:00, 443.41it/s]
+Loading weights:  86%|██████████████████▉   | 343/398 [00:00<00:00, 444.07it/s]
+Loading weights:  98%|█████████████████████▌| 389/398 [00:00<00:00, 445.58it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 419.88it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 2160.0,
+  "unique_prompts": 1629.0,
+  "elapsed_sec": 29.241664365999895,
+  "samples_per_sec": 73.86720444378989
+}
+[score] Scoring ood_terrain -> /root/results_final_v1/scale_200000_s17/ood_terrain
+{
+  "summary_rows": 4,
+  "paired_rows": 16,
+  "failures": 0,
+  "report": "/root/results_final_v1/scale_200000_s17/ood_terrain/report.html"
+}
+[copy] /root/runs/final_v1/scale_200000_s17/preds_direct_ood_rewrite.jsonl <- /root/runs/final_v1/s17
+[copy] /root/runs/final_v1/scale_200000_s17/preds_multi_ood_rewrite.jsonl <- /root/runs/final_v1/s17
+[ood] ood_rewrite adapter IS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   5%|█▏                     | 20/398 [00:00<00:01, 194.96it/s]
+Loading weights:  14%|███                    | 54/398 [00:00<00:01, 257.74it/s]
+Loading weights:  25%|█████▌                | 101/398 [00:00<00:00, 345.22it/s]
+Loading weights:  34%|███████▌              | 137/398 [00:00<00:00, 348.95it/s]
+Loading weights:  45%|█████████▉            | 179/398 [00:00<00:00, 372.23it/s]
+Loading weights:  56%|████████████▎         | 223/398 [00:00<00:00, 393.69it/s]
+Loading weights:  66%|██████████████▌       | 264/398 [00:00<00:00, 395.30it/s]
+Loading weights:  76%|████████████████▊     | 304/398 [00:00<00:00, 382.47it/s]
+Loading weights:  87%|███████████████████   | 345/398 [00:00<00:00, 387.01it/s]
+Loading weights:  97%|█████████████████████▍| 388/398 [00:01<00:00, 397.76it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 373.96it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.25180925600034,
+  "samples_per_sec": 79.62868076187156
+}
+[ood] ood_rewrite adapter RS (seed=17)...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▏                        | 2/398 [00:00<00:20, 19.72it/s]
+Loading weights:  10%|██▏                    | 38/398 [00:00<00:01, 210.24it/s]
+Loading weights:  18%|████                   | 71/398 [00:00<00:01, 257.99it/s]
+Loading weights:  28%|██████                | 110/398 [00:00<00:00, 305.64it/s]
+Loading weights:  35%|███████▊              | 141/398 [00:00<00:00, 300.89it/s]
+Loading weights:  44%|█████████▌            | 174/398 [00:00<00:00, 307.37it/s]
+Loading weights:  52%|███████████▎          | 205/398 [00:00<00:00, 297.63it/s]
+Loading weights:  59%|█████████████         | 236/398 [00:00<00:00, 297.28it/s]
+Loading weights:  68%|██████████████▊       | 269/398 [00:00<00:00, 306.93it/s]
+Loading weights:  76%|████████████████▋     | 302/398 [00:01<00:00, 311.10it/s]
+Loading weights:  84%|██████████████████▍   | 334/398 [00:01<00:00, 312.56it/s]
+Loading weights:  92%|████████████████████▎ | 367/398 [00:01<00:00, 314.17it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 298.00it/s]
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/rotary' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/liger-kernels' because Hugging Face Hub is in offline mode.
+WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-community/activation' because Hugging Face Hub is in offline mode.
+{
+  "num_samples": 4320.0,
+  "unique_prompts": 3326.0,
+  "elapsed_sec": 54.33636561700041,
+  "samples_per_sec": 79.50476538034016
+}
+[score] Scoring ood_rewrite -> /root/results_final_v1/scale_200000_s17/ood_rewrite
+{
+  "summary_rows": 4,
+  "paired_rows": 16,
+  "failures": 0,
+  "report": "/root/results_final_v1/scale_200000_s17/ood_rewrite/report.html"
+}
+============================================================
+[SUITE C] Token scaling IS vs RS @ 400000 tokens (seed=17) @ 09:15:56 UTC
+============================================================
+[skip] /root/runs/final_v1/scale_400000_s17/preds_direct_test.jsonl already exists.
+[skip] /root/runs/final_v1/scale_400000_s17/preds_multi_test.jsonl already exists.
+[run] Training LoRA group: IS
+[train:IS] Selected 1953/8640 samples | tokens=400000/400000 (gap=0)
 

@@ -1,12 +1,12 @@
 {
-  "updated_at_beijing": "2026-12-14 17:08:09 +08:00",
-  "updated_at_utc": "2026-12-14T09:08:09Z",
+  "updated_at_beijing": "2026-12-14 17:16:06 +08:00",
+  "updated_at_utc": "2026-12-14T09:16:06Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
   "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[train:IS] step 105/122 | loss=1.1674",
-  "gpu": "NVIDIA GeForce RTX 4090, 81 %, 14752 MiB, 24564 MiB, 72",
+  "current_stage": "[train:IS] Selected 1953/8640 samples | tokens=400000/400000 (gap=0)",
+  "gpu": "NVIDIA GeForce RTX 4090, 0 %, 4 MiB, 24564 MiB, 48",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
@@ -247,7 +247,79 @@
     "live/results/s42/report.html",
     "live/results/s42/sensitivity.csv",
     "live/results/s42/summary.csv",
-    "live/results/s42/updates.csv"
+    "live/results/s42/updates.csv",
+    "live/results/scale_200000_s17/IS/record.json",
+    "live/results/scale_200000_s17/IS/train_stats.json",
+    "live/results/scale_200000_s17/RS/record.json",
+    "live/results/scale_200000_s17/RS/train_stats.json",
+    "live/results/scale_200000_s17/by_state.csv",
+    "live/results/scale_200000_s17/by_timing_step.csv",
+    "live/results/scale_200000_s17/calibration.csv",
+    "live/results/scale_200000_s17/calibration_bins.csv",
+    "live/results/scale_200000_s17/decomposition.csv",
+    "live/results/scale_200000_s17/evaluation/record.json",
+    "live/results/scale_200000_s17/failures.csv",
+    "live/results/scale_200000_s17/flip_summary.csv",
+    "live/results/scale_200000_s17/ood_rewrite/by_state.csv",
+    "live/results/scale_200000_s17/ood_rewrite/by_timing_step.csv",
+    "live/results/scale_200000_s17/ood_rewrite/calibration.csv",
+    "live/results/scale_200000_s17/ood_rewrite/calibration_bins.csv",
+    "live/results/scale_200000_s17/ood_rewrite/decomposition.csv",
+    "live/results/scale_200000_s17/ood_rewrite/evaluation/record.json",
+    "live/results/scale_200000_s17/ood_rewrite/failures.csv",
+    "live/results/scale_200000_s17/ood_rewrite/flip_summary.csv",
+    "live/results/scale_200000_s17/ood_rewrite/paired.csv",
+    "live/results/scale_200000_s17/ood_rewrite/paper/beliefs.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/paper/calibration.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/paper/decomposition.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/paper/effects.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/paper/paper.tex",
+    "live/results/scale_200000_s17/ood_rewrite/paper/q1_diagnostic.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/paper/tables.tex",
+    "live/results/scale_200000_s17/ood_rewrite/paper/timing_step.pdf",
+    "live/results/scale_200000_s17/ood_rewrite/position_bias.csv",
+    "live/results/scale_200000_s17/ood_rewrite/q1_summary.csv",
+    "live/results/scale_200000_s17/ood_rewrite/report.html",
+    "live/results/scale_200000_s17/ood_rewrite/summary.csv",
+    "live/results/scale_200000_s17/ood_rewrite/updates.csv",
+    "live/results/scale_200000_s17/ood_terrain/by_state.csv",
+    "live/results/scale_200000_s17/ood_terrain/by_timing_step.csv",
+    "live/results/scale_200000_s17/ood_terrain/calibration.csv",
+    "live/results/scale_200000_s17/ood_terrain/calibration_bins.csv",
+    "live/results/scale_200000_s17/ood_terrain/decomposition.csv",
+    "live/results/scale_200000_s17/ood_terrain/evaluation/record.json",
+    "live/results/scale_200000_s17/ood_terrain/failures.csv",
+    "live/results/scale_200000_s17/ood_terrain/flip_summary.csv",
+    "live/results/scale_200000_s17/ood_terrain/paired.csv",
+    "live/results/scale_200000_s17/ood_terrain/paper/beliefs.pdf",
+    "live/results/scale_200000_s17/ood_terrain/paper/calibration.pdf",
+    "live/results/scale_200000_s17/ood_terrain/paper/decomposition.pdf",
+    "live/results/scale_200000_s17/ood_terrain/paper/effects.pdf",
+    "live/results/scale_200000_s17/ood_terrain/paper/paper.tex",
+    "live/results/scale_200000_s17/ood_terrain/paper/q1_diagnostic.pdf",
+    "live/results/scale_200000_s17/ood_terrain/paper/tables.tex",
+    "live/results/scale_200000_s17/ood_terrain/paper/timing_step.pdf",
+    "live/results/scale_200000_s17/ood_terrain/position_bias.csv",
+    "live/results/scale_200000_s17/ood_terrain/q1_summary.csv",
+    "live/results/scale_200000_s17/ood_terrain/report.html",
+    "live/results/scale_200000_s17/ood_terrain/summary.csv",
+    "live/results/scale_200000_s17/ood_terrain/updates.csv",
+    "live/results/scale_200000_s17/paired.csv",
+    "live/results/scale_200000_s17/paper/beliefs.pdf",
+    "live/results/scale_200000_s17/paper/calibration.pdf",
+    "live/results/scale_200000_s17/paper/decomposition.pdf",
+    "live/results/scale_200000_s17/paper/effects.pdf",
+    "live/results/scale_200000_s17/paper/paper.tex",
+    "live/results/scale_200000_s17/paper/q1_diagnostic.pdf",
+    "live/results/scale_200000_s17/paper/sensitivity.pdf",
+    "live/results/scale_200000_s17/paper/tables.tex",
+    "live/results/scale_200000_s17/paper/timing_step.pdf",
+    "live/results/scale_200000_s17/position_bias.csv",
+    "live/results/scale_200000_s17/q1_summary.csv",
+    "live/results/scale_200000_s17/report.html",
+    "live/results/scale_200000_s17/sensitivity.csv",
+    "live/results/scale_200000_s17/summary.csv",
+    "live/results/scale_200000_s17/updates.csv"
   ],
   "headline_metrics": {
     "s17/ood_rewrite": {
@@ -1041,6 +1113,181 @@
           "cl_success": "0.9729166666666667",
           "cl_wrong_help": "0.0",
           "cl_net_utility": "0.9112083333333333"
+        }
+      ],
+      "paired_IS": []
+    },
+    "scale_200000_s17/ood_rewrite": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.7096821769606347",
+          "kl": "2.2875959878873156",
+          "brier": "1.154247890196344",
+          "update_err": "0.7108036794596441",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "multi",
+          "D": "0.4042435328429887",
+          "kl": "0.9799896353005046",
+          "brier": "0.8512692839990257",
+          "update_err": "0.4002891847758164",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IS",
+          "D": "0.11763144339833165",
+          "kl": "0.257440524449694",
+          "brier": "0.5714127713545508",
+          "update_err": "0.22432944623771592",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RS",
+          "D": "0.20037868518898233",
+          "kl": "0.41358414368481994",
+          "brier": "0.6523720246436135",
+          "update_err": "0.2616715077217189",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        }
+      ],
+      "paired_IS": []
+    },
+    "scale_200000_s17/ood_terrain": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.4637978896229162",
+          "kl": "1.3298274456348793",
+          "brier": "1.0918772364096816",
+          "update_err": "0.7152851851362002",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "multi",
+          "D": "0.22451275823559194",
+          "kl": "0.5030168281087198",
+          "brier": "0.857847875882315",
+          "update_err": "0.34849088062513706",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IS",
+          "D": "0.21372100941793126",
+          "kl": "0.7519465821941732",
+          "brier": "0.8377305120838501",
+          "update_err": "0.25414094224032846",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RS",
+          "D": "0.17835221854063749",
+          "kl": "0.4749545456562332",
+          "brier": "0.804944836968788",
+          "update_err": "0.27673419725136894",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        }
+      ],
+      "paired_IS": []
+    },
+    "scale_200000_s17": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.5734658153956288",
+          "kl": "1.5046005683551902",
+          "brier": "1.0147241442279413",
+          "update_err": "0.6857658055208252",
+          "cl_success": "0.99375",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162916666666666"
+        },
+        {
+          "policy": "multi",
+          "D": "0.3761930837869935",
+          "kl": "0.8168206111691635",
+          "brier": "0.8236054818089911",
+          "update_err": "0.3532096044367877",
+          "cl_success": "0.9916666666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162083333333334"
+        },
+        {
+          "policy": "IS",
+          "D": "0.10286852950038096",
+          "kl": "0.2332769175550123",
+          "brier": "0.5590876403284363",
+          "update_err": "0.2261261634562306",
+          "cl_success": "0.9958333333333333",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.923875"
+        },
+        {
+          "policy": "RS",
+          "D": "0.13595742788760865",
+          "kl": "0.2987567045653222",
+          "brier": "0.589503033536",
+          "update_err": "0.2684064957039189",
+          "cl_success": "0.9895833333333334",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9199999999999999"
+        },
+        {
+          "policy": "oracle_ref",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.928125"
+        },
+        {
+          "policy": "always_offer",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9"
+        },
+        {
+          "policy": "ask_first",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9708333333333333",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9054166666666666"
+        },
+        {
+          "policy": "goal_only",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9708333333333333",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.909375"
         }
       ],
       "paired_IS": []
