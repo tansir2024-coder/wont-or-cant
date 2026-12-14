@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 20:46:38 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 20:47:24 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
-- **Suite Status**: `RUNNING`
-- **Current Stage**: `[score] Scoring ood_rewrite -> /root/results_final_v1/qwen25_3b_s17/ood_rewrite`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 44`
+- **Suite Status**: `COMPLETE`
+- **Current Stage**: `[ALL ADDONS DONE] Option 2 Addon Suite completed @ 2026-12-14 12:46:35 UTC`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 33`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -43,7 +43,14 @@
 - `qwen25_3b_s17/ood_rewrite/failures.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/failures.csv`
 - `qwen25_3b_s17/ood_rewrite/flip_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/flip_summary.csv`
 - `qwen25_3b_s17/ood_rewrite/paired.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paired.csv`
+- `qwen25_3b_s17/ood_rewrite/paper/beliefs.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/beliefs.pdf`
+- `qwen25_3b_s17/ood_rewrite/paper/calibration.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/calibration.pdf`
+- `qwen25_3b_s17/ood_rewrite/paper/decomposition.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/decomposition.pdf`
+- `qwen25_3b_s17/ood_rewrite/paper/effects.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/effects.pdf`
+- `qwen25_3b_s17/ood_rewrite/paper/paper.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/paper.tex`
+- `qwen25_3b_s17/ood_rewrite/paper/q1_diagnostic.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/q1_diagnostic.pdf`
 - `qwen25_3b_s17/ood_rewrite/paper/tables.tex` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/tables.tex`
+- `qwen25_3b_s17/ood_rewrite/paper/timing_step.pdf` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/paper/timing_step.pdf`
 - `qwen25_3b_s17/ood_rewrite/position_bias.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/position_bias.csv`
 - `qwen25_3b_s17/ood_rewrite/q1_summary.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/q1_summary.csv`
 - `qwen25_3b_s17/ood_rewrite/report.html` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/qwen25_3b_s17/ood_rewrite/report.html`

@@ -1,12 +1,3 @@
-[train:RH] step 255/499 | loss=1.1700
-[train:RH] step 260/499 | loss=1.1673
-[train:RH] step 265/499 | loss=1.1601
-[train:RH] step 270/499 | loss=1.1538
-[train:RH] step 275/499 | loss=1.1466
-[train:RH] step 280/499 | loss=1.1434
-[train:RH] step 285/499 | loss=1.1387
-[train:RH] step 290/499 | loss=1.1342
-[train:RH] step 295/499 | loss=1.1300
 [train:RH] step 300/499 | loss=1.1306
 [train:RH] step 305/499 | loss=1.1312
 [train:RH] step 310/499 | loss=1.1300
@@ -551,4 +542,13 @@ WARNING:kernels._internals.hf_hub:Skipping publisher trust check for 'kernels-co
   "samples_per_sec": 105.9661620514357
 }
 [score] Scoring ood_rewrite -> /root/results_final_v1/qwen25_3b_s17/ood_rewrite
+{
+  "summary_rows": 7,
+  "paired_rows": 32,
+  "failures": 0,
+  "report": "/root/results_final_v1/qwen25_3b_s17/ood_rewrite/report.html"
+}
+============================================================
+[ALL ADDONS DONE] Option 2 Addon Suite completed @ 2026-12-14 12:46:35 UTC
+============================================================
 
