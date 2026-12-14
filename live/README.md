@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 16:48:05 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 16:56:07 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
 - **Suite Status**: `RUNNING`
-- **Current Stage**: `[run] Evaluating LoRA group: IH`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 100 %, 14752 MiB, 24564 MiB, 74`
+- **Current Stage**: `[run] Evaluating LoRA group: MS`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 100 %, 14756 MiB, 24564 MiB, 74`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
@@ -170,4 +170,6 @@
 - `s23/updates.csv` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s23/updates.csv`
 - `s42/IH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s42/IH/record.json`
 - `s42/IS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s42/IS/record.json`
+- `s42/MS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s42/MS/record.json`
+- `s42/RH/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s42/RH/record.json`
 - `s42/RS/record.json` → `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/results/s42/RS/record.json`

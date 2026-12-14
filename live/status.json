@@ -1,12 +1,12 @@
 {
-  "updated_at_beijing": "2026-12-14 16:48:05 +08:00",
-  "updated_at_utc": "2026-12-14T08:48:05Z",
+  "updated_at_beijing": "2026-12-14 16:56:07 +08:00",
+  "updated_at_utc": "2026-12-14T08:56:07Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
   "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[run] Evaluating LoRA group: IH",
-  "gpu": "NVIDIA GeForce RTX 4090, 100 %, 14752 MiB, 24564 MiB, 74",
+  "current_stage": "[run] Evaluating LoRA group: MS",
+  "gpu": "NVIDIA GeForce RTX 4090, 100 %, 14756 MiB, 24564 MiB, 74",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
@@ -172,6 +172,8 @@
     "live/results/s23/updates.csv",
     "live/results/s42/IH/record.json",
     "live/results/s42/IS/record.json",
+    "live/results/s42/MS/record.json",
+    "live/results/s42/RH/record.json",
     "live/results/s42/RS/record.json"
   ],
   "headline_metrics": {
