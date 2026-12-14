@@ -1,10 +1,10 @@
 # Won't or Can't? — Live Experiment Data & Log Interface (`exp-live-logs`)
 
-- **Updated (Beijing Time)**: `2026-12-14 17:48:10 +08:00`
+- **Updated (Beijing Time)**: `2026-12-14 18:17:54 +08:00`
 - **Locked Code**: `release-v1-final` (`623adcb`)
-- **Suite Status**: `COMPLETE`
-- **Current Stage**: `[ALL DONE] Suite A + B + C completed @ 2026-12-14 09:45:29 UTC`
-- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 32`
+- **Suite Status**: `STOPPED`
+- **Current Stage**: `[ADDON 1] 4-shot ICL baseline on Qwen3-4B @ 10:11:48 UTC`
+- **GPU Telemetry**: `NVIDIA GeForce RTX 4090, 0 %, 1 MiB, 24564 MiB, 28`
 
 ## Direct Read-Only Data Endpoints (No Auth Required)
 - **Live JSON Status & Headline Metrics**: `https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json`
