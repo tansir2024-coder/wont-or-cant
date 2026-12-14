@@ -1,387 +1,3 @@
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▏                        | 3/398 [00:00<00:13, 29.53it/s]
-Loading weights:   9%|██                     | 36/398 [00:00<00:01, 193.62it/s]
-Loading weights:  18%|████                   | 70/398 [00:00<00:01, 256.39it/s]
-Loading weights:  26%|█████▋                | 104/398 [00:00<00:01, 281.40it/s]
-Loading weights:  35%|███████▋              | 140/398 [00:00<00:00, 308.54it/s]
-Loading weights:  44%|█████████▌            | 174/398 [00:00<00:00, 309.78it/s]
-Loading weights:  54%|███████████▊          | 213/398 [00:00<00:00, 327.29it/s]
-Loading weights:  63%|█████████████▊        | 251/398 [00:00<00:00, 339.66it/s]
-Loading weights:  73%|████████████████      | 290/398 [00:00<00:00, 346.93it/s]
-Loading weights:  82%|██████████████████▏   | 328/398 [00:01<00:00, 352.26it/s]
-Loading weights:  91%|████████████████████  | 364/398 [00:01<00:00, 342.97it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 312.87it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1278.25it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1691.06it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1210.52it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 4320.0,
-  "unique_prompts": 3326.0,
-  "elapsed_sec": 49.450143155000205,
-  "samples_per_sec": 87.36071777303194
-}
-[ood] ood_rewrite zero-shot multi...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   1%|▎                        | 5/398 [00:00<00:08, 46.58it/s]
-Loading weights:  12%|██▊                    | 48/398 [00:00<00:01, 262.14it/s]
-Loading weights:  23%|█████▎                 | 91/398 [00:00<00:00, 327.16it/s]
-Loading weights:  31%|██████▉               | 125/398 [00:00<00:00, 328.35it/s]
-Loading weights:  41%|█████████             | 163/398 [00:00<00:00, 344.33it/s]
-Loading weights:  50%|██████████▉           | 198/398 [00:00<00:00, 339.02it/s]
-Loading weights:  58%|████████████▊         | 232/398 [00:00<00:00, 337.86it/s]
-Loading weights:  67%|██████████████▊       | 268/398 [00:00<00:00, 331.85it/s]
-Loading weights:  77%|████████████████▉     | 306/398 [00:00<00:00, 343.62it/s]
-Loading weights:  86%|██████████████████▊   | 341/398 [00:01<00:00, 344.13it/s]
-Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 344.93it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 331.25it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1250.54it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1487.17it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1304.10it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 4320.0,
-  "unique_prompts": 3326.0,
-  "elapsed_sec": 59.244276577000164,
-  "samples_per_sec": 72.91843616969933
-}
-[ood] ood_rewrite adapter IS (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 158.54it/s]
-Loading weights:  15%|███▍                   | 60/398 [00:00<00:01, 315.99it/s]
-Loading weights:  26%|█████▋                | 104/398 [00:00<00:00, 366.21it/s]
-Loading weights:  37%|████████▏             | 148/398 [00:00<00:00, 389.18it/s]
-Loading weights:  48%|██████████▌           | 192/398 [00:00<00:00, 402.17it/s]
-Loading weights:  59%|████████████▉         | 235/398 [00:00<00:00, 407.15it/s]
-Loading weights:  70%|███████████████▍      | 279/398 [00:00<00:00, 412.43it/s]
-Loading weights:  81%|█████████████████▋    | 321/398 [00:00<00:00, 411.53it/s]
-Loading weights:  91%|████████████████████  | 363/398 [00:00<00:00, 396.12it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 390.02it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1226.15it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1234.74it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1245.25it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 4320.0,
-  "unique_prompts": 3326.0,
-  "elapsed_sec": 54.4458467569998,
-  "samples_per_sec": 79.34489510799281
-}
-[ood] ood_rewrite adapter RS (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   4%|▉                      | 16/398 [00:00<00:02, 156.59it/s]
-Loading weights:  15%|███▎                   | 58/398 [00:00<00:01, 301.81it/s]
-Loading weights:  26%|█████▋                | 102/398 [00:00<00:00, 356.26it/s]
-Loading weights:  35%|███████▊              | 141/398 [00:00<00:00, 366.35it/s]
-Loading weights:  45%|█████████▉            | 180/398 [00:00<00:00, 372.70it/s]
-Loading weights:  56%|████████████▎         | 223/398 [00:00<00:00, 391.27it/s]
-Loading weights:  67%|██████████████▊       | 267/398 [00:00<00:00, 402.32it/s]
-Loading weights:  78%|█████████████████▏    | 310/398 [00:00<00:00, 402.41it/s]
-Loading weights:  89%|███████████████████▋  | 356/398 [00:00<00:00, 412.68it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 390.00it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1440.85it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1411.27it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1547.14it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 4320.0,
-  "unique_prompts": 3326.0,
-  "elapsed_sec": 54.35916968399988,
-  "samples_per_sec": 79.47141255307938
-}
-[ood] ood_rewrite adapter IH (seed=17)...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
-Loading weights:   6%|█▎                     | 22/398 [00:00<00:01, 213.62it/s]
-Loading weights:  16%|███▋                   | 64/398 [00:00<00:01, 330.10it/s]
-Loading weights:  27%|█████▉                | 108/398 [00:00<00:00, 379.43it/s]
-Loading weights:  38%|████████▍             | 152/398 [00:00<00:00, 397.14it/s]
-Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 411.71it/s]
-Loading weights:  60%|█████████████▎        | 240/398 [00:00<00:00, 419.24it/s]
-Loading weights:  71%|███████████████▋      | 284/398 [00:00<00:00, 420.23it/s]
-Loading weights:  82%|██████████████████    | 327/398 [00:00<00:00, 419.62it/s]
-Loading weights:  93%|████████████████████▌ | 372/398 [00:00<00:00, 427.67it/s]
-Loading weights: 100%|██████████████████████| 398/398 [00:00<00:00, 410.02it/s]
-
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-Fetching 7 files:   0%|                                  | 0/7 [00:00<?, ?it/s]
-Fetching 7 files: 100%|████████████████████████| 7/7 [00:00<00:00, 1752.42it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-
-Downloading bytes:                                         |  0.00B            
-
-
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 21 files:   0%|                                | 0/21 [00:00<?, ?it/s]
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Fetching 21 files: 100%|█████████████████████| 21/21 [00:00<00:00, 1914.17it/s]
-
-
-
-Download complete:                                         |  0.00B            
-
-
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Downloading bytes:                                         |  0.00B            
-
-Reconstructing (incomplete total...): |           |  0.00B /  0.00B            
-
-
-
-
-Fetching 8 files:   0%|                                  | 0/8 [00:00<?, ?it/s]
-Fetching 8 files: 100%|████████████████████████| 8/8 [00:00<00:00, 1651.63it/s]
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-
-Download complete:                                         |  0.00B            
-
-Reconstruction complete: |                        |  0.00B /  0.00B            
-{
-  "num_samples": 4320.0,
   "unique_prompts": 3326.0,
   "elapsed_sec": 54.344527150999966,
   "samples_per_sec": 79.49282524800678
@@ -635,4 +251,261 @@ Reconstruction complete: |                        |  0.00B /  0.00B
 [train:IS] step 30/489 | loss=1.4942
 [train:IS] step 35/489 | loss=1.4766
 [train:IS] step 40/489 | loss=1.4546
+[train:IS] step 45/489 | loss=1.4260
+[train:IS] step 50/489 | loss=1.4035
+[train:IS] step 55/489 | loss=1.3836
+[train:IS] step 60/489 | loss=1.3576
+[train:IS] step 65/489 | loss=1.3426
+[train:IS] step 70/489 | loss=1.3222
+[train:IS] step 75/489 | loss=1.3026
+[train:IS] step 80/489 | loss=1.2808
+[train:IS] step 85/489 | loss=1.2601
+[train:IS] step 90/489 | loss=1.2477
+[train:IS] step 95/489 | loss=1.2277
+[train:IS] step 100/489 | loss=1.2071
+[train:IS] step 105/489 | loss=1.1940
+[train:IS] step 110/489 | loss=1.1821
+[train:IS] step 115/489 | loss=1.1726
+[train:IS] step 120/489 | loss=1.1669
+[train:IS] step 125/489 | loss=1.1581
+[train:IS] step 130/489 | loss=1.1451
+[train:IS] step 135/489 | loss=1.1273
+[train:IS] step 140/489 | loss=1.1167
+[train:IS] step 145/489 | loss=1.1086
+[train:IS] step 150/489 | loss=1.0958
+[train:IS] step 155/489 | loss=1.0846
+[train:IS] step 160/489 | loss=1.0736
+[train:IS] step 165/489 | loss=1.0669
+[train:IS] step 170/489 | loss=1.0556
+[train:IS] step 175/489 | loss=1.0464
+[train:IS] step 180/489 | loss=1.0431
+[train:IS] step 185/489 | loss=1.0429
+[train:IS] step 190/489 | loss=1.0348
+[train:IS] step 195/489 | loss=1.0311
+[train:IS] step 200/489 | loss=1.0328
+[train:IS] step 205/489 | loss=1.0271
+[train:IS] step 210/489 | loss=1.0208
+[train:IS] step 215/489 | loss=1.0148
+[train:IS] step 220/489 | loss=1.0095
+[train:IS] step 225/489 | loss=1.0048
+[train:IS] step 230/489 | loss=1.0008
+[train:IS] step 235/489 | loss=0.9979
+[train:IS] step 240/489 | loss=0.9915
+[train:IS] step 245/489 | loss=0.9858
+[train:IS] step 250/489 | loss=0.9816
+[train:IS] step 255/489 | loss=0.9787
+[train:IS] step 260/489 | loss=0.9740
+[train:IS] step 265/489 | loss=0.9704
+[train:IS] step 270/489 | loss=0.9659
+[train:IS] step 275/489 | loss=0.9630
+[train:IS] step 280/489 | loss=0.9608
+[train:IS] step 285/489 | loss=0.9568
+[train:IS] step 290/489 | loss=0.9567
+[train:IS] step 295/489 | loss=0.9530
+[train:IS] step 300/489 | loss=0.9479
+[train:IS] step 305/489 | loss=0.9457
+[train:IS] step 310/489 | loss=0.9440
+[train:IS] step 315/489 | loss=0.9418
+[train:IS] step 320/489 | loss=0.9387
+[train:IS] step 325/489 | loss=0.9369
+[train:IS] step 330/489 | loss=0.9352
+[train:IS] step 335/489 | loss=0.9337
+[train:IS] step 340/489 | loss=0.9290
+[train:IS] step 345/489 | loss=0.9291
+[train:IS] step 350/489 | loss=0.9271
+[train:IS] step 355/489 | loss=0.9244
+[train:IS] step 360/489 | loss=0.9217
+[train:IS] step 365/489 | loss=0.9186
+[train:IS] step 370/489 | loss=0.9154
+[train:IS] step 375/489 | loss=0.9136
+[train:IS] step 380/489 | loss=0.9124
+[train:IS] step 385/489 | loss=0.9110
+[train:IS] step 390/489 | loss=0.9092
+[train:IS] step 395/489 | loss=0.9076
+[train:IS] step 400/489 | loss=0.9066
+[train:IS] step 405/489 | loss=0.9057
+[train:IS] step 410/489 | loss=0.9023
+[train:IS] step 415/489 | loss=0.9010
+[train:IS] step 420/489 | loss=0.8982
+[train:IS] step 425/489 | loss=0.8953
+[train:IS] step 430/489 | loss=0.8942
+[train:IS] step 435/489 | loss=0.8941
+[train:IS] step 440/489 | loss=0.8928
+[train:IS] step 445/489 | loss=0.8919
+[train:IS] step 450/489 | loss=0.8900
+[train:IS] step 455/489 | loss=0.8880
+[train:IS] step 460/489 | loss=0.8874
+[train:IS] step 465/489 | loss=0.8855
+[train:IS] step 470/489 | loss=0.8835
+[train:IS] step 475/489 | loss=0.8826
+[train:IS] step 480/489 | loss=0.8822
+[train:IS] step 485/489 | loss=0.8814
+[train:IS] step 489/489 | loss=0.8799
+[run] Evaluating LoRA group: IS
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▏                        | 3/398 [00:00<00:13, 28.23it/s]
+Loading weights:   9%|██                     | 36/398 [00:00<00:01, 199.41it/s]
+Loading weights:  17%|███▉                   | 69/398 [00:00<00:01, 254.84it/s]
+Loading weights:  24%|█████▌                 | 96/398 [00:00<00:01, 260.57it/s]
+Loading weights:  32%|██████▉               | 126/398 [00:00<00:00, 274.44it/s]
+Loading weights:  40%|████████▊             | 159/398 [00:00<00:00, 286.83it/s]
+Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 311.79it/s]
+Loading weights:  58%|████████████▊         | 231/398 [00:00<00:00, 322.80it/s]
+Loading weights:  67%|██████████████▊       | 267/398 [00:00<00:00, 330.82it/s]
+Loading weights:  76%|████████████████▋     | 301/398 [00:01<00:00, 327.18it/s]
+Loading weights:  84%|██████████████████▌   | 335/398 [00:01<00:00, 324.89it/s]
+Loading weights:  92%|████████████████████▎ | 368/398 [00:01<00:00, 325.03it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 303.19it/s]
+[run] Training LoRA group: RS
+[train:RS] Selected 3988/8640 samples | tokens=799944/800000 (gap=56)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   4%|▊                      | 15/398 [00:00<00:02, 144.41it/s]
+Loading weights:  12%|██▊                    | 49/398 [00:00<00:01, 256.25it/s]
+Loading weights:  22%|████▉                  | 86/398 [00:00<00:01, 303.16it/s]
+Loading weights:  31%|██████▉               | 125/398 [00:00<00:00, 330.81it/s]
+Loading weights:  40%|████████▊             | 159/398 [00:00<00:00, 331.52it/s]
+Loading weights:  49%|██████████▊           | 196/398 [00:00<00:00, 343.68it/s]
+Loading weights:  59%|█████████████         | 236/398 [00:00<00:00, 357.63it/s]
+Loading weights:  70%|███████████████▎      | 278/398 [00:00<00:00, 376.41it/s]
+Loading weights:  80%|█████████████████▋    | 319/398 [00:00<00:00, 383.51it/s]
+Loading weights:  90%|███████████████████▊  | 358/398 [00:01<00:00, 364.84it/s]
+Loading weights:  99%|█████████████████████▊| 395/398 [00:01<00:00, 362.29it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 347.47it/s]
+[train:RS] step 5/499 | loss=2.0313
+[train:RS] step 10/499 | loss=1.8113
+[train:RS] step 15/499 | loss=1.6783
+[train:RS] step 20/499 | loss=1.6079
+[train:RS] step 25/499 | loss=1.5627
+[train:RS] step 30/499 | loss=1.5333
+[train:RS] step 35/499 | loss=1.5105
+[train:RS] step 40/499 | loss=1.4834
+[train:RS] step 45/499 | loss=1.4396
+[train:RS] step 50/499 | loss=1.4132
+[train:RS] step 55/499 | loss=1.3775
+[train:RS] step 60/499 | loss=1.3554
+[train:RS] step 65/499 | loss=1.3601
+[train:RS] step 70/499 | loss=1.3377
+[train:RS] step 75/499 | loss=1.3131
+[train:RS] step 80/499 | loss=1.2886
+[train:RS] step 85/499 | loss=1.2688
+[train:RS] step 90/499 | loss=1.2550
+[train:RS] step 95/499 | loss=1.2391
+[train:RS] step 100/499 | loss=1.2284
+[train:RS] step 105/499 | loss=1.2136
+[train:RS] step 110/499 | loss=1.1948
+[train:RS] step 115/499 | loss=1.1830
+[train:RS] step 120/499 | loss=1.1709
+[train:RS] step 125/499 | loss=1.1587
+[train:RS] step 130/499 | loss=1.1525
+[train:RS] step 135/499 | loss=1.1415
+[train:RS] step 140/499 | loss=1.1288
+[train:RS] step 145/499 | loss=1.1188
+[train:RS] step 150/499 | loss=1.1132
+[train:RS] step 155/499 | loss=1.1053
+[train:RS] step 160/499 | loss=1.1051
+[train:RS] step 165/499 | loss=1.1020
+[train:RS] step 170/499 | loss=1.0981
+[train:RS] step 175/499 | loss=1.0920
+[train:RS] step 180/499 | loss=1.0869
+[train:RS] step 185/499 | loss=1.0826
+[train:RS] step 190/499 | loss=1.0761
+[train:RS] step 195/499 | loss=1.0689
+[train:RS] step 200/499 | loss=1.0640
+[train:RS] step 205/499 | loss=1.0618
+[train:RS] step 210/499 | loss=1.0596
+[train:RS] step 215/499 | loss=1.0568
+[train:RS] step 220/499 | loss=1.0489
+[train:RS] step 225/499 | loss=1.0423
+[train:RS] step 230/499 | loss=1.0384
+[train:RS] step 235/499 | loss=1.0343
+[train:RS] step 240/499 | loss=1.0318
+[train:RS] step 245/499 | loss=1.0261
+[train:RS] step 250/499 | loss=1.0236
+[train:RS] step 255/499 | loss=1.0212
+[train:RS] step 260/499 | loss=1.0211
+[train:RS] step 265/499 | loss=1.0165
+[train:RS] step 270/499 | loss=1.0132
+[train:RS] step 275/499 | loss=1.0080
+[train:RS] step 280/499 | loss=1.0038
+[train:RS] step 285/499 | loss=1.0019
+[train:RS] step 290/499 | loss=1.0001
+[train:RS] step 295/499 | loss=0.9970
+[train:RS] step 300/499 | loss=0.9956
+[train:RS] step 305/499 | loss=0.9955
+[train:RS] step 310/499 | loss=0.9950
+[train:RS] step 315/499 | loss=0.9925
+[train:RS] step 320/499 | loss=0.9905
+[train:RS] step 325/499 | loss=0.9878
+[train:RS] step 330/499 | loss=0.9841
+[train:RS] step 335/499 | loss=0.9796
+[train:RS] step 340/499 | loss=0.9807
+[train:RS] step 345/499 | loss=0.9801
+[train:RS] step 350/499 | loss=0.9793
+[train:RS] step 355/499 | loss=0.9775
+[train:RS] step 360/499 | loss=0.9752
+[train:RS] step 365/499 | loss=0.9721
+[train:RS] step 370/499 | loss=0.9702
+[train:RS] step 375/499 | loss=0.9683
+[train:RS] step 380/499 | loss=0.9669
+[train:RS] step 385/499 | loss=0.9636
+[train:RS] step 390/499 | loss=0.9631
+[train:RS] step 395/499 | loss=0.9625
+[train:RS] step 400/499 | loss=0.9628
+[train:RS] step 405/499 | loss=0.9611
+[train:RS] step 410/499 | loss=0.9599
+[train:RS] step 415/499 | loss=0.9591
+[train:RS] step 420/499 | loss=0.9567
+[train:RS] step 425/499 | loss=0.9567
+[train:RS] step 430/499 | loss=0.9547
+[train:RS] step 435/499 | loss=0.9527
+[train:RS] step 440/499 | loss=0.9520
+[train:RS] step 445/499 | loss=0.9494
+[train:RS] step 450/499 | loss=0.9482
+[train:RS] step 455/499 | loss=0.9458
+[train:RS] step 460/499 | loss=0.9453
+[train:RS] step 465/499 | loss=0.9448
+[train:RS] step 470/499 | loss=0.9442
+[train:RS] step 475/499 | loss=0.9437
+[train:RS] step 480/499 | loss=0.9434
+[train:RS] step 485/499 | loss=0.9412
+[train:RS] step 490/499 | loss=0.9398
+[train:RS] step 495/499 | loss=0.9380
+[train:RS] step 499/499 | loss=0.9376
+[run] Evaluating LoRA group: RS
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 4/398 [00:00<00:10, 37.96it/s]
+Loading weights:   9%|██▏                    | 37/398 [00:00<00:01, 204.85it/s]
+Loading weights:  20%|████▌                  | 80/398 [00:00<00:01, 299.42it/s]
+Loading weights:  29%|██████▎               | 115/398 [00:00<00:00, 315.30it/s]
+Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 349.51it/s]
+Loading weights:  48%|██████████▋           | 193/398 [00:00<00:00, 346.02it/s]
+Loading weights:  58%|████████████▋         | 229/398 [00:00<00:00, 349.14it/s]
+Loading weights:  66%|██████████████▌       | 264/398 [00:00<00:00, 348.89it/s]
+Loading weights:  76%|████████████████▋     | 301/398 [00:00<00:00, 348.88it/s]
+Loading weights:  85%|██████████████████▋   | 339/398 [00:01<00:00, 357.24it/s]
+Loading weights:  95%|████████████████████▊ | 377/398 [00:01<00:00, 361.10it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 336.89it/s]
+[run] Training LoRA group: IH
+[train:IH] Selected 3907/8640 samples | tokens=799857/800000 (gap=143)
+
+Loading weights:   0%|                                 | 0/398 [00:00<?, ?it/s]
+Loading weights:   1%|▎                        | 4/398 [00:00<00:09, 39.97it/s]
+Loading weights:  10%|██▏                    | 38/398 [00:00<00:01, 213.08it/s]
+Loading weights:  20%|████▌                  | 80/398 [00:00<00:01, 305.64it/s]
+Loading weights:  29%|██████▎               | 114/398 [00:00<00:00, 314.89it/s]
+Loading weights:  40%|████████▋             | 158/398 [00:00<00:00, 351.85it/s]
+Loading weights:  51%|███████████           | 201/398 [00:00<00:00, 374.66it/s]
+Loading weights:  61%|█████████████▍        | 244/398 [00:00<00:00, 389.21it/s]
+Loading weights:  71%|███████████████▋      | 283/398 [00:00<00:00, 379.34it/s]
+Loading weights:  81%|█████████████████▉    | 324/398 [00:00<00:00, 384.49it/s]
+Loading weights:  92%|████████████████████▏ | 366/398 [00:01<00:00, 393.09it/s]
+Loading weights: 100%|██████████████████████| 398/398 [00:01<00:00, 358.18it/s]
+[train:IH] step 5/489 | loss=1.8218
+[train:IH] step 10/489 | loss=1.7399
+[train:IH] step 15/489 | loss=1.6606
+[train:IH] step 20/489 | loss=1.5873
+[train:IH] step 25/489 | loss=1.5528
 
