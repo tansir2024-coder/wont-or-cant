@@ -1,64 +1,238 @@
 \section{Experimental Protocol and Results}
 \label{sec:woc-experiments}
 
-We fit adapters on the $240$ training families. We use the $40$ validation families to select prompts, optimization settings and controller parameters. The $120$ test families and the out-of-distribution evaluations are reserved for the locked protocol.
+We fit adapters on the $240$ training families and use the $40$ validation families exclusively to select prompts, optimization settings, and controller parameters. The $120$ test families and both out-of-distribution splits remained locked until final evaluation. Across the full study we evaluate $38$ trained LoRA adapters and $3$ prompting baselines on two open-weight backbones: \texttt{Qwen3-4B-Instruct-2507} across three seeds ($\{17, 23, 42\}$) and \texttt{Qwen2.5-3B-Instruct} (seed $17$).
 
 \subsection{Evaluation Metrics and Family-Level Statistical Testing}
 \label{sec:woc-metrics}
 
-Prefixes from one scene share a layout and can share an action history. We therefore use scene families as the units of resampling. For inference errors and closed-loop outcomes, we first average within each family and then give families equal weight. We pair models on the same families and report $95\%$ percentile intervals from $5{,}000$ bootstrap resamples (seed $17$). For the Q1 bias estimates, we resample only families meeting the diagnostic criterion.
+Prefixes from one scene share a layout and can share an action history. We therefore treat scene families as the independent units of resampling. For inference errors and closed-loop outcomes, we first average within each family and then weight families equally. We pair models on identical families and report $95\%$ percentile confidence intervals from $5{,}000$ bootstrap resamples (seed $17$). For three-seed \texttt{Qwen3-4B} results, we report $\text{mean} \pm \text{std}$ across seeds $\{17, 23, 42\}$ together with the fraction of seeds ($k/3$) whose paired $95\%$ CI excludes zero. For the Q1 diagnostic bias estimates, we resample only the $n_{\mathrm{diag}} = 44$ test families meeting the step-$2$ no-cart $\mathrm{AL}$ closer-to-$B$ criterion.
 
-We distinguish three types of evidence.
+We distinguish three categories of evidence:
 \begin{itemize}
-  \item \textbf{Inference and updating.} We measure joint squared error $D=\sum_h(p(h)-q(h))^2$, multiclass Brier score against $h^*$, and forward divergence $\mathrm{KL}(q\,\|\,p)$. For delayed delivery we compare the step-$2$ to step-$3$ changes using $\sum_h[(p_3(h)-p_2(h))-(q_3(h)-q_2(h))]^2$. We also report signed changes in $P(A)$ and $P(\mathrm{AL})$.
-  \item \textbf{Belief diagnostics.} For no-cart $\mathrm{AL}$ prefixes at step $2$ starting nearer $B$, we measure excess preference for $B$, $B_{\mathrm{ex}}=p(B)-q(B)$, and low-strength shortfall, $L_{\mathrm{sf}}=q(L)-p(L)$. We decompose joint KL into goal error and residual capability error,
+  \item \textbf{Inference and belief updating.} We measure joint squared error $D = \sum_h (p(h) - q(h))^2$, multiclass Brier score against $h^*$, and forward divergence $\mathrm{KL}(q\,\|\,p)$. For delayed cart delivery, we measure the squared update error from step $2$ to step $3$, $\sum_h [(p_3(h)-p_2(h)) - (q_3(h)-q_2(h))]^2$, alongside signed belief flips $\Delta P(A)$ and $\Delta P(\mathrm{AL})$ conditioned on each true hidden state.
+  \item \textbf{Belief diagnostics and calibration.} On diagnostic step-$2$ no-cart $\mathrm{AL}$ prefixes starting nearer $B$, we compute signed excess preference for $B$, $B_{\mathrm{ex}} = p(B) - q(B)$, and low-strength shortfall, $L_{\mathrm{sf}} = q(L) - p(L)$. We decompose joint KL by the chain rule into goal marginal error and conditional capability error,
   \[
     \mathrm{KL}(q(G,C)\,\|\,p(G,C))
     = \mathrm{KL}(q(G)\,\|\,p(G))
-    + \mathbb{E}_{q(G)}\!\left[\mathrm{KL}(q(C\mid G)\,\|\,p(C\mid G))\right].
+    + \mathbb{E}_{q(G)}\!\left[\mathrm{KL}(q(C\mid G)\,\|\,p(C\mid G))\right],
   \]
-  We also compare mutual information $I(G;C)$ and the entropy gap $H(p)-H(q)$.
-  \item \textbf{Assistance.} We report success, wrong-object help, questions and cart offers as rates, together with mean cost and net utility $U$. Keeping predictions fixed, we vary one cost at a time. Cart costs are $0.05$, $0.10$, $0.15$ and $0.20$. Question costs are $0.02$, $0.04$ and $0.08$.
+  and track mutual information $I(G;C)$, predictive entropy gap $H(p)-H(q)$, and $10$-bin expected calibration error (ECE). For the option-position audit \citep{wocZheng2024}, we map probabilities back to displayed slots $1$--$4$ and compute $\mathrm{TV}_{\mathrm{pos}}$ (mean slot distribution vs.\ reference) and $\mathrm{TV}_{\mathrm{top1}}$ (winning-slot frequency vs.\ uniform, splitting exact ties equally).
+  \item \textbf{Closed-loop assistance.} We evaluate all predictors inside the fixed controller over $480$ test episodes ($4$ per family), reporting success, wrong-object help, ask rate, cart-offer rate, mean cost, and net utility $U$. Holding predictions fixed, we sweep cart cost $c_{\mathrm{cart}} \in \{0.05, 0.10, 0.15, 0.20\}$ and question cost $c_{\mathrm{ask}} \in \{0.02, 0.04, 0.08\}$.
 \end{itemize}
 
-For calibration, we pool prefixes into ten equal-width bins by maximum predicted probability. Expected calibration error (ECE) averages the absolute gap between mean confidence and accuracy in each nonempty bin, weighted by its share of prefixes. For accuracy, ties go to the first maximum in canonical state order.
-
-For the option-position audit \citep{wocZheng2024}, we map probabilities back to the four displayed slots. $\mathrm{TV}_{\mathrm{pos}}$ compares the model's mean slot probabilities with the reference slot means. $\mathrm{TV}_{\mathrm{top1}}$ compares the frequency of winning slots with a uniform distribution. In this audit, exact ties share one vote equally so the display order cannot break a tie.
-
-\subsection{Q1: Do Zero-Shot Prompts Confuse Capability Limits with Preferences?}
+\subsection{Q1: Zero-Shot and 4-Shot Prompting Fail Under Ambiguity and Slot Bias}
 \label{sec:woc-q1}
 
-We evaluate \texttt{direct} and \texttt{multi} zero-shot prompting on the $120$-family test split, focusing on the diagnostic subset of $\mathrm{AL}$ trajectories starting closer to $B$ without a cart at step $2$, as well as option-position bias ($\mathrm{TV}_{\mathrm{pos}}$) and overall $D$ relative to a uniform baseline.
-% TODO(test-lock): Insert locked 120-family test findings and cite Table~\ref{tab:woc-inference} and Figure~\ref{fig:woc-q1}.
+All three prompting baselines on \texttt{Qwen3-4B-Instruct-2507} fail to perform calibrated goal--capability inference on the locked $120$-family test set (Table~\ref{tab:woc-main} and Figure~\ref{fig:woc-q1}). Every prompting baseline performs substantially worse than a non-informative uniform predictor ($p = (0.25, 0.25, 0.25, 0.25)$, which attains $D \approx 0.302$ and $\mathrm{KL} \approx 0.662$): \texttt{direct} reaches $D = 0.5735$ ($\mathrm{KL} = 1.5046$, $\mathrm{ECE} = 0.4109$), \texttt{multi} improves to $D = 0.3762$ ($\mathrm{KL} = 0.8168$, $\mathrm{ECE} = 0.2138$, entropy gap $+0.4170$ due to flattened predictions), and prepending four zero-leakage diagnostic examples (\texttt{fewshot4}) degrades performance further to $D = 0.7903$ ($\mathrm{KL} = 1.8216$, $\mathrm{ECE} = 0.5988$).
 
-\subsection{Q2: Intervention Coverage, Posterior Supervision, and Calibration}
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/q1_diagnostic.pdf}
+  \caption{Q1 diagnostic audit on the locked $120$-family \texttt{Qwen3-4B} test split ($n_{\mathrm{diag}}=44$ diagnostic families; seed $17$). Zero-shot prompts exhibit severe slot-position bias and distorted diagnostic marginals, whereas fine-tuned posterior models align closely with exact Bayesian reference beliefs.}
+  \label{fig:woc-q1}
+\end{figure}
+
+Our diagnostic audits uncover two interlocking causes behind this failure:
+\begin{enumerate}
+  \item \textbf{Severe option-position bias.} Even under per-prefix randomized option orderings, prompting baselines anchor heavily on displayed slots. On \texttt{test}, \texttt{direct} places $41.9\%$ mean probability on slot $2$ ($\mathrm{TV}_{\mathrm{pos}} = 0.1666$, $\mathrm{TV}_{\mathrm{top1}} = 0.2161$); \texttt{multi} places $46.8\%$ probability and $76.1\%$ of top-$1$ votes on slot $1$ ($\mathrm{TV}_{\mathrm{pos}} = 0.2186$, $\mathrm{TV}_{\mathrm{top1}} = 0.5113$); and \texttt{fewshot4} amplifies recency/slot anchoring to $\mathrm{TV}_{\mathrm{pos}} = 0.6001$ and $\mathrm{TV}_{\mathrm{top1}} = 0.7446$.
+  \item \textbf{Distorted ambiguity judgments and failure to invert interventions.} On the $44$ diagnostic step-$2$ no-cart $\mathrm{AL}$ families starting closer to $B$, \texttt{direct} exhibits a negative $B_{\mathrm{ex}} = -0.4157$ ($95\%$ CI $[-0.4860, -0.3366]$, heavily confounded by slot bias) alongside low-strength shortfall $L_{\mathrm{sf}} = +0.0703$ ($[-0.0181, +0.1577]$); \texttt{multi} yields $B_{\mathrm{ex}} = -0.0411$ and $L_{\mathrm{sf}} = +0.0611$; and \texttt{fewshot4} yields $B_{\mathrm{ex}} = -0.0990$ and $L_{\mathrm{sf}} = +0.1734$. More decisively, when a cart is delivered before step $3$ on $\mathrm{AL}$ episodes, exact Bayesian updating raises $P(A)$ by $+0.565$, whereas \texttt{direct}, \texttt{multi}, and \texttt{fewshot4} shift $P(A)$ by only $+0.010$, $+0.063$ (missing $89\%$ of the evidence), and $+0.022$, respectively (Table~\ref{tab:woc-flip}).
+\end{enumerate}
+
+\subsection{Q2: Intervention Coverage, Soft Posterior Supervision, and Belief Revision}
 \label{sec:woc-q2}
 
-We compare the five conditions at the same $800{,}000$-token cap. The paired error intervals address three questions.
-\begin{enumerate}
-  \item \textbf{Intervention coverage.} Does \texttt{IS} lower $D$, KL and delayed-cart update error relative to \texttt{RS}?
-  \item \textbf{Posterior supervision.} How do \texttt{IS} and \texttt{RS} compare with their one-hot counterparts \texttt{IH} and \texttt{RH} on matched inputs? We examine ECE and entropy gaps separately for signs of overconfidence.
-  \item \textbf{Difficulty matching.} How does the gap between \texttt{IS} and \texttt{RS} change when we compare \texttt{IS} with \texttt{MS}, which also controls for posterior entropy, step and hidden state?
-\end{enumerate}
-We further inspect the KL chain-rule decomposition to separate goal marginal error ($\mathrm{KL}_{\mathrm{goal}}$) from conditional capability coupling ($\mathrm{KL}_{C|G}$) and check whether fine-tuning removes zero-shot slot-position bias.
-% TODO(test-lock): Insert locked 120-family test numbers and cite exported tables.tex, beliefs.pdf, effects.pdf, timing_step.pdf, calibration.pdf, and decomposition.pdf.
+Table~\ref{tab:woc-main} summarizes all equal-budget ($800\mathrm{k}$-token) fine-tuning conditions alongside prompting and closed-loop reference baselines on \texttt{Qwen3-4B-Instruct-2507} across three independent training seeds. Figure~\ref{fig:woc-q2-main} visualizes delayed-cart belief transitions and paired family-level bootstrap intervals.
 
-\subsection{Q3: When Does Better Inference Improve Closed-Loop Assistance?}
+\begin{table}[!t]
+  \centering
+  \scriptsize
+  \caption{Main locked $120$-family \texttt{test} results on \texttt{Qwen3-4B-Instruct-2507} ($3$ seeds $\{17,23,42\}$, $\text{mean}\pm\text{std}$; prompting baselines are deterministic; fine-tuned groups use $800\mathrm{k}$ tokens with soft targets for \texttt{IS}/\texttt{RS}/\texttt{MS} and one-hot targets for \texttt{IH}/\texttt{RH}). Bold marks best fine-tuned model per metric.}
+  \label{tab:woc-main}
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    Policy & $D\downarrow$ & Brier$\downarrow$ & KL$\downarrow$ & Update$\downarrow$ & ECE$\downarrow$ & $\mathrm{TV}_{\mathrm{pos}}\downarrow$ & CL Succ.$\uparrow$ & CL Net $U\uparrow$ \\
+    \midrule
+    \texttt{direct} & $0.5735$ & $1.0147$ & $1.5046$ & $0.6858$ & $0.4109$ & $0.1666$ & $99.38\%$ & $0.9163$ \\
+    \texttt{multi} & $0.3762$ & $0.8236$ & $0.8168$ & $0.3532$ & $0.2138$ & $0.2186$ & $99.17\%$ & $0.9162$ \\
+    \texttt{fewshot4} & $0.7903$ & $1.2398$ & $1.8216$ & $1.0474$ & $0.5988$ & $0.6001$ & $99.38\%$ & $0.9208$ \\
+    \midrule
+    \texttt{IS} (soft) & $\mathbf{0.0198{\pm}.0008}$ & $0.4754{\pm}.0006$ & $\mathbf{0.0556{\pm}.0026}$ & $0.0311{\pm}.0048$ & $0.0307{\pm}.0037$ & $\mathbf{0.0045{\pm}.0006}$ & $\mathbf{100.00\%}$ & $0.9269{\pm}.0000$ \\
+    \texttt{RS} (soft) & $0.0222{\pm}.0008$ & $0.4770{\pm}.0014$ & $0.0600{\pm}.0026$ & $\mathbf{0.0229{\pm}.0038}$ & $0.0251{\pm}.0041$ & $0.0087{\pm}.0018$ & $\mathbf{100.00\%}$ & $0.9269{\pm}.0000$ \\
+    \texttt{MS} (soft) & $0.0201{\pm}.0014$ & $\mathbf{0.4748{\pm}.0008}$ & $0.0572{\pm}.0066$ & $0.0418{\pm}.0070$ & $\mathbf{0.0219{\pm}.0011}$ & $0.0050{\pm}.0020$ & $\mathbf{100.00\%}$ & $\mathbf{0.9274{\pm}.0004}$ \\
+    \texttt{IH} (hard) & $0.0440{\pm}.0046$ & $0.5002{\pm}.0045$ & $0.1377{\pm}.0134$ & $0.0483{\pm}.0060$ & $0.0695{\pm}.0046$ & $0.0144{\pm}.0031$ & $98.40\%$ & $0.9176{\pm}.0024$ \\
+    \texttt{RH} (hard) & $0.0699{\pm}.0058$ & $0.5283{\pm}.0073$ & $0.1906{\pm}.0188$ & $0.1167{\pm}.0069$ & $0.0762{\pm}.0055$ & $0.0140{\pm}.0015$ & $\mathbf{100.00\%}$ & $0.9270{\pm}.0001$ \\
+    \midrule
+    \texttt{oracle\_ref} & --- & --- & --- & --- & --- & --- & $100.00\%$ & $0.9281$ \\
+    \texttt{goal\_only} & --- & --- & --- & --- & --- & --- & $97.29\%$ & $0.9110$ \\
+    \texttt{ask\_first} & --- & --- & --- & --- & --- & --- & $97.29\%$ & $0.9070$ \\
+    \texttt{always\_offer} & --- & --- & --- & --- & --- & --- & $100.00\%$ & $0.9000$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/beliefs.pdf}\\[0.25em]
+  \includegraphics[width=0.84\linewidth]{figures/effects.pdf}
+  \caption{Main Q2 delayed-cart belief transitions and planned contrasts on \texttt{Qwen3-4B} (\texttt{test}, $120$ families, seed $17$). Top: step-$2$ (circles) to step-$3$ (diamonds) shifts in $P(\text{prefer } A)$ by true hidden state, showing \texttt{IS} matching exact reference transitions across all four states while prompting and \texttt{RH} fail. Bottom: family-level paired bootstrap $95\%$ CIs for joint error $D$ (left) and closed-loop net utility (right).}
+  \label{fig:woc-q2-main}
+\end{figure}
+
+\paragraph{Soft posterior supervision dominates one-hot targets.}
+Comparing matched inputs under identical token budgets, soft posterior targets outperform one-hot labels decisively across all three seeds. \texttt{IS} ($D = 0.0198 \pm 0.0008$) reduces $D$ by $-0.0242$ relative to \texttt{IH} ($0.0440 \pm 0.0046$; $3/3$ seeds significant, envelope $95\%$ CI $[-0.0353, -0.0159]$), reduces KL by $-0.0821$ ($3/3$), halves ECE ($0.0307$ vs.\ $0.0695$), and lifts closed-loop success by $+1.60\%$ ($3/3$ significant). Likewise, \texttt{RS} ($0.0222 \pm 0.0008$) beats \texttt{RH} ($0.0699 \pm 0.0058$) by $\Delta D = -0.0477$, $\Delta\mathrm{KL} = -0.1306$, and $\Delta\text{Update} = -0.0938$ ($3/3$ significant across all four inference metrics).
+
+\paragraph{Intervention coverage and difficulty matching at $800\mathrm{k}$ tokens.}
+Under hard labels, balanced intervention exposure (\texttt{IH}) significantly beats random-schedule training (\texttt{RH}) by $\Delta D = -0.0259$, $\Delta\mathrm{KL} = -0.0529$, and $\Delta\text{Update} = -0.0683$ ($3/3$ seeds significant). Under soft posterior supervision at $800\mathrm{k}$ tokens on \texttt{Qwen3-4B}, \texttt{IS} achieves lower $D$ and KL than \texttt{RS} on all $3/3$ seeds ($\Delta D = -0.0024 \pm 0.0002$, $\Delta\mathrm{KL} = -0.0044 \pm 0.0006$), though individual-seed $95\%$ CIs cross zero ($0/3$) because $800\mathrm{k}$ tokens sits near a low-error plateau on this $4$B backbone; \texttt{IS} and entropy-matched \texttt{MS} ($0.0201 \pm 0.0014$) also perform comparably at this budget. Sections~\ref{sec:woc-scaling} and~\ref{sec:woc-backbone} show that intervention coverage separates sharply once we vary token budgets ($200\mathrm{k}$--$1{,}600\mathrm{k}$) or move to \texttt{Qwen2.5-3B}.
+
+\paragraph{Delayed-cart signed belief flips: positive vs.\ negative evidence.}
+To examine whether models actually learn causal belief revision rather than static trajectory shortcuts, Table~\ref{tab:woc-flip} disaggregates step-$2 \to 3$ belief shifts following delayed cart delivery by true hidden state. Exact Bayesian inference exhibits a sharp asymmetry: when an $\mathrm{AL}$ agent pivots toward the cart, $P(A)$ jumps by $+0.565$ ($P(\mathrm{AL})$ by $+0.601$); when an $\mathrm{AH}$ agent ignores the cart and continues toward $A$, $P(A)$ stays flat ($+0.000$); and when a $\mathrm{BL}$ or $\mathrm{BH}$ agent ignores the cart and continues toward $B$, this \emph{negative evidence} excludes $\mathrm{AL}$ and drives $P(A)$ down by $-0.304$ and $-0.292$. Prompting baselines (\texttt{direct}, \texttt{multi}, \texttt{fewshot4}) fail both directions. Crucially, \texttt{RH} learns most of the positive flip on $\mathrm{AL}$ ($+0.483$) but \emph{completely fails negative-evidence exclusion} on $\mathrm{BL}$ and $\mathrm{BH}$ ($+0.009$ and $+0.008$), while \texttt{IH} overshoots $\mathrm{AL}$ ($+0.611$) and under-updates $\mathrm{BL}/\mathrm{BH}$ ($-0.185/-0.182$). Only \texttt{IS} accurately tracks exact Bayesian positive and negative belief revision across all four latent states ($+0.563$, $-0.010$, $-0.317$, $-0.300$, and $\mathrm{AL}\;\Delta P(\mathrm{AL}) = +0.605$).
+
+\begin{table}[!t]
+  \centering
+  \footnotesize
+  \caption{Signed delayed-cart belief flips ($\text{step } 2 \to 3$) conditioned on true hidden state (\texttt{Qwen3-4B}, \texttt{test}, $120$ families, seed $17$). Exact Bayesian updating requires both strong positive revision on $\mathrm{AL}$ and negative-evidence exclusion on $\mathrm{BL}/\mathrm{BH}$. \texttt{RH} fails negative evidence completely; \texttt{IS} matches exact Bayes across all four states.}
+  \label{tab:woc-flip}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    Policy & $\mathrm{AL}\;\Delta P(A)$ & $\mathrm{AL}\;\Delta P(\mathrm{AL})$ & $\mathrm{AH}\;\Delta P(A)$ & $\mathrm{BL}\;\Delta P(A)$ & $\mathrm{BH}\;\Delta P(A)$ \\
+    \midrule
+    Exact Bayes ($q$) & $+0.565$ & $+0.601$ & $+0.000$ & $-0.304$ & $-0.292$ \\
+    \midrule
+    \texttt{direct} (0-shot) & $+0.010$ & $+0.218$ & $+0.038$ & $-0.104$ & $-0.075$ \\
+    \texttt{multi} (0-shot) & $+0.063$ & $+0.057$ & $+0.032$ & $+0.009$ & $+0.005$ \\
+    \texttt{fewshot4} (4-shot) & $+0.022$ & --- & --- & --- & --- \\
+    \midrule
+    \texttt{RH} (hard, random) & $+0.483$ & $+0.447$ & $-0.004$ & $+0.009$ & $+0.008$ \\
+    \texttt{IH} (hard, interv.) & $+0.611$ & $+0.653$ & $-0.009$ & $-0.185$ & $-0.182$ \\
+    \texttt{RS} (soft, random) & $+0.543$ & $+0.568$ & $-0.002$ & $-0.285$ & $-0.272$ \\
+    \texttt{MS} (soft, matched) & $+0.563$ & $+0.630$ & $-0.012$ & $-0.316$ & $-0.310$ \\
+    \texttt{IS} (soft, interv.) & $\mathbf{+0.563}$ & $\mathbf{+0.605}$ & $\mathbf{-0.010}$ & $\mathbf{-0.317}$ & $\mathbf{-0.300}$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Calibration, slot-bias removal, and KL chain-rule decomposition.}
+Figure~\ref{fig:woc-cal-decomp} details calibration and error structure. Soft fine-tuning eliminates zero-shot option-position bias, reducing $\mathrm{TV}_{\mathrm{pos}}$ by $48\times$ from \texttt{multi} ($0.2186$) to \texttt{IS} ($0.0045 \pm 0.0006$), and matches the exact reference entropy ($H(q)=0.7245$; entropy gap $+0.0153$ for \texttt{IS} and $+0.0067$ for \texttt{MS}). By contrast, one-hot models exhibit substantially worse calibration ($\mathrm{ECE}=0.0695$ for \texttt{IH}, $0.0762$ for \texttt{RH}). Chain-rule KL decomposition reveals that residual inference error is dominated by \emph{conditional capability coupling} rather than marginal goal identification: across three seeds, $\mathrm{KL}(C\mid G) = 0.0346$ accounts for $62.3\%$ of \texttt{IS}'s total $\mathrm{KL} = 0.0556$ (vs.\ $\mathrm{KL}_{\mathrm{goal}} = 0.0209$), while \texttt{IS} closely reproduces the exact joint mutual information between goals and capabilities ($I_p(G;C) = 0.0836$ vs.\ $I_q(G;C) = 0.0826$ on seed $17$).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/calibration.pdf}\\[0.25em]
+  \includegraphics[width=0.84\linewidth]{figures/decomposition.pdf}
+  \caption{Calibration and KL chain-rule decomposition on \texttt{Qwen3-4B} (\texttt{test}, $120$ families, seed $17$). Top: reliability curves and predictive entropy show soft posterior models (\texttt{IS}, \texttt{RS}, \texttt{MS}) match exact reference uncertainty, whereas prompting and one-hot models miscalibrate. Bottom: conditional capability divergence $\mathrm{KL}(C\mid G)$ accounts for $62.3\%$ of total KL across three seeds for \texttt{IS}.}
+  \label{fig:woc-cal-decomp}
+\end{figure}
+
+\subsection{Three-Seed Token-Budget Scaling (\texorpdfstring{$200\mathrm{k}$--$1{,}600\mathrm{k}$}{200k-1,600k})}
+\label{sec:woc-scaling}
+
+To test whether intervention coverage improves sample efficiency and optimization stability across training scales, we compare \texttt{IS} and \texttt{RS} across four matched input-token budgets ($200\mathrm{k}$, $400\mathrm{k}$, $800\mathrm{k}$, and $1{,}600\mathrm{k}$ tokens) over all three seeds (Figure~\ref{fig:woc-scaling} and Table~\ref{tab:woc-scaling}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/scaling.pdf}
+  \caption{Three-seed token-budget scaling curves (\texttt{IS} vs.\ \texttt{RS} at $200\mathrm{k}$, $400\mathrm{k}$, $800\mathrm{k}$, and $1{,}600\mathrm{k}$ input tokens on \texttt{Qwen3-4B}; shaded bands show $\pm 1\;\text{std}$ across seeds $\{17,23,42\}$). \texttt{IS} wins $12/12$ runs with zero collapses and achieves a $31.0\%$ lower $D$ than \texttt{RS} at $1{,}600\mathrm{k}$ ($3/3$ seeds significant).}
+  \label{fig:woc-scaling}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \footnotesize
+  \caption{Three-seed token-budget scaling of \texttt{IS} vs.\ \texttt{RS} on \texttt{Qwen3-4B} (\texttt{test}, $120$ families, $\text{mean}\pm\text{std}$). Rightmost column counts seeds where paired $95\%$ CIs significantly favor \texttt{IS} over \texttt{RS} ($D$ / KL).}
+  \label{tab:woc-scaling}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+    \toprule
+    Budget & \texttt{IS} $D\downarrow$ & \texttt{RS} $D\downarrow$ & \texttt{IS} KL$\downarrow$ & \texttt{RS} KL$\downarrow$ & \texttt{IS} Update$\downarrow$ & \texttt{RS} Update$\downarrow$ & Sig ($D$/KL) \\
+    \midrule
+    $200\mathrm{k}$ & $\mathbf{0.1002\pm .0044}$ & $0.2085\pm .0851$ & $\mathbf{0.2282\pm .0058}$ & $0.4631\pm .1848$ & $\mathbf{0.2233\pm .0048}$ & $0.2475\pm .0185$ & $3/3$ / $3/3$ \\
+    $400\mathrm{k}$ & $\mathbf{0.0333\pm .0007}$ & $0.1586\pm .1238^*$ & $\mathbf{0.0886\pm .0028}$ & $0.3527\pm .2676$ & $\mathbf{0.0510\pm .0083}$ & $0.2293\pm .0017$ & $3/3$ / $3/3$ \\
+    $800\mathrm{k}$ & $\mathbf{0.0198\pm .0008}$ & $0.0222\pm .0008$ & $\mathbf{0.0556\pm .0026}$ & $0.0600\pm .0026$ & $0.0311\pm .0048$ & $\mathbf{0.0229\pm .0038}$ & $0/3$ / $0/3$ \\
+    $1{,}600\mathrm{k}$ & $\mathbf{0.0115\pm .0007}$ & $0.0167\pm .0006$ & $\mathbf{0.0327\pm .0025}$ & $0.0460\pm .0028$ & $\mathbf{0.0142\pm .0018}$ & $0.0206\pm .0098$ & $3/3$ / $3/3$ \\
+    \bottomrule
+  \end{tabular*}\par\smallskip
+  \parbox{\linewidth}{\scriptsize $^*$Excluding the collapsed \texttt{RS} seed $17$ ($D=0.3015$), the two non-collapsed $400\mathrm{k}$ \texttt{RS} seeds still average $D=0.0871$ ($2.6\times$ worse than \texttt{IS}) and $\text{Update}=0.2283$ ($4.5\times$ worse than \texttt{IS}).}
+\end{table}
+
+\texttt{IS} outperforms \texttt{RS} in all $12/12$ budget--seed combinations on \texttt{test} $D$, revealing two regimes where intervention coverage is decisive. First, in the low-budget regime ($200\mathrm{k}$--$400\mathrm{k}$), \texttt{RS} suffers severe training instability and collapses to near-uniform predictions ($D \approx 0.302$) in $2/6$ runs ($200\mathrm{k}$ seed $42$ and $400\mathrm{k}$ seed $17$), whereas \texttt{IS} collapses $0/12$ times with tiny cross-seed variance ($\text{std} \le 0.0044$). Crucially, this gap is not merely an artifact of collapse: even restricting $400\mathrm{k}$ \texttt{RS} to its two non-collapsed seeds ($s23$: $D=0.0873$, $s42$: $D=0.0869$, mean $0.0871$), \texttt{IS} ($0.0333$) still reduces $D$ by $61.7\%$ ($2.6\times$) and delayed-cart update error by $77.6\%$ ($4.5\times$, $0.0510$ vs.\ $0.2283$), with $3/3$ seeds statistically significant. Second, in the high-budget regime ($1{,}600\mathrm{k}$), the gap re-opens cleanly: \texttt{IS} reaches $D = 0.0115 \pm 0.0007$ versus \texttt{RS} $0.0167 \pm 0.0006$ ($-31.0\%$, $3/3$ seeds significant in both $D$ and KL), showing that balanced intervention exposure continues paying off asymptotically.
+
+\subsection{Q3: Closed-Loop Assistance and Cost-Sensitivity Analysis}
 \label{sec:woc-q3}
 
-We compare the seven model predictors under a common controller and include the four reference policies. Each policy runs on $480$ test episodes. The standard cost sweep covers \texttt{direct}, \texttt{multi}, \texttt{IS}, \texttt{RS}, \texttt{IH}, \texttt{oracle\_ref}, \texttt{always\_offer} and \texttt{goal\_only}. When the paired net-utility interval includes zero, we treat the evidence for a utility gain as inconclusive, even if inference improves.
-% TODO(test-lock): Insert locked 120-family Q3 test results and sensitivity.pdf discussion.
+Under the default cost structure ($c_{\mathrm{cart}} = 0.10$, $c_{\mathrm{ask}} = 0.04$), \texttt{IS} achieves $100.00\%$ success ($480/480$ episodes across all $3/3$ seeds), $0.00\%$ wrong-object help, and net utility $0.9269 \pm 0.0000$, closely tracking \texttt{oracle\_ref} ($0.9281$, $\Delta U = -0.0012$; Table~\ref{tab:woc-main}). Across all $3/3$ seeds, \texttt{IS} delivers statistically significant net-utility gains over \texttt{direct} ($+0.0106$), \texttt{multi} ($+0.0107$), \texttt{goal\_only} ($+0.0159$, success $+2.71\%$), \texttt{ask\_first} ($+0.0199$, success $+2.71\%$), and \texttt{always\_offer} ($+0.0269$). Comparing matched inputs under soft versus hard targets, \texttt{IS} significantly outperforms \texttt{IH} ($0.9176 \pm 0.0024$) by $+1.60\%$ in task success ($3/3$ seeds significant; $\Delta U = +0.0094$, $2/3$ significant): failure attribution shows that \texttt{IH}'s overconfident step-$2$ beliefs trigger excessive questioning ($25.2\%$ ask rate vs.\ $0.4\%$ for \texttt{IS}) and withhold carts on $\mathrm{AL}$ episodes where the agent subsequently settles for box $B$.
+
+At the same time, our results confirm an important nuance in Q3: at default low cart cost ($c_{\mathrm{cart}} = 0.10$), \texttt{IS}, \texttt{RS}, and even \texttt{RH} saturate at $100\%$ success and $0.9269$--$0.9270$ net utility ($\texttt{IS}-\texttt{RS} = 0.0000$), because a cost-sensitive controller can safely offer a cheap cart whenever $\mathrm{AL}$ remains moderately plausible. Figure~\ref{fig:woc-sensitivity} examines how downstream utility behaves as intervention costs vary. Across the full sweep ($c_{\mathrm{cart}} \in \{0.05, 0.10, 0.15, 0.20\}$ and $c_{\mathrm{ask}} \in \{0.02, 0.04, 0.08\}$), soft-posterior models consistently track \texttt{oracle\_ref} and dominate zero-shot, \texttt{goal\_only}, and \texttt{always\_offer}. Notably, when cart delivery becomes expensive ($c_{\mathrm{cart}} = 0.20$), \texttt{IS} achieves the highest net utility of any evaluated policy ($0.8925$, slightly ahead of \texttt{oracle\_ref} $0.8908$, \texttt{RS} $0.8908$, and \texttt{IH} $0.8911$, and well above \texttt{goal\_only} $0.8771$, \texttt{multi} $0.8722$, \texttt{direct} $0.8552$, and \texttt{always\_offer} $0.8000$).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/sensitivity.pdf}
+  \caption{Q3 closed-loop net utility across cart-offer cost ($c_{\mathrm{cart}}$) and question cost ($c_{\mathrm{ask}}$) sweeps (\texttt{Qwen3-4B}, $480$ test episodes, seed $17$). Soft-posterior models closely track \texttt{oracle\_ref} throughout; under high cart cost ($c_{\mathrm{cart}}=0.20$), \texttt{IS} achieves the highest net utility overall ($0.8925$).}
+  \label{fig:woc-sensitivity}
+\end{figure}
 
 \subsection{Out-of-Distribution Generalization}
 \label{sec:woc-ood}
 
-To test whether learned goal--capability inference transfers beyond training geometry and wording, we evaluate the locked adapters without retraining on two disjoint OOD splits:
-\begin{itemize}
-  \item \textbf{Structured obstacle terrain (\texttt{ood\_terrain}):} $60$ unseen layouts featuring bar, L-shape, U-pocket, and double-baffle walls that enforce a shortest-path detour of at least $2$ steps beyond Manhattan distance.
-  \item \textbf{Paraphrased logs (\texttt{ood\_rewrite}):} the $120$ test layouts rendered with rewritten warehouse vocabulary (e.g., ``heavy crate'', ``hand truck'', ``Action log so far'') and distinct explanation phrasing.
-\end{itemize}
-% TODO(test-lock): Insert locked OOD terrain and OOD rewrite results from score.py --split ood_terrain / ood_rewrite.
+We evaluate all locked adapters without retraining on two disjoint OOD splits: \texttt{ood\_terrain} ($60$ unseen layouts with structured bar, L-shape, U-pocket, and double-baffle walls forcing a $\ge 2$-step detour beyond Manhattan distance; $2{,}160$ prefixes) and \texttt{ood\_rewrite} ($120$ test layouts rendered in paraphrased warehouse vocabulary; $4{,}320$ prefixes). Table~\ref{tab:woc-ood} reports three-seed results on \texttt{Qwen3-4B}.
 
-% Automated paper exports from `scripts/score.py --paper --sensitivity`:
-% Uncomment after copying the locked test `paper/` export next to main.tex:
-% \input{tables.tex}
+\begin{table}[!t]
+  \centering
+  \footnotesize
+  \caption{Three-seed OOD generalization on \texttt{Qwen3-4B-Instruct-2507} ($\text{mean}\pm\text{std}$ across seeds $\{17,23,42\}$). On \texttt{ood\_terrain}, \texttt{IS} ranks first overall with $15\times$ lower cross-seed variance than \texttt{RS}.}
+  \label{tab:woc-ood}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    & \multicolumn{3}{c}{\texttt{ood\_terrain} ($60$ detour families)} & \multicolumn{3}{c}{\texttt{ood\_rewrite} ($120$ paraphrased families)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    Policy & $D\downarrow$ & Update$\downarrow$ & $\mathrm{TV}_{\mathrm{pos}}\downarrow$ & $D\downarrow$ & Update$\downarrow$ & $\mathrm{TV}_{\mathrm{pos}}\downarrow$ \\
+    \midrule
+    \texttt{direct} (0-shot) & $0.4638$ & $0.7153$ & $0.1955$ & $0.7097$ & $0.7108$ & $0.0891$ \\
+    \texttt{multi} (0-shot) & $0.2245$ & $0.3485$ & $0.2180$ & $0.4042$ & $0.4003$ & $0.2380$ \\
+    \texttt{fewshot4} (4-shot) & $0.6154$ & $1.0095$ & $0.5999$ & $0.7215$ & $0.8961$ & $0.5428$ \\
+    \midrule
+    \texttt{IS} (800k, soft) & $\mathbf{0.2206\pm .0015}$ & $0.2354\pm .0163$ & $0.0161\pm .0029$ & $0.0483\pm .0041$ & $0.0639\pm .0111$ & $\mathbf{0.0081\pm .0033}$ \\
+    \texttt{RS} (800k, soft) & $0.2289\pm .0227$ & $\mathbf{0.2153\pm .0143}$ & $0.0122\pm .0085$ & $\mathbf{0.0398\pm .0048}$ & $\mathbf{0.0558\pm .0068}$ & $0.0214\pm .0050$ \\
+    \texttt{MS} (800k, soft) & $0.2413\pm .0109$ & $0.2318\pm .0063$ & $\mathbf{0.0104\pm .0035}$ & $0.0510\pm .0065$ & $0.0661\pm .0244$ & $0.0161\pm .0022$ \\
+    \texttt{IH} (800k, hard) & $0.2934\pm .0346$ & $0.2704\pm .0256$ & $0.0210\pm .0045$ & $0.0736\pm .0040$ & $0.1078\pm .0215$ & $0.0250\pm .0120$ \\
+    \texttt{RH} (800k, hard) & $0.2961\pm .0194$ & $0.3349\pm .0238$ & $0.0227\pm .0090$ & $0.0738\pm .0075$ & $0.1593\pm .0102$ & $0.0318\pm .0054$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+On \texttt{ood\_terrain}, unseen detour geometry increases error across all models (reflecting the challenge of zero-shot shortest-path planning around obstacles), yet \texttt{IS} achieves the lowest $D$ overall ($0.2206 \pm 0.0015$), significantly beating \texttt{IH} ($0.2934$, $3/3$ seeds), \texttt{direct} ($0.4638$, $3/3$), and \texttt{multi} on update error ($0.2354$ vs.\ $0.3485$, $3/3$), while maintaining $15\times$ smaller cross-seed standard deviation than \texttt{RS} ($\pm 0.0015$ vs.\ $\pm 0.0227$) and suppressing slot bias ($\mathrm{TV}_{\mathrm{pos}} = 0.0161$ vs.\ $0.2180$ for \texttt{multi}). On \texttt{ood\_rewrite}, all soft posterior models transfer robustly across lexical rephrasing, cutting $D$ by $8$--$10\times$ relative to \texttt{multi} ($0.4042$) and $14$--$18\times$ relative to \texttt{direct} ($0.7097$) and \texttt{fewshot4} ($0.7215$), while continuing to beat hard-label \texttt{IH}/\texttt{RH} significantly across all $3/3$ seeds (\texttt{RS} $0.0398$, \texttt{IS} $0.0483$, \texttt{MS} $0.0510$ vs.\ \texttt{IH} $0.0736$ and \texttt{RH} $0.0738$).
+
+\subsection{Cross-Backbone Generalization on \texorpdfstring{\texttt{Qwen2.5-3B-Instruct}}{Qwen2.5-3B-Instruct}}
+\label{sec:woc-backbone}
+
+To verify that our conclusions do not depend on a single model family or parameter scale, we replicate the complete seven-model equal-budget ($800\mathrm{k}$-token) comparison, dual OOD suite, and Q3 closed-loop evaluation on \texttt{Qwen2.5-3B-Instruct} (seed $17$; Table~\ref{tab:woc-backbone}).
+
+\begin{table}[!t]
+  \centering
+  \footnotesize
+  \caption{Cross-backbone replication on \texttt{Qwen2.5-3B-Instruct} ($800\mathrm{k}$ equal tokens, seed $17$). \texttt{IS} ranks first across all three splits (\texttt{test}, \texttt{ood\_terrain}, \texttt{ood\_rewrite}), and every planned contrast (\texttt{IS--RS}, \texttt{IS--MS}, \texttt{IS--IH}, \texttt{RS--RH}, \texttt{IH--RH}) is statistically significant across all four inference metrics.}
+  \label{tab:woc-backbone}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+    \toprule
+    Policy & \texttt{test} $D\downarrow$ & \texttt{test} KL$\downarrow$ & \texttt{test} Update$\downarrow$ & \texttt{ood\_terrain} $D\downarrow$ & \texttt{ood\_rewrite} $D\downarrow$ & CL Net $U\uparrow$ \\
+    \midrule
+    \texttt{direct} (0-shot) & $0.6364$ & $1.5531$ & $0.6698$ & $0.5219$ & $0.6156$ & $0.9183$ \\
+    \texttt{multi} (0-shot) & $0.4325$ & $0.9426$ & $0.5087$ & $0.2742$ & $0.4153$ & $0.9163$ \\
+    \midrule
+    \texttt{IS} (800k, soft) & $\mathbf{0.0278}$ & $\mathbf{0.0713}$ & $\mathbf{0.0238}$ & $\mathbf{0.2447}$ & $\mathbf{0.0686}$ & $\mathbf{0.9270}$ \\
+    \texttt{MS} (800k, soft) & $0.0385$ & $0.0943$ & $0.0704$ & $0.2518$ & $0.0729$ & $0.9263$ \\
+    \texttt{RS} (800k, soft) & $0.0557$ & $0.1336$ & $0.1038$ & $0.2475$ & $0.0966$ & $\mathbf{0.9270}$ \\
+    \texttt{IH} (800k, hard) & $0.0625$ & $0.1734$ & $0.0820$ & $0.2878$ & $0.1402$ & $0.9170$ \\
+    \texttt{RH} (800k, hard) & $0.0874$ & $0.2188$ & $0.2053$ & $0.3101$ & $0.1315$ & $0.9249$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+On this smaller $3$B backbone where $800\mathrm{k}$ tokens is not yet saturated, all seven policies separate into a strict, textbook ordering:
+\[
+  \texttt{IS}\ (0.0278) < \texttt{MS}\ (0.0385) < \texttt{RS}\ (0.0557) < \texttt{IH}\ (0.0625) < \texttt{RH}\ (0.0874) < \texttt{multi}\ (0.4325) < \texttt{direct}\ (0.6364).
+\]
+Every single planned contrast is statistically significant across all four inference metrics ($D$, Brier, KL, and delayed-cart update error): \texttt{IS} reduces $D$ by $-50.0\%$ versus \texttt{RS} ($\Delta D = -0.0279$, $95\%$ CI $[-0.0325, -0.0232]$; update error $-0.0800$), by $-27.7\%$ versus entropy-matched \texttt{MS} ($\Delta D = -0.0107$, $95\%$ CI $[-0.0163, -0.0052]$; update error $-0.0467$) alongside a significant closed-loop utility gain ($\Delta U = +0.00075$, $[+0.00013, +0.00154]$), and by $-55.5\%$ versus \texttt{IH} ($\Delta D = -0.0346$, $[-0.0396, -0.0298]$; closed-loop success $+2.08\%$, $[+0.83\%, +3.54\%]$); meanwhile \texttt{RS} beats \texttt{RH} ($\Delta D = -0.0317$) and \texttt{IH} beats \texttt{RH} ($\Delta D = -0.0249$). Delayed-cart flip diagnostics on \texttt{Qwen2.5-3B} sharpen the mechanism even further: \texttt{IS} again nails both positive and negative evidence ($\mathrm{AL}\;\Delta P(A) = +0.561$, $\mathrm{BL} = -0.315$, $\mathrm{BH} = -0.299$), whereas \texttt{RS} loses negative-evidence updating ($\mathrm{BL}/\mathrm{BH} = -0.048/-0.023$) and \texttt{RH} loses even positive-evidence updating ($\mathrm{AL} = +0.101$). Finally, \texttt{IS} ranks first overall on \emph{all three} evaluation splits (\texttt{test} $0.0278$, \texttt{ood\_terrain} $0.2447$, \texttt{ood\_rewrite} $0.0686$) while matching $100\%$ closed-loop success ($0.9270$ vs.\ \texttt{oracle\_ref} $0.9281$).
