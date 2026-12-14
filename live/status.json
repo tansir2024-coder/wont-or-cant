@@ -1,12 +1,12 @@
 {
-  "updated_at_beijing": "2026-12-14 18:49:52 +08:00",
-  "updated_at_utc": "2026-12-14T10:49:52Z",
+  "updated_at_beijing": "2026-12-14 18:57:53 +08:00",
+  "updated_at_utc": "2026-12-14T10:57:53Z",
   "git_commit": "623adcb",
   "release_tag": "release-v1-final",
   "suite_running": true,
   "suite_complete": false,
-  "current_stage": "[train:IS] step 210/245 | loss=0.9884",
-  "gpu": "NVIDIA GeForce RTX 4090, 66 %, 14752 MiB, 24564 MiB, 66",
+  "current_stage": "[ood] ood_rewrite adapter IS (seed=23)...",
+  "gpu": "NVIDIA GeForce RTX 4090, 94 %, 8944 MiB, 24564 MiB, 70",
   "endpoints": {
     "status_json": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/status.json",
     "live_log": "https://raw.githubusercontent.com/tansir2024-coder/wont-or-cant/exp-live-logs/live/train.log",
@@ -539,7 +539,57 @@
     "live/results/scale_400000_s17/report.html",
     "live/results/scale_400000_s17/sensitivity.csv",
     "live/results/scale_400000_s17/summary.csv",
-    "live/results/scale_400000_s17/updates.csv"
+    "live/results/scale_400000_s17/updates.csv",
+    "live/results/scale_400000_s23/IS/record.json",
+    "live/results/scale_400000_s23/IS/train_stats.json",
+    "live/results/scale_400000_s23/RS/record.json",
+    "live/results/scale_400000_s23/RS/train_stats.json",
+    "live/results/scale_400000_s23/by_state.csv",
+    "live/results/scale_400000_s23/by_timing_step.csv",
+    "live/results/scale_400000_s23/calibration.csv",
+    "live/results/scale_400000_s23/calibration_bins.csv",
+    "live/results/scale_400000_s23/decomposition.csv",
+    "live/results/scale_400000_s23/evaluation/record.json",
+    "live/results/scale_400000_s23/failures.csv",
+    "live/results/scale_400000_s23/flip_summary.csv",
+    "live/results/scale_400000_s23/ood_terrain/by_state.csv",
+    "live/results/scale_400000_s23/ood_terrain/by_timing_step.csv",
+    "live/results/scale_400000_s23/ood_terrain/calibration.csv",
+    "live/results/scale_400000_s23/ood_terrain/calibration_bins.csv",
+    "live/results/scale_400000_s23/ood_terrain/decomposition.csv",
+    "live/results/scale_400000_s23/ood_terrain/evaluation/record.json",
+    "live/results/scale_400000_s23/ood_terrain/failures.csv",
+    "live/results/scale_400000_s23/ood_terrain/flip_summary.csv",
+    "live/results/scale_400000_s23/ood_terrain/paired.csv",
+    "live/results/scale_400000_s23/ood_terrain/paper/beliefs.pdf",
+    "live/results/scale_400000_s23/ood_terrain/paper/calibration.pdf",
+    "live/results/scale_400000_s23/ood_terrain/paper/decomposition.pdf",
+    "live/results/scale_400000_s23/ood_terrain/paper/effects.pdf",
+    "live/results/scale_400000_s23/ood_terrain/paper/paper.tex",
+    "live/results/scale_400000_s23/ood_terrain/paper/q1_diagnostic.pdf",
+    "live/results/scale_400000_s23/ood_terrain/paper/tables.tex",
+    "live/results/scale_400000_s23/ood_terrain/paper/timing_step.pdf",
+    "live/results/scale_400000_s23/ood_terrain/position_bias.csv",
+    "live/results/scale_400000_s23/ood_terrain/q1_summary.csv",
+    "live/results/scale_400000_s23/ood_terrain/report.html",
+    "live/results/scale_400000_s23/ood_terrain/summary.csv",
+    "live/results/scale_400000_s23/ood_terrain/updates.csv",
+    "live/results/scale_400000_s23/paired.csv",
+    "live/results/scale_400000_s23/paper/beliefs.pdf",
+    "live/results/scale_400000_s23/paper/calibration.pdf",
+    "live/results/scale_400000_s23/paper/decomposition.pdf",
+    "live/results/scale_400000_s23/paper/effects.pdf",
+    "live/results/scale_400000_s23/paper/paper.tex",
+    "live/results/scale_400000_s23/paper/q1_diagnostic.pdf",
+    "live/results/scale_400000_s23/paper/sensitivity.pdf",
+    "live/results/scale_400000_s23/paper/tables.tex",
+    "live/results/scale_400000_s23/paper/timing_step.pdf",
+    "live/results/scale_400000_s23/position_bias.csv",
+    "live/results/scale_400000_s23/q1_summary.csv",
+    "live/results/scale_400000_s23/report.html",
+    "live/results/scale_400000_s23/sensitivity.csv",
+    "live/results/scale_400000_s23/summary.csv",
+    "live/results/scale_400000_s23/updates.csv"
   ],
   "headline_metrics": {
     "fewshot4_s17": {
@@ -2068,6 +2118,136 @@
           "cl_success": "0.9729166666666667",
           "cl_wrong_help": "0.0",
           "cl_net_utility": "0.91075"
+        }
+      ],
+      "paired_IS": []
+    },
+    "scale_400000_s23/ood_terrain": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.4637978896229162",
+          "kl": "1.3298274456348793",
+          "brier": "1.0918772364096816",
+          "update_err": "0.7152851851362002",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "multi",
+          "D": "0.22451275823559194",
+          "kl": "0.5030168281087198",
+          "brier": "0.857847875882315",
+          "update_err": "0.34849088062513706",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "IS",
+          "D": "0.23702765867202388",
+          "kl": "0.933713944692348",
+          "brier": "0.8688710402966195",
+          "update_err": "0.26166099989886255",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        },
+        {
+          "policy": "RS",
+          "D": "0.22953901521891634",
+          "kl": "0.9429884720356395",
+          "brier": "0.856878992230789",
+          "update_err": "0.26054230839986114",
+          "cl_success": null,
+          "cl_wrong_help": null,
+          "cl_net_utility": null
+        }
+      ],
+      "paired_IS": []
+    },
+    "scale_400000_s23": {
+      "summary": [
+        {
+          "policy": "direct",
+          "D": "0.5734658153956288",
+          "kl": "1.5046005683551902",
+          "brier": "1.0147241442279413",
+          "update_err": "0.6857658055208252",
+          "cl_success": "0.99375",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162916666666666"
+        },
+        {
+          "policy": "multi",
+          "D": "0.3761930837869935",
+          "kl": "0.8168206111691635",
+          "brier": "0.8236054818089911",
+          "update_err": "0.3532096044367877",
+          "cl_success": "0.9916666666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9162083333333334"
+        },
+        {
+          "policy": "IS",
+          "D": "0.03277754242294601",
+          "kl": "0.08644161244323707",
+          "brier": "0.4903649601066118",
+          "update_err": "0.04289355382524422",
+          "cl_success": "0.9979166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9257916666666667"
+        },
+        {
+          "policy": "RS",
+          "D": "0.08725149151093588",
+          "kl": "0.19553017494503647",
+          "brier": "0.5429429538277244",
+          "update_err": "0.2280381050874408",
+          "cl_success": "0.9979166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9244583333333334"
+        },
+        {
+          "policy": "oracle_ref",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.928125"
+        },
+        {
+          "policy": "always_offer",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "1.0",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9"
+        },
+        {
+          "policy": "ask_first",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9729166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9068749999999999"
+        },
+        {
+          "policy": "goal_only",
+          "D": "",
+          "kl": "",
+          "brier": "",
+          "update_err": "",
+          "cl_success": "0.9729166666666667",
+          "cl_wrong_help": "0.0",
+          "cl_net_utility": "0.9106666666666666"
         }
       ],
       "paired_IS": []
