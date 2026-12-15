@@ -1,0 +1,50 @@
+% Shortest paths in standard scene 386 and obstacle scene 506, before delivery.
+% Each grid uses the simulator's top-left origin. Dark cells are blocked.
+\begin{tikzpicture}[x=1pt,y=-1pt,font=\sffamily\footnotesize,
+    every node/.style={inner sep=0pt,text=ink},line cap=round,line join=round]
+  \foreach \x/\labeltext in {0/Standard,84/Obstacles}{
+    \node[font=\sffamily\bfseries\small] at (\x+38.5,5) {\labeltext};
+    \fill[ice] (\x,16) rectangle (\x+77,93);
+    \foreach \k in {0,...,7}{
+      \draw[gridline,line width=.3pt] (\x+11*\k,16)--(\x+11*\k,93);
+      \draw[gridline,line width=.3pt] (\x,16+11*\k)--(\x+77,16+11*\k);
+    }
+  }
+  \foreach \x/\y in {3/0,3/1,3/2,4/4,4/5,4/6}
+    \fill[ink!60] (84+11*\x,16+11*\y) rectangle (95+11*\x,27+11*\y);
+  \draw[teal,line width=1.7pt] (27.5,43.5)--(27.5,21.5)--(16.5,21.5);
+  \draw[rust,line width=1.7pt] (27.5,43.5)--(27.5,87.5);
+  \draw[ink,line width=1.9pt] (144.5,76.5)--(144.5,54.5)--(122.5,54.5);
+  \draw[teal,line width=1.7pt] (122.5,54.5)--(89.5,54.5)--(89.5,21.5);
+  \draw[rust,line width=1.7pt] (122.5,54.5)--(122.5,76.5);
+  \foreach \x/\y in {27.5/43.5,144.5/76.5}
+    \draw[ink,line width=1.15pt,fill=white] (\x,\y) circle(3pt);
+  \foreach \x/\y/\tone/\letter in {16.5/21.5/teal/A,27.5/87.5/rust/B,
+        89.5/21.5/teal/A,122.5/76.5/rust/B}{
+    \fill[\tone,rounded corners=1pt] (\x-5,\y-5) rectangle (\x+5,\y+5);
+    \node[text=white,font=\bfseries\sffamily\footnotesize] at (\x,\y) {\letter};
+  }
+  \node at (38.5,104) {Separate first moves};
+  \node at (122.5,104) {Shared first move};
+  \draw[gridline] (171,0)--(171,110);
+  \node[anchor=west,font=\sffamily\bfseries\small] at (181,5) {Error relative to uniform prediction};
+  \foreach \x/\tone/\lbl in {185/teal/IS,216/rust/RS,250/ink/Multi}{
+    \fill[\tone] (\x,15) rectangle (\x+7,18.5);
+    \node[anchor=west] at (\x+10,17) {\lbl};
+  }
+  % Horizontal extent is 345 pt per unit of D(model) - D(uniform).
+  \foreach \x/\tick in {239.5/-0.3,274/-0.2,308.5/-0.1,343/0,377.5/+0.1}{
+    \draw[gridline,thin] (\x,24)--(\x,95);
+    \node at (\x,104) {$\tick$};
+  }
+  \foreach \lbl/\y/\first/\second/\third in {
+    Standard/31/-0.2817061/-0.2793472/0.0746461,
+    Rephrased/59/-0.2532532/-0.2617957/0.1026965,
+    Obstacles/87/0.0955860/0.1039430/0.0995425
+  }{
+    \node[anchor=west] at (181,\y) {\lbl};
+    \foreach \dy/\val/\tone in {-5/\first/teal,0/\second/rust,5/\third/ink}
+      \fill[\tone] (343,\y+\dy-1.8) rectangle (343+345*\val,\y+\dy+1.8);
+  }
+  \draw[ink,line width=.65pt] (343,24)--(343,95);
+\end{tikzpicture}

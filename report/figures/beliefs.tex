@@ -1,0 +1,33 @@
+% Mean probabilities from s{17,23,42}/by_state.csv, including both endpoints.
+% The four consecutive pairs in each row correspond to AL, AH, BL and BH.
+\begin{tikzpicture}[x=1pt,y=-1pt,font=\sffamily\footnotesize,
+    every node/.style={inner sep=0pt,text=ink},line cap=round]
+  \fill[ice,rounded corners=1pt] (-1,16.5) rectangle (389,27.5);
+  \foreach \x/\h in {54/AL,142/AH,230/BL,318/BH}{
+    \node[font=\sffamily\bfseries\small] at (\x+33,4) {\h};
+    \foreach \dx/\labelvalue in {0/0,33/0.5,66/1}{
+      \draw[gridline,thin] (\x+\dx,14)--(\x+\dx,104);
+      \node at (\x+\dx,112) {\labelvalue};
+    }
+  }
+  \node[anchor=west,font=\sffamily\bfseries\footnotesize] at (2,4) {Observer};
+  \newcommand{\beliefrow}[3]{%
+    \node[anchor=west] at (2,#1) {#2};
+    \def\points{{#3}}
+    \foreach \j in {0,1,2,3}{
+      \pgfmathsetmacro{\xa}{54+88*\j+66*\points[2*\j]}
+      \pgfmathsetmacro{\xb}{54+88*\j+66*\points[2*\j+1]}
+      \draw[teal,line width=1.35pt] (\xa,#1)--(\xb,#1);
+      \draw[ink,fill=white,line width=.9pt] (\xa,#1) circle(2.75pt);
+      \fill[teal] (\xb-1.8,#1-1.8) rectangle (\xb+1.8,#1+1.8);
+    }
+  }
+  \beliefrow{22}{Reference}{0.390504,0.955117,0.999643,0.999857,0.325372,0.021284,0.320167,0.028230}
+  \beliefrow{33}{Direct}{0.805486,0.815226,0.869589,0.907650,0.750384,0.646182,0.705655,0.630909}
+  \beliefrow{44}{Multi}{0.482284,0.545593,0.625312,0.657777,0.473587,0.482537,0.469224,0.474291}
+  \beliefrow{55}{IH}{0.364714,0.950385,0.996384,0.985817,0.312021,0.075150,0.297549,0.074777}
+  \beliefrow{66}{IS}{0.395524,0.957682,0.997149,0.991758,0.342089,0.026157,0.329067,0.033339}
+  \beliefrow{77}{RH}{0.388793,0.858544,0.997411,0.992543,0.335776,0.343369,0.328530,0.337937}
+  \beliefrow{88}{RS}{0.393486,0.935549,0.996061,0.993246,0.339029,0.057302,0.328060,0.063584}
+  \beliefrow{99}{MS}{0.388098,0.949290,0.997778,0.990612,0.333371,0.017412,0.322114,0.014383}
+\end{tikzpicture}

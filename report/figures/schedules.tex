@@ -1,0 +1,40 @@
+% Family 386, AL. Steps are counted after the initial observation.
+% The numbers are posterior probabilities q_t(A), summed over strength.
+\begin{tikzpicture}[x=1pt,y=-1pt,font=\sffamily\footnotesize,
+    every node/.style={inner sep=0pt,text=ink},line cap=round,line join=round]
+  \foreach \x/\name in {0/Cart schedule,91/Step 1,156/Step 2,221/Step 3,282/Reference $P(A)$}
+    \node[anchor=west,font=\sffamily\bfseries\footnotesize] at (\x,2) {\name};
+  \draw[gridline] (0,10)--(386,10);
+  \fill[ice,rounded corners=3pt] (82,14) rectangle (204,52);
+  \foreach \y/\name in {23/Absent,43/Delayed,63/From start}{
+    \node[anchor=west] at (0,\y) {\name};
+    \draw[gridline,line width=.75pt,-{Stealth[length=3.5pt]}] (132,\y)--(149,\y);
+    \draw[gridline,line width=.75pt,-{Stealth[length=3.5pt]}] (197,\y)--(214,\y);
+  }
+  \foreach \x/\y/\word/\tone in {
+     92/23/Down/ink,157/23/Down/ink,222/23/Down/rust,
+     92/43/Down/ink,157/43/Down/ink,222/43/Left/teal,
+     92/63/Left/teal,157/63/Down/teal,222/63/Down/teal}{
+    \node[anchor=west,text=\tone] at (\x+10,\y) {\word};
+    \def\direction{Left}
+    \ifx\word\direction
+      \draw[\tone,line width=1pt,-{Stealth[length=3.4pt]}] (\x+6,\y)--(\x-1,\y);
+    \else
+      \draw[\tone,line width=1pt,-{Stealth[length=3.4pt]}] (\x+2,\y-4)--(\x+2,\y+4);
+    \fi
+  }
+  \foreach \x/\y in {207/43,76/63}{
+    \filldraw[fill=white,draw=teal,line width=.9pt] (\x,\y) circle(7.2pt);
+    \draw[teal,line width=1pt] (\x-5,\y-3)--(\x-3,\y-3)--(\x-2,\y+1)--(\x+3,\y+1)--(\x+4,\y-2)--(\x-2.7,\y-2);
+    \foreach \dx in {-1,2} \fill[teal] (\x+\dx,\y+3) circle(.85pt);
+  }
+  \draw[gridline] (272,13)--(272,72);
+  \foreach \y/\first/\second/\third/\tone in {
+     23/.334/.333/.333/rust,43/.334/.333/.992/teal,63/.992/.992/.996/teal}{
+    \draw[gridline] (286,\y+5)--(340,\y+5);
+    \draw[\tone,line width=1.25pt] (286,\y+5-11*\first)--(313,\y+5-11*\second)--(340,\y+5-11*\third);
+    \foreach \x/\v in {286/\first,313/\second,340/\third}
+      \fill[\tone] (\x,\y+5-11*\v) circle(1.85pt);
+    \node[anchor=east,text=\tone,font=\sffamily\bfseries\footnotesize] at (383,\y) {0\third};
+  }
+\end{tikzpicture}

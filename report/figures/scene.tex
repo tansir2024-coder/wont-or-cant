@@ -1,0 +1,39 @@
+% Reconstructed family 386, delayed branch. Coordinates use the simulator's
+% top-left origin. The three posterior values are from s17/updates.csv.
+\begin{tikzpicture}[x=1pt,y=-1pt,font=\sffamily\footnotesize,
+    every node/.style={inner sep=0pt,text=ink},line cap=round,line join=round]
+  \fill[ice] (0,0) rectangle (112,112);
+  \foreach \i in {0,...,7}{
+    \draw[gridline,line width=.36pt] (0,16*\i)--(112,16*\i);
+    \draw[gridline,line width=.36pt] (16*\i,0)--(16*\i,112);
+  }
+  \foreach \x/\y/\boxname/\tone/\what in {24/8/A/teal/Heavy,40/104/B/rust/Light}{
+    \fill[\tone,rounded corners=1.6pt] (\x-6.3,\y-6.3) rectangle (\x+6.3,\y+6.3);
+    \node[text=white,font=\sffamily\bfseries\footnotesize] at (\x,\y) {\boxname};
+    \node[anchor=west,fill=ice,inner sep=1.4pt] at (\x+10,\y) {\what};
+  }
+  \draw[ink,line width=1.6pt,-{Stealth[length=4pt]}] (40,40)--(40,54);
+  \draw[ink,line width=1.6pt,-{Stealth[length=4pt]}] (40,56)--(40,69);
+  \draw[ink,line width=1.3pt,fill=white] (40,40) circle (2.8pt);
+  \fill[ink] (40,72) circle (2.5pt);
+  \node[anchor=west,fill=ice,inner sep=1pt] at (47,40) {Start};
+  \node[anchor=west,fill=ice,inner sep=1pt] at (47,72) {After step 2};
+  \draw[teal,line width=1.9pt,-{Stealth[length=4.3pt]}] (37,72)--(29.6,72);
+  \draw[rust,line width=1.9pt,-{Stealth[length=5pt]}] (40,75)--(40,88);
+  \draw[teal,line width=1.15pt] (18,67)--(20,67)--(21,73)--(28,73)--(29,69)--(21,69);
+  \foreach \x in {22,27} \fill[teal] (\x,75.5) circle (1.15pt);
+  \node[text=teal,fill=ice,inner sep=.7pt,font=\sffamily\bfseries\footnotesize] at (22,57) {Cart};
+  \draw[gridline] (125,1)--(125,111);
+  \node[font=\sffamily\bfseries\small,anchor=west] at (138,9)
+    {Probability that the agent prefers A};
+  \foreach \y/\w/\tone/\lbl/\val in {
+      30/71.33/ink/Two steps toward B/0.333,
+      61/212.27/teal/Turns toward the cart at step 3/0.992,
+      92/0.44/rust/Continues toward B at step 3/0.002}{
+    \node[anchor=west] at (138,\y) {\lbl};
+    \node[anchor=east,text=\tone,font=\sffamily\bfseries\small] at (386,\y+9) {\val};
+    \fill[ice] (138,\y+6) rectangle (352,\y+12);
+    \fill[\tone] (138,\y+6) rectangle (138+\w,\y+12);
+    \draw[\tone,line width=1pt] (138+\w,\y+5)--(138+\w,\y+13);
+  }
+\end{tikzpicture}

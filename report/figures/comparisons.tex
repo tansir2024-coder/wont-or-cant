@@ -1,0 +1,79 @@
+\begin{tikzpicture}[x=1pt,y=-1pt,font=\sffamily\footnotesize,
+ every node/.style={inner sep=0pt,text=ink},line cap=round,line join=round]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,3) {(a) Mean test $D$ by token budget};
+\node[anchor=west,font=\sffamily\bfseries\small] at (201,3) {(b) Paired differences in $D$ at 800k};
+\draw[gridline] (190,0)--(190,134);
+\foreach \x/\l in {33/200k,79/400k,125/800k,171/1.6M}{
+  \node at (\x,127) {\l};
+}
+\draw[teal,line width=1.4pt] (104,22)--(116,22);
+\fill[teal] (110,22) circle(2pt);
+\node[anchor=west] at (120,22) {IS};
+\draw[rust,line width=1.4pt,densely dashed] (139,22)--(151,22);
+\fill[rust] (143,20) rectangle (147,24);
+\node[anchor=west] at (155,22) {RS};
+\draw[gridline,thin] (28,26.569)--(178,26.569);
+\node[anchor=east] at (23,26.569) {0.30};
+\draw[gridline,thin] (28,55.133)--(178,55.133);
+\node[anchor=east] at (23,55.133) {0.10};
+\draw[gridline,thin] (28,86.436)--(178,86.436);
+\node[anchor=east] at (23,86.436) {0.03};
+\draw[gridline,thin] (28,115.000)--(178,115.000);
+\node[anchor=east] at (23,115.000) {0.01};
+% RS 200k, D = 0.20851368
+\fill[rust] (30.9,33.927) rectangle (35.1,38.127);
+% RS 400k, D = 0.15855327
+\fill[rust] (76.9,41.049) rectangle (81.1,45.249);
+% RS 800k, D = 0.02219978
+\fill[rust] (122.9,92.165) rectangle (127.1,96.365);
+% RS 1600k, D = 0.01673302
+\fill[rust] (168.9,99.515) rectangle (173.1,103.715);
+\draw[rust,line width=1.35pt,densely dashed] (33,36.027)--(79,43.149)--(125,94.265)--(171,101.615);
+% IS 200k, D = 0.10015184
+\fill[teal] (33,55.093) circle(2.4pt);
+% IS 400k, D = 0.03333351
+\fill[teal] (79,83.697) circle(2.4pt);
+% IS 800k, D = 0.01984097
+\fill[teal] (125,97.186) circle(2.4pt);
+% IS 1600k, D = 0.01154915
+\fill[teal] (171,111.255) circle(2.4pt);
+\draw[teal,line width=1.35pt] (33,55.093)--(79,83.697)--(125,97.186)--(171,111.255);
+\foreach \x/\l in {263/{-0.03},296/{-0.02},329/{-0.01},362/0}{
+   \draw[gridline,thin] (\x,15)--(\x,115);
+   \node at (\x,127) {$\l$};
+}
+\draw[ink,densely dashed,line width=.65pt] (362,14)--(362,115);
+\draw[gridline,thin] (202,65)--(378,65);
+\node[text=teal,anchor=west,font=\sffamily\bfseries\footnotesize] at (201,16) {IS $-$ IH};
+\node[text=rust,anchor=west,font=\sffamily\bfseries\footnotesize] at (201,72) {IS $-$ RS};
+\node[anchor=west] at (207,29) {Seed 17};
+\draw[teal,line width=1.25pt] (245.510,29)--(279.698,29);
+\draw[teal,line width=.7pt] (245.510,27)--(245.510,31);
+\draw[teal,line width=.7pt] (279.698,27)--(279.698,31);
+\fill[teal] (262.988,29) circle(2.3pt);
+\node[anchor=west] at (207,43) {Seed 23};
+\draw[teal,line width=1.25pt] (285.329,43)--(309.368,43);
+\draw[teal,line width=.7pt] (285.329,41)--(285.329,45);
+\draw[teal,line width=.7pt] (309.368,41)--(309.368,45);
+\fill[teal] (297.311,43) circle(2.3pt);
+\node[anchor=west] at (207,57) {Seed 42};
+\draw[teal,line width=1.25pt] (274.738,57)--(298.296,57);
+\draw[teal,line width=.7pt] (274.738,55)--(274.738,59);
+\draw[teal,line width=.7pt] (298.296,55)--(298.296,59);
+\fill[teal] (286.499,57) circle(2.3pt);
+\node[anchor=west] at (207,85) {Seed 17};
+\draw[rust,line width=1.25pt] (345.790,85)--(362.639,85);
+\draw[rust,line width=.7pt] (345.790,83)--(345.790,87);
+\draw[rust,line width=.7pt] (362.639,83)--(362.639,87);
+\fill[rust] (354.025,85) circle(2.3pt);
+\node[anchor=west] at (207,99) {Seed 23};
+\draw[rust,line width=1.25pt] (341.788,99)--(366.064,99);
+\draw[rust,line width=.7pt] (341.788,97)--(341.788,101);
+\draw[rust,line width=.7pt] (366.064,97)--(366.064,101);
+\fill[rust] (353.739,99) circle(2.3pt);
+\node[anchor=west] at (207,113) {Seed 42};
+\draw[rust,line width=1.25pt] (345.701,113)--(364.058,113);
+\draw[rust,line width=.7pt] (345.701,111)--(345.701,115);
+\draw[rust,line width=.7pt] (364.058,111)--(364.058,115);
+\fill[rust] (354.884,113) circle(2.3pt);
+\end{tikzpicture}
